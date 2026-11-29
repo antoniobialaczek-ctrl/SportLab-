@@ -50,7 +50,7 @@ export default async function handler(req, res) {
         odds = { ...odds, status: 'available', reason: null, fetchedAt,
           observationValidUntil: [odds.observationValidUntil, playerOdds.observationValidUntil].filter(Boolean).sort()[0],
           quotes: [...odds.quotes, ...playerOdds.quotes],
-          unavailableMarkets: (odds.unavailableMarkets || []).filter(market => market.market !== 'player_prop'),
+          unavailableMarkets: [...(odds.unavailableMarkets || []).filter(market => market.market !== 'player_prop'), ...(playerOdds.unavailableMarkets || [])],
           notes: [...(odds.notes || []), ...playerOdds.notes], playerOdds: { status: 'available', truncated: playerOdds.truncated === true },
         };
       } else if (odds) {

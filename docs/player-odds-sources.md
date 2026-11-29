@@ -19,3 +19,11 @@ Przyszłe lub niepoprawne daty i brak daty są odrzucane. Dodatkowa reguła prez
 W rzeczywistym sprawdzeniu o 09:53 UTC 19 listopada 2026 trzy nadchodzące mecze NBA (401910019, 401910020, 401910021) zawierały przyszłe czasy `12:xxZ`; ich ceny zostały odrzucone. NHL 401892742 zwrócił 18 poprawnych cen progów strzałów z aktualizacją 09:46Z. To dowód działania odczytu w danym momencie, nie gwarancja dostępności przy każdym odświeżeniu.
 
 Cena pozostaje informacyjnym odczytem źródła. Nie jest prawdopodobieństwem, dowodem opłacalności ani niezależnie zweryfikowanym wskazaniem modelu. Nie trafia automatycznie do dziennika.
+
+## Kontrola sprzecznych progów — 29 listopada 2026
+
+Rzeczywisty odczyt Lakers–Memphis z 20:56:17 UTC zawierał sprzeczne zestawy zbiórek czterech zawodników potwierdzonych w obu rosterach. Przykład: 5+ z kursem 5,31 i trudniejsze 7+ z kursem 1,114943. Starsze rekordy ESPN i nowo pobrane dane nie tworzyły spójnego zestawu bieżących cen. Odtworzenie kodu na tej samej pełnej kolekcji 1161 rekordów zmniejszyło liczbę zaakceptowanych cen z 277 do 230; wszystkie zachowane ceny pozostały bez zmian. [Dowody źródłowe](odds-source-integrity-audit.json).
+
+Cały zestaw progów tej samej statystyki zawodnika jest teraz odrzucany przy sprzecznych cenach tej samej linii albo niższym kursie trudniejszego progu. Inne statystyki i zawodnicy pozostają niezależni. Publiczne API przekazuje tylko identyfikatory i przyczynę odrzucenia, bez pełnych surowych rekordów. Aplikacja pokazuje wtedy „Sprzeczne kursy w źródle”, zachowując dostęp do formy i wykresów. Nie uśredniamy cen ani nie zastępujemy ich cenami sąsiednich progów.
+
+Para ceny amerykańskiej i dziesiętnej musi być kompletna i zgodna wewnątrz jednego rekordu. Jeśli źródło dostarczy dwie sprzeczne reprezentacje bieżącej ceny, nie wybieramy dogodniejszej. Przy zaakceptowanym kursie widać dostawcę, odczyt, czas rekordu i brak potwierdzonej aktualności ceny. W zbadanych rekordach nie było flag dostępności lub zawieszenia; nie uznajemy ich braku za potwierdzenie aktywnej oferty. Dowód historycznego odczytu nie oznacza dostępności tej oferty po rozpoczęciu spotkania.

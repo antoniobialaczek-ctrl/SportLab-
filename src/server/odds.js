@@ -89,8 +89,19 @@ function quoteTime(row, market, observedAt, startTime) {
     return Number.isFinite(timestamp) && new Date(timestamp).toISOString() === normalized ? timestamp : NaN;
   });
   const time = times[0], observed = Date.parse(observedAt);
-  if (times.some(value => !Number.isFinite(value) || value !== time) || time > observed || time >= Date.parse(startTime)) return { quotedAt: null, freshness: 'unverified' };
+  // A missing source timestamp is different from a supplied but impossible or
+  // contradictory one. Do not launder such records into an undated quote.
+  if (times.some(value => !Number.isFinite(value) || value !== time) || time > observed || time >= Date.parse(startTime)) return null;
   return { quotedAt: new Date(time).toISOString(), freshness: observed - time <= 10 * MINUTE ? 'fresh' : 'stale' };
+}
+
+function sourceOpen(value) {
+  if (!value || typeof value !== 'object') return true;
+  for (const key of ['suspended', 'isSuspended', 'closed', 'isClosed', 'settled', 'isSettled', 'live', 'isLive']) if (value[key] === true) return false;
+  for (const key of ['active', 'isActive', 'available', 'isAvailable', 'open', 'isOpen']) if (value[key] === false) return false;
+  const status = value.status;
+  const labels = typeof status === 'string' ? [status] : status && typeof status === 'object' ? [status.name, status.state, status.type?.name, status.type?.state] : [];
+  return !labels.some(label => typeof label === 'string' && /(?:^|[_\s-])(?:suspend(?:ed)?|closed|settled|cancelled|canceled|removed|unavailable|inactive|offline|live|in|post|in[_\s-]?(?:play|progress)|finished|ended|postponed)(?:$|[_\s-])/i.test(label));
 }
 
 function participantMatches(group, id) {
@@ -98,12 +109,22 @@ function participantMatches(group, id) {
   return supplied.length > 0 && supplied.every(value => String(value) === id);
 }
 
-function selectionMatches(value, sourceId, side, fixture) {
+function selectionMatches(value, sourceId, side, fixture, line = null) {
+  if (!sourceOpen(value)) return false;
   const tags = value?.link?.tracking?.tags;
-  if (!tags) return true;
+  if (tags == null) return line !== null || value?.line == null;
+  if (typeof tags !== 'object' || Array.isArray(tags)) return false;
+  const details = tags.betDetails;
+  // ESPN's real total-selection links encode e.g. Over:229.5. A link to
+  // another threshold, spread or market cannot corroborate this close price.
+  const detailMatches = details == null || line !== null && typeof details === 'string'
+    && new RegExp(`^${side === 'over' ? 'Over' : 'Under'}:${String(line).replace('.', '\\.')}0*$`, 'i').test(details);
   return (tags.gameId == null || String(tags.gameId) === sourceId)
     && (tags.betSide == null || tags.betSide === side)
-    && (tags.league == null || tags.league === fixture.route.split('/').at(-1));
+    && (tags.league == null || tags.league === fixture.route.split('/').at(-1))
+    && (tags.sport == null || tags.sport === fixture.route.split('/')[0])
+    && (tags.betType == null || tags.betType === 'straight')
+    && (line !== null || value?.line == null) && detailMatches;
 }
 
 /** Read-only observed prices. Unknown settlement rules or quote timestamps are
@@ -140,9 +161,11 @@ export function extractOdds(data, fixture, { now = Date.now() } = {}) {
   const rows = Array.isArray(data.pickcenter) ? data.pickcenter : [];
   const quotes = [], conflicting = new Set(), seen = new Map();
   function addQuote(row, market, provider, kind, outcomes, line) {
+    const timing = quoteTime(row, market, fetchedAt, fixture.startTime);
+    if (!timing || timing.freshness === 'stale') return;
     const quote = { provider, providerId: String(row.provider?.id || ''), market: kind, line,
       marketLabel: clean(market.displayName) || (kind === 'winner' ? 'Moneyline' : 'Total'), ...marketScope(market, row, fixture, kind, current),
-      ...quoteTime(row, market, fetchedAt, fixture.startTime), observedAt: fetchedAt, observationValidUntil,
+      ...timing, observedAt: fetchedAt, observationValidUntil,
       maxObservationAgeMs: OBSERVATION_MAX_AGE, outcomes, readOnly: true, usableForComparison: false };
     const key = `${String(row.provider?.id || provider)}:${kind}:${quote.scope}`;
     const serialized = JSON.stringify(quote);
@@ -150,20 +173,21 @@ export function extractOdds(data, fixture, { now = Date.now() } = {}) {
     seen.set(key, serialized); quotes.push({ key, quote });
   }
   for (const row of rows.slice(0, 20)) {
+    if (!sourceOpen(row)) continue;
     const provider = clean(row?.provider?.displayName) || clean(row?.provider?.name);
     if (!provider || !participantMatches(row.homeTeamOdds, fixture.homeId) || !participantMatches(row.awayTeamOdds, fixture.awayId)) continue;
     const market = row?.moneyline;
     const scope = market ? marketScope(market, row, fixture, 'winner', current).scope : 'unknown';
     // A football two-way winner can mean qualification; NHL two-way/three-way
     // prices also differ. Do not infer either market's settlement convention.
-    const winnerAllowed = market && market.period == null && row.period == null
+    const winnerAllowed = market && sourceOpen(market) && market.period == null && row.period == null
       && !/quarter|half|\bq[1-4]\b|\b[1-4]q\b|period|player|team\s+total|\b[1-4](?:st|nd|rd|th)\b/i.test(clean(market.displayName) || '')
       && (fixture.sport !== 'football' || scope === 'regulation_90')
       && (fixture.sport !== 'nhl' || scope === 'including_overtime_shootout');
     const sides = fixture.sport === 'football' ? ['home', 'draw', 'away'] : ['home', 'away'];
     const outcomes = !winnerAllowed || (fixture.sport !== 'football' && market.draw != null) ? [] : sides.map(side => {
       const close = market[side]?.close;
-      if (!selectionMatches(close, sourceId, side, fixture)) return null;
+      if (!sourceOpen(market[side]) || !selectionMatches(close, sourceId, side, fixture)) return null;
       const price = americanToDecimal(close?.odds);
       if (!price) return null;
       const legacy = side === 'home' ? row.homeTeamOdds?.moneyLine : side === 'away' ? row.awayTeamOdds?.moneyLine : undefined;
@@ -180,13 +204,13 @@ export function extractOdds(data, fixture, { now = Date.now() } = {}) {
       : ((fixture.sport === 'nhl' && /^total\b/i.test(totalLabel) && total && marketScope(total, row, fixture, 'total_goals', current).scope === 'including_overtime_shootout' && !/\b(?:shots?|saves?|assists?|points?|penalt(?:y|ies))\b/i.test(totalLabel))
         || (fixture.sport === 'football' && /^total(?:\s+goals)?\b/i.test(totalLabel) && total && marketScope(total, row, fixture, 'total_goals', current).scope === 'regulation_90'))
         && !/quarter|half|period|player|team\s+total|corner|card|\b[1-4](?:st|nd|rd|th)\b/i.test(totalLabel);
-    if (!allowedTotal || !total
+    if (!allowedTotal || !total || !sourceOpen(total)
       || total.period != null || row.period != null) continue;
     const over = total.over?.close, under = total.under?.close;
     const line = halfPointLine(over?.line, 'over'), underLine = halfPointLine(under?.line, 'under');
     if (line === null || line !== underLine || fixture.sport === 'nhl' && line > 25.5 || fixture.sport === 'football' && line > 15.5 || (row.overUnder != null && halfPointLine(row.overUnder, 'over') !== line)) continue;
     const totalOutcomes = [['over', over, row.overOdds], ['under', under, row.underOdds]].map(([direction, value, legacy]) => {
-      if (!selectionMatches(value, sourceId, direction, fixture)) return null;
+      if (!sourceOpen(total[direction]) || !selectionMatches(value, sourceId, direction, fixture, line)) return null;
       const price = americanToDecimal(value?.odds);
       if (!price || (legacy != null && americanToDecimal(legacy)?.american !== price.american)) return null;
       return { side: direction, direction, line, name: direction === 'over' ? 'Powyżej' : 'Poniżej', ...price };

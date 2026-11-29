@@ -219,3 +219,9 @@ Darmowe szczegóły ESPN są wiązane z potwierdzonym wynikiem po 90 minutach, d
 Przełączniki widoku dnia, drużyn i zawodników oraz wyszukiwarka są widoczne bez rozwijania dodatkowych ustawień. Pasek skrótów prowadzi do dostępnych sekcji analiz i terminarza; strzałki daty oraz „Dzisiaj” ułatwiają zmianę dnia według czasu Polski. Piłka pokazuje początkowo dwie pełne analizy, z przyciskiem kolejnych; NBA i NHL zachowują zawodników na początku.
 
 Rozwinięte uzasadnienia i wykresy są zachowywane podczas aktualizacji, osobno dla sportu, ligi, daty i widoku oraz właściwego meczu i statystyki. Własne linie nadal pozostają niezależne. Mobilne tabele dodatkowych statystyk układają wartości pionowo przy nazwie drużyny. Długie szczegóły mają stale dostępny przycisk zamknięcia, a otwarte okno blokuje przewijanie strony pod spodem. Zmieniono prezentację i nawigację, bez nowych źródeł czy zmian zamrożonego eksperymentu modeli.
+
+## Spójność kursów zawodników
+
+Kursy progów tego samego zawodnika i statystyki muszą tworzyć spójny zestaw: trudniejszy próg N+ nie może mieć niższego kursu, a ten sam próg nie może mieć sprzecznych cen. Taki zestaw jest w całości pomijany, bez uśredniania cen, podstawiania innego progu ani zmiany pozostałych statystyk zawodnika. Analizy historyczne pozostają dostępne. Cena dziesiętna i amerykańska muszą się zgadzać w jednej kompletnej reprezentacji źródłowej; nie łączymy fragmentów różnych rekordów.
+
+Przy kursie widać dostawcę, moment odczytu i — jeśli podano — czas rekordu ESPN. Aktualność ceny pozostaje jawnie niepotwierdzona, gdy źródło nie potwierdza jej zmiany. Jest to odczyt konkretnego dostawcy, a nie automatycznie oferta Betclic czy innego bukmachera. Rynki meczowe odrzucają także sprzeczne linie i linki wyborów, jawne zawieszenie oraz błędne lub przeterminowane znaczniki czasu. Szczegóły kursów nie pokazują cen po rozpoczęciu meczu ani po wygaśnięciu odczytu.

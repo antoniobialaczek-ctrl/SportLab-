@@ -128,3 +128,37 @@ test('NHL total-goal selections match only the same line and official final-scor
   assert.equal(match(value, pick, fixture).decimal, 1.91);
   for (const change of [{ scope: 'including_overtime_excluding_shootout' }, { scope: 'including_overtime' }, { scope: 'regulation_90' }, { line: 6.5 }]) assert.equal(match(value, { ...pick, ...change }, fixture).status, 'unavailable');
 });
+
+test('a supplied American and decimal price must agree instead of showing a contradictory cached value', () => {
+  const valid = data([quote('winner', { outcomes: [{ side: 'home', american: -200, decimal: 1.5 }, { side: 'away', american: 175, decimal: 2.75 }] })]);
+  assert.equal(match(valid).decimal, 1.5);
+  const rounded = data([quote('winner', { outcomes: [{ side: 'home', american: -110, decimal: 1.91 }, { side: 'away', american: 100, decimal: 2 }] })]);
+  assert.equal(match(rounded).decimal, 1.91);
+  for (const american of [175, -99, 0, '1.5', true, Infinity]) {
+    const changed = structuredClone(valid); changed.quotes[0].outcomes[0].american = american;
+    assert.equal(match(changed).status, 'unavailable');
+    assert.doesNotMatch(pickOddsHTML(changed, event, winner, { now }), /pick-odds-value/);
+  }
+});
+
+test('provider, observation and older ESPN record time remain visible without a tooltip', () => {
+  const value = data([quote('player_prop', { playerId: player.playerId, teamId: player.teamId, metric: player.metric,
+    quoteKind: 'milestone', threshold: 25, sourceRecordUpdatedAt: '2026-11-18T08:00:00.000Z', outcomes: [{ direction: 'over', decimal: 1.8 }] })]);
+  const html = pickOddsHTML(value, event, player, { now });
+  assert.match(html, /class="pick-odds-source"[^>]*>Example source · ESPN<\/small>/);
+  assert.match(html, /class="pick-odds-observed">odczyt /);
+  assert.match(html, /class="pick-odds-record">Rekord ESPN: /);
+  assert.match(html, /class="pick-odds-freshness">Aktualność ceny niepotwierdzona<\/small>/);
+});
+
+test('targeted source conflicts explain only the same player and metric without assigning another price',()=>{
+ const value = data();value.unavailableMarkets=[{market:'player_prop',playerId:player.playerId,teamId:player.teamId,metric:player.metric,reasonCode:'inconsistent_ladder'}];
+ assert.equal(match(value,player).reasonCode,'source_conflict');
+ assert.match(pickOddsHTML(value,event,player,{now}),/>Sprzeczne kursy w źródle<\/span>/);
+ assert.equal(match(value,{...player,metric:'AST'}).reasonCode,undefined);
+ assert.equal(match(value,winner).status,'matched');
+ const conflictingCachedPrice={...value,quotes:[quote('player_prop',{playerId:player.playerId,teamId:player.teamId,metric:player.metric})]};
+ assert.equal(match(conflictingCachedPrice,player).reasonCode,'source_conflict');
+ assert.equal(match({...value,status:'unavailable'},player).reasonCode,'source_conflict');
+ assert.equal(match({...value,status:'unavailable'},winner).status,'unavailable');
+});

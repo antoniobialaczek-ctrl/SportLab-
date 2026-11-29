@@ -40,3 +40,21 @@ test('details keeps anonymous or completed source results out of active price ba
   assert.equal(closed.body.odds.status, 'closed');
   assert.deepEqual(closed.body.odds.quotes, []);
 });
+
+test('details retains targeted player source conflicts even when other player prices are available',async t=>{
+  t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-11-29T18:00:00.000Z')});
+  const data=source();data.pickcenter[0].provider={id:'100',name:'DraftKings'};data.pickcenter[0].header={text:'Game Odds'};
+  const core='http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba';
+  const prop=(player,threshold,american,decimal)=>({type:{id:'220',name:'Rebounds Milestones'},competition:{$ref:`${core}/events/${id}/competitions/${id}`},provider:{$ref:`${core}/casinos/100`},athlete:{$ref:`${core}/athletes/${player}`},current:{target:{value:threshold,displayValue:`${threshold}+`}},odds:{american:{value:american},decimal:{value:decimal},total:{value:`${threshold}+`}},lastUpdated:'2026-11-29T17:50:00.000Z'});
+  const props={count:3,pageIndex:1,pageCount:1,pageSize:1000,items:[prop('33',5,431,5.31),prop('33',7,-870,1.11),prop('44',4,-110,1.91)]};
+  t.mock.method(globalThis,'fetch',async url=>{
+    const path=new URL(String(url)).pathname;
+    const body=path.includes('/propBets')?props:path.endsWith('/roster')?{team:{id:path.includes('/teams/1/')?'1':'2'},athletes:path.includes('/teams/1/')?[{id:'33'},{id:'44'}]:[]}:data;
+    return {ok:true,json:async()=>body,text:async()=>JSON.stringify(body)};
+  });
+  const res=await call();assert.equal(res.statusCode,200);
+  assert.equal(res.body.odds.status,'available');
+  assert.ok(res.body.odds.quotes.some(q=>q.playerId==='44'));
+  assert.ok(!res.body.odds.quotes.some(q=>q.playerId==='33'));
+  assert.ok(res.body.odds.unavailableMarkets.some(q=>q.playerId==='33'&&q.teamId==='1'&&q.metric==='REB'&&q.reasonCode==='inconsistent_ladder'));
+});

@@ -170,3 +170,6 @@ body.modal-open{overflow:hidden}.modal-open .back-to-top{visibility:hidden}
   .date-toolbar{display:flex;padding:9px;gap:6px}.date-navigation{flex:1;gap:3px}.date-navigation>button{width:44px}.date-toolbar .date-field input{padding:8px 4px;font-size:12px;min-height:44px}.date-toolbar>button{width:auto;padding:9px 8px;font-size:11px;min-height:44px}
 }
 @media(max-width:700px){.section-nav{margin-bottom:12px}.betting-overview>.small{font-size:12px;line-height:1.6}}
+
+.pick-odds-observed,.pick-odds-record,.pick-odds-freshness{display:block;font-size:10px;line-height:1.45;text-align:right;color:#b8c9df;overflow-wrap:anywhere;max-width:100%}.pick-odds-freshness{color:#e2cba4}.pick-odds-record{color:#c3c5dc}.player-preview-pick .pick-odds small,.total-odds-grid .pick-odds small,.observed-price-options .pick-odds small{text-align:left}
+.pick-odds>span.pick-odds-unavailable{white-space:normal;max-width:100%;text-align:right}

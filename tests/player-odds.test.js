@@ -91,6 +91,72 @@ test('football explicit current.over milestone prices retain shots and regulatio
   assert.equal(extract(data, { ...event, route: 'soccer/pol.1', id: 'soccer/pol.1:401879233' }).quotes.length, 0);
 });
 
+test('current and legacy player prices remain coherent complete pairs without field mixing or hidden conflicts', () => {
+  for (const mutate of [
+    row => { row.current.over = { american: '-110' }; delete row.odds.american.value; },
+    row => { row.current.over = { decimal: '1.90' }; delete row.odds.decimal.value; },
+    row => { row.current.over = { american: '+150', decimal: '2.50' }; },
+    row => { row.current.over = {}; },
+    row => { row.current.over = { american: '-110', decimal: '1.90' }; delete row.odds.decimal.value; },
+    row => { row.odds.american.value = '-10000'; row.odds.decimal.value = '1.00'; },
+  ]) {
+    const data = sample(); mutate(data.props.items[0]);
+    assert.equal(extract(data).quotes.length, 0);
+  }
+  const same = sample(); same.props.items[0].current.over = { american: '-110', decimal: '1.91' };
+  assert.equal(extract(same).quotes[0].outcomes[0].american, -110);
+  delete same.props.items[0].odds.american.value; delete same.props.items[0].odds.decimal.value;
+  assert.equal(extract(same).quotes.length, 1, 'opening-only legacy fields do not replace or contradict an explicit complete current price');
+});
+
+function milestone(data, threshold, american, { playerId = '123456', metric = 'REB' } = {}) {
+  const row = structuredClone(data.props.items[0]);
+  row.type = metric === 'REB' ? { id: '220', name: 'Rebounds Milestones' } : { id: '218', name: 'Points Milestones' };
+  row.athlete.$ref = row.athlete.$ref.replace('123456', playerId);
+  row.current.target = { value: threshold, displayValue: `${threshold}+` };
+  row.odds.total.value = `${threshold}+`;
+  row.odds.american.value = String(american);
+  row.odds.decimal.value = (1 + (american > 0 ? american / 100 : 100 / -american)).toFixed(2);
+  return row;
+}
+
+test('live-source impossible harder-threshold prices reject that entire player metric without contaminating other players or metrics', () => {
+  const data = sample();
+  data.props.items = [
+    milestone(data, 5, 431), // Actual audited pattern:5+ at5.31,7+ at1.114943.
+    milestone(data, 7, -870),
+    milestone(data, 9, 150),
+    milestone(data, 20, -110, { metric: 'PTS' }),
+    milestone(data, 5, 150, { playerId: '654321' }),
+  ];
+  data.props.count = data.props.items.length;
+  for (const items of [data.props.items, [...data.props.items].reverse()]) {
+    const result = extract({ ...data, props: { ...data.props, items } });
+    assert.equal(result.status, 'available');
+    assert.equal(result.quotes.length, 2);
+    assert.ok(result.quotes.every(row => row.playerId !== '123456' || row.metric !== 'REB'));
+    assert.ok(result.quotes.some(row => row.playerId === '123456' && row.metric === 'PTS'));
+    assert.ok(result.quotes.some(row => row.playerId === '654321' && row.metric === 'REB'));
+    assert.equal(result.unavailableMarkets.length, 1);
+    assert.equal(result.unavailableMarkets[0].metric, 'REB');
+    assert.equal(result.unavailableMarkets[0].reasonCode, 'inconsistent_ladder');
+    assert.match(result.unavailableMarkets[0].reason, /Sprzeczne/);
+  }
+});
+
+test('conflicting duplicate thresholds quarantine their whole ladder while coherent equal or increasing prices remain available', () => {
+  const data = sample();
+  data.props.items = [milestone(data, 3, -3100), milestone(data, 3, 147), milestone(data, 7, -104)];
+  data.props.count = data.props.items.length;
+  const result = extract(data);
+  assert.equal(result.status, 'unavailable'); assert.equal(result.quotes.length, 0);
+  assert.match(result.reason, /sprzeczne/);
+  assert.equal(result.unavailableMarkets[0].playerId, '123456');
+  const valid = sample(); valid.props.items = [milestone(valid, 5, 150), milestone(valid, 7, 150), milestone(valid, 9, 1000)];
+  valid.props.items.push(structuredClone(valid.props.items[0])); valid.props.count = valid.props.items.length;
+  assert.deepEqual(extract(valid).quotes.map(row => row.outcomes[0].decimal), [2.5, 2.5, 11]);
+});
+
 test('future, older-than-24h, missing or invalid source record timestamps are rejected', () => {
   for (const value of ['2026-11-19T12:25Z', '2026-11-18T09:59Z', '2026-11-17T10:00Z', '2026-11-19', '2026-13-19T09:58Z', null, undefined]) {
     const data = sample(); data.props.items[0].lastUpdated = value;

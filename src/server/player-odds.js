@@ -23,6 +23,22 @@ const SCOPES = {
   football: { scope: 'regulation_90', section: 'Soccer — General Soccer Settlement Rules, page 138', note: 'Indywidualne strzały piłkarza w czasie podstawowym i doliczonym; bez dogrywki i serii karnych.' },
 };
 const numericId = value => typeof value === 'string' && /^\d{1,14}$/.test(value);
+function pricePair(american, decimal) {
+  const price = americanToDecimal(american);
+  const value = (typeof decimal === 'number' || typeof decimal === 'string') && /^\d+(?:\.\d{1,2})?$/.test(String(decimal)) ? Number(decimal) : NaN;
+  return price && Number.isFinite(value) && value >= 1.01 && value <= 1000 && Math.abs(value - price.decimal) <= 0.011 ? price : null;
+}
+function milestonePrice(row) {
+  const explicit = row.current?.over;
+  const legacyAmerican = row.odds?.american?.value, legacyDecimal = row.odds?.decimal?.value;
+  const hasExplicit = explicit != null, hasLegacy = legacyAmerican != null || legacyDecimal != null;
+  const current = hasExplicit ? pricePair(explicit.american, explicit.decimal) : null;
+  const legacy = hasLegacy ? pricePair(legacyAmerican, legacyDecimal) : null;
+  // Never assemble one price from two incomplete representations or silently
+  // prefer one of two contradictory current prices. Opening fields are separate.
+  if (hasExplicit && !current || hasLegacy && !legacy || current && legacy && current.american !== legacy.american) return null;
+  return current || legacy;
+}
 const instant = value => {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?Z$/.test(value)) return NaN;
   const time = Date.parse(value);
@@ -89,7 +105,7 @@ export function extractPlayerOdds({ summary, props, rosters } = {}, fixture, { n
     observationValidUntil: new Date(Math.min(current + MAX_AGE, identity?.start ?? current)).toISOString(), maxObservationAgeMs: MAX_AGE,
     quotes: [], unavailableMarkets: [], notes: ['Ceny informacyjne. Rynek N+ oznacza co najmniej N w danej statystyce, czyli powyżej N−0,5. Nie wyznaczamy prawdopodobieństw ani opłacalności z samych kursów.',
       'Czas aktualizacji rekordu ESPN nie jest niezależnym potwierdzeniem czasu zmiany ceny u bukmachera. Zasady udziału zawodnika i bieżącą ofertę trzeba sprawdzić.'] };
-  const unavailable = reason => ({ ...base, status: 'unavailable', reason, unavailableMarkets: [{ market: 'player_prop', reason }] });
+  const unavailable = reason => ({ ...base, status: 'unavailable', reason, unavailableMarkets: base.unavailableMarkets.length ? base.unavailableMarkets : [{ market: 'player_prop', reason }] });
   if (!identity) return unavailable('Nie można potwierdzić dokładnego meczu i jego uczestników.');
   if (identity.closed) return { ...base, status: 'closed', reason: 'Ceny przedmeczowe są ukryte dla rozpoczętych, zakończonych lub przełożonych spotkań.' };
   if (!identity.provider || current < Date.parse(RULES.checkedAt) || current - Date.parse(RULES.checkedAt) > 30 * 86400000) return unavailable('Brak aktualnie sprawdzonej tożsamości dostawcy lub zasad rozliczenia rynku.');
@@ -97,7 +113,8 @@ export function extractPlayerOdds({ summary, props, rosters } = {}, fixture, { n
     || props.items.length !== props.count || props.pageIndex !== 1 || props.pageCount !== 1) return unavailable('Źródło nie zwróciło pełnego zestawu kursów zawodników.');
   const membership = rosterMembership(rosters, fixture, identity.season);
   if (!membership) return unavailable('Źródło nie potwierdza bieżącej przynależności zawodników do obu drużyn.');
-  const seen = new Map(), rejected = new Set();
+  const seen = new Map(), rejected = new Set(), inconsistentLadders = new Set();
+  const ladderKey = quote => `${quote.playerId}:${quote.teamId}:${quote.metric}`;
   for (const row of props.items) {
     const definition = TYPES[fixture.sport].get(String(row?.type?.id || ''));
     if (!definition || row.type.name !== definition.name || row.period != null) continue;
@@ -111,10 +128,8 @@ export function extractPlayerOdds({ summary, props, rosters } = {}, fixture, { n
     if (!Number.isSafeInteger(threshold) || threshold < 1 || threshold > 1000 || target.displayValue !== `${threshold}+`
       || row.odds?.total?.value != null && row.odds.total.value !== `${threshold}+`) continue;
     const line = threshold - 0.5, key = `${playerId}:${teamId}:${definition.metric}:${line}`;
-    const price = americanToDecimal(row.current?.over?.american ?? row.odds?.american?.value), recordUpdated = instant(row.lastUpdated);
-    const rawDecimal = row.current?.over?.decimal ?? row.odds?.decimal?.value;
-    const sourceDecimal = (typeof rawDecimal === 'number' || typeof rawDecimal === 'string') && /^\d+(?:\.\d{1,2})?$/.test(String(rawDecimal)) ? Number(rawDecimal) : NaN;
-    if (!price || !Number.isFinite(sourceDecimal) || Math.abs(sourceDecimal - price.decimal) > 0.011
+    const price = milestonePrice(row), recordUpdated = instant(row.lastUpdated);
+    if (!price
       || !Number.isFinite(recordUpdated) || recordUpdated > current || recordUpdated >= identity.start || current - recordUpdated > MAX_SOURCE_RECORD_AGE) { rejected.add(key); continue; }
     const quote = { provider: 'DraftKings', providerId: '100', market: 'player_prop', marketLabel: definition.name,
       playerId, teamId, metric: definition.metric, line, quoteKind: 'milestone', threshold,
@@ -125,13 +140,32 @@ export function extractPlayerOdds({ summary, props, rosters } = {}, fixture, { n
       outcomes: [{ side: 'over', direction: 'over', line, threshold, playerId, teamId, metric: definition.metric,
         name: `Co najmniej ${threshold}`, ...price }], readOnly: true, usableForComparison: false };
     const previous = seen.get(key);
-    if (previous && (previous.outcomes[0].american !== price.american || previous.sourceRecordUpdatedAt !== quote.sourceRecordUpdatedAt)) rejected.add(key);
+    if (previous && (previous.outcomes[0].american !== price.american || previous.sourceRecordUpdatedAt !== quote.sourceRecordUpdatedAt)) {
+      rejected.add(key); inconsistentLadders.add(ladderKey(quote));
+    }
     else seen.set(key, quote);
   }
-  const verified = [...seen.entries()].filter(([key]) => !rejected.has(key)).map(([, quote]) => quote);
+  const candidates = [...seen.entries()].filter(([key]) => !rejected.has(key)).map(([, quote]) => quote);
+  const ladders = new Map();
+  for (const quote of candidates) {
+    const key = ladderKey(quote);
+    if (!ladders.has(key)) ladders.set(key, []);
+    ladders.get(key).push(quote);
+  }
+  for (const [key, quotes] of ladders) {
+    quotes.sort((a, b) => a.threshold - b.threshold);
+    if (quotes.some((quote, index) => index > 0 && quote.outcomes[0].decimal + 0.000001 < quotes[index - 1].outcomes[0].decimal)) inconsistentLadders.add(key);
+  }
+  base.unavailableMarkets = [...inconsistentLadders].map(key => {
+    const [playerId, teamId, metric] = key.split(':');
+    return { market: 'player_prop', playerId, teamId, metric, reasonCode: 'inconsistent_ladder',
+      reason: 'Sprzeczne kursy progów tego zawodnika: różne ceny tej samej linii lub niższy kurs trudniejszego progu. Cały zestaw tej statystyki został pominięty.' };
+  });
+  if (inconsistentLadders.size) base.notes.push('Pominięto sprzeczne zestawy progów zawodników. Wyższy próg tej samej statystyki nie może mieć niższego kursu niż niższy próg w tym samym odczycie.');
+  const verified = candidates.filter(quote => !inconsistentLadders.has(ladderKey(quote)));
   base.quotes = verified.slice(0, MAX_QUOTES); base.truncated = verified.length > MAX_QUOTES;
   return base.quotes.length ? { ...base, status: 'available', reason: 'Jednoznaczne odczyty kursów na indywidualne progi zawodników.' }
-    : unavailable('Brak jednoznacznych cen N+ z poprawnym czasem aktualizacji, linią i przynależnością zawodnika.');
+    : unavailable(inconsistentLadders.size ? 'Źródło zawiera sprzeczne kursy progów zawodników; nie można potwierdzić spójnego zestawu cen.' : 'Brak jednoznacznych cen N+ z poprawnym czasem aktualizacji, linią i przynależnością zawodnika.');
 }
 
 async function readSource(url, fetchImpl) {

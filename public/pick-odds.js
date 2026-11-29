@@ -8,6 +8,17 @@ const METRICS = { nba: new Set(['PTS', 'AST', 'REB']), nhl: new Set(['S', 'G', '
 const text = (value, maximum = 120) => typeof value === 'string' && value.trim() && value.length <= maximum ? value.trim() : null;
 const numericId = value => typeof value === 'string' && /^\d{1,14}$/.test(value);
 const decimal = value => typeof value === 'number' && Number.isFinite(value) && value >= 1.01 && value <= 1000;
+/** A supplied American price must describe the same decimal price. Values
+ * rounded by a source to two decimal places retain its rounding tolerance. */
+export function validOutcomePrice(outcome) {
+  if (!outcome || !decimal(outcome.decimal)) return false;
+  if (outcome.american == null) return true;
+  if (!['number', 'string'].includes(typeof outcome.american) || !/^[+-]?\d+$/.test(String(outcome.american))) return false;
+  const american = Number(outcome.american);
+  if (!Number.isSafeInteger(american) || Math.abs(american) < 100) return false;
+  const converted = american > 0 ? 1 + american / 100 : 1 + 100 / Math.abs(american);
+  return decimal(converted) && Math.abs(converted - outcome.decimal) <= 0.011;
+}
 const line = value => typeof value === 'number' && Number.isFinite(value) && value > 0 && value <= 1000;
 const stamp = value => {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?Z$/.test(value)) return NaN;
@@ -77,7 +88,7 @@ function outcomesFor(quote, wanted, event) {
     : wanted.market === 'double_chance_90' ? ['home_draw', 'home_away', 'draw_away'] : milestone ? ['over'] : ['over', 'under'];
   const values = new Map();
   for (const outcome of quote.outcomes) {
-    if (!outcome || !decimal(outcome.decimal)) return null;
+    if (!validOutcomePrice(outcome)) return null;
     const selection = wanted.market === 'winner' || wanted.market === 'double_chance_90' ? outcome.side : outcome.direction ?? outcome.side;
     if (!allowed.includes(selection) || outcome.direction != null && outcome.side != null && outcome.direction !== outcome.side
       || outcome.line != null && outcome.line !== wanted.line) return null;
@@ -103,12 +114,16 @@ export function matchPickQuote(data, event, pick, options = {}) {
     || !/^\d{4,14}$/.test(event.id.slice(event.route.length + 1)) || !numericId(event.homeId) || !numericId(event.awayId) || event.homeId === event.awayId
     || event.date != null && event.startTime != null && stamp(event.date) !== stamp(event.startTime)) return unavailable('Nie można potwierdzić uczestników i ligi kursu.');
   const fetched = stamp(data?.fetchedAt);
-  if (!data || data.status !== 'available' || data.fixtureId !== event.id || data.sport !== event.sport || data.route !== event.route
+  if (!data || !['available', 'unavailable'].includes(data.status) || data.fixtureId !== event.id || data.sport !== event.sport || data.route !== event.route
     || data.homeId !== event.homeId || data.awayId !== event.awayId || stamp(data.startTime) !== start
     || !Number.isFinite(fetched) || fetched > current + MINUTE || fetched >= start || current - fetched > MAX_OBSERVATION_AGE
     || !Array.isArray(data.quotes)) return unavailable('Brak świeżego odczytu dla dokładnie tego spotkania.');
   const wanted = selectionFor(pick, event, options);
   if (!wanted) return unavailable('Brak jednoznacznego rynku, wyboru lub zakresu rozliczenia tego typu.');
+  const conflict = wanted.market === 'player_prop' && Array.isArray(data.unavailableMarkets) && data.unavailableMarkets.find(row => row?.market === 'player_prop' && row.reasonCode === 'inconsistent_ladder'
+    && row.playerId === wanted.playerId && row.teamId === wanted.teamId && row.metric === wanted.metric);
+  if (conflict) return { ...unavailable('Źródło podaje sprzeczne ceny progów tego zawodnika i statystyki. Kurs został pominięty.'), reasonCode: 'source_conflict' };
+  if (data.status !== 'available') return unavailable('Źródło nie udostępnia potwierdzonego zestawu cen.');
   const groups = new Map(), rejected = new Set();
   for (const quote of data.quotes.slice(0, 510)) {
     if (!matchesMarket(quote, wanted)) continue;
@@ -150,11 +165,12 @@ function pickDescriptor(pick, options) {
 }
 
 const displayedTime = value => value ? new Date(value).toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'niepodana';
+const shortTime = value => new Date(value).toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 const scopeLabel = { including_overtime: 'z dogrywką', including_overtime_shootout: 'z dogrywką i karnymi', regulation_90: '90 minut', including_overtime_excluding_shootout: 'z dogrywką, bez karnych' };
 function contentHTML(result) {
-  if (result.status !== 'matched') return `<span class="pick-odds-unavailable" title="${esc(result.reason)}">Kurs niedostępny</span>`;
-  const title = `Odczyt: ${displayedTime(result.observedAt)}. Potwierdzona aktualizacja ceny: ${displayedTime(result.quotedAt)}. ${result.sourceRecordUpdatedAt ? `Rekord źródła z: ${displayedTime(result.sourceRecordUpdatedAt)}; nie jest to potwierdzony czas zmiany ceny u bukmachera. ` : ''}${result.freshness === 'unverified' ? 'Świeżość kursu niepotwierdzona. ' : ''}Zakres: ${scopeLabel[result.scope]}. Dane informacyjne — sprawdź ofertę.`;
-  return `<strong class="pick-odds-value" title="${esc(title)}">Kurs ${result.decimal.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong><small class="pick-odds-source" title="${esc(title)}">${esc(result.provider)} · odczyt</small>`;
+  if (result.status !== 'matched') return `<span class="pick-odds-unavailable" title="${esc(result.reason)}">${result.reasonCode === 'source_conflict' ? 'Sprzeczne kursy w źródle' : 'Kurs niedostępny'}</span>`;
+  const title = `Odczyt: ${displayedTime(result.observedAt)}. Aktualizacja podana przez źródło: ${displayedTime(result.quotedAt)}. ${result.sourceRecordUpdatedAt ? `Rekord źródła z: ${displayedTime(result.sourceRecordUpdatedAt)}; nie jest to potwierdzony czas zmiany ceny u bukmachera. ` : ''}${result.freshness === 'unverified' ? 'Świeżość kursu niepotwierdzona. ' : ''}Zakres: ${scopeLabel[result.scope]}. Dane informacyjne — sprawdź ofertę tego samego bukmachera.`;
+  return `<strong class="pick-odds-value" title="${esc(title)}">Kurs ${result.decimal.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong><small class="pick-odds-source" title="${esc(title)}">${esc(result.provider)} · ${esc(result.source?.includes('ESPN') ? 'ESPN' : 'źródło')}</small><small class="pick-odds-observed">odczyt ${esc(shortTime(result.observedAt))}</small>${result.sourceRecordUpdatedAt ? `<small class="pick-odds-record">Rekord ESPN: ${esc(shortTime(result.sourceRecordUpdatedAt))}</small>` : ''}<small class="pick-odds-freshness">${result.freshness === 'unverified' ? 'Aktualność ceny niepotwierdzona' : `Aktualizacja źródła: ${esc(shortTime(result.quotedAt))}`}</small>`;
 }
 
 export function pickOddsContentHTML(data, event, pick, options = {}) {

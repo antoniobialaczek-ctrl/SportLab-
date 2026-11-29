@@ -1,0 +1,169 @@
+{
+  "verifiedAt": "2026-11-29T20:58:31.305Z",
+  "sourceObservedAt": "2026-11-29T20:56:17.058Z",
+  "replayClock": "2026-11-29T20:56:17.058Z",
+  "fixture": {
+    "id": "basketball/nba:401910051",
+    "sport": "nba",
+    "route": "basketball/nba",
+    "homeId": "29",
+    "awayId": "13",
+    "startTime": "2026-11-29T21:00Z"
+  },
+  "sourceURLs": {
+    "summary": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910051",
+    "propsPage1": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/401910051/competitions/401910051/odds/100/propBets?limit=1000&page=1",
+    "propsPage2": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/401910051/competitions/401910051/odds/100/propBets?limit=1000&page=2",
+    "rosters": [
+      "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/29/roster",
+      "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/13/roster"
+    ]
+  },
+  "mockedSources": false,
+  "summaryAndBothRostersVerified": true,
+  "coherentCollectionCount": 1161,
+  "before": {
+    "status": "available",
+    "acceptedQuotes": 277
+  },
+  "after": {
+    "status": "available",
+    "acceptedQuotes": 230,
+    "rejectedLadders": [
+      {
+        "market": "player_prop",
+        "playerId": "3945274",
+        "teamId": "13",
+        "metric": "REB",
+        "reasonCode": "inconsistent_ladder",
+        "reason": "Sprzeczne kursy progów tego zawodnika: różne ceny tej samej linii lub niższy kurs trudniejszego progu. Cały zestaw tej statystyki został pominięty."
+      },
+      {
+        "market": "player_prop",
+        "playerId": "4433136",
+        "teamId": "13",
+        "metric": "REB",
+        "reasonCode": "inconsistent_ladder",
+        "reason": "Sprzeczne kursy progów tego zawodnika: różne ceny tej samej linii lub niższy kurs trudniejszego progu. Cały zestaw tej statystyki został pominięty."
+      },
+      {
+        "market": "player_prop",
+        "playerId": "4594326",
+        "teamId": "29",
+        "metric": "REB",
+        "reasonCode": "inconsistent_ladder",
+        "reason": "Sprzeczne kursy progów tego zawodnika: różne ceny tej samej linii lub niższy kurs trudniejszego progu. Cały zestaw tej statystyki został pominięty."
+      },
+      {
+        "market": "player_prop",
+        "playerId": "4903027",
+        "teamId": "29",
+        "metric": "REB",
+        "reasonCode": "inconsistent_ladder",
+        "reason": "Sprzeczne kursy progów tego zawodnika: różne ceny tej samej linii lub niższy kurs trudniejszego progu. Cały zestaw tej statystyki został pominięty."
+      }
+    ],
+    "retainedPricesUnchanged": true
+  },
+  "liveCases": [
+    {
+      "playerId": "4433136",
+      "teamId": "13",
+      "metric": "REB",
+      "lower": {
+        "threshold": 5,
+        "decimal": 5.31,
+        "sourceRecordUpdatedAt": "2026-11-29T12:52:00.000Z"
+      },
+      "higher": {
+        "threshold": 7,
+        "decimal": 1.114943,
+        "sourceRecordUpdatedAt": "2026-11-29T08:15:00.000Z"
+      }
+    },
+    {
+      "playerId": "4594326",
+      "teamId": "29",
+      "metric": "REB",
+      "lower": {
+        "threshold": 2,
+        "decimal": 2.59,
+        "sourceRecordUpdatedAt": "2026-11-29T12:52:00.000Z"
+      },
+      "higher": {
+        "threshold": 4,
+        "decimal": 1.666667,
+        "sourceRecordUpdatedAt": "2026-11-29T08:15:00.000Z"
+      }
+    },
+    {
+      "playerId": "4903027",
+      "teamId": "29",
+      "metric": "REB",
+      "lower": {
+        "threshold": 3,
+        "decimal": 2.59,
+        "sourceRecordUpdatedAt": "2026-11-29T12:52:00.000Z"
+      },
+      "higher": {
+        "threshold": 6,
+        "decimal": 1.393701,
+        "sourceRecordUpdatedAt": "2026-11-29T08:15:00.000Z"
+      }
+    }
+  ],
+  "targetedRejectedAfter": true,
+  "limits": [
+    "Before/after code replay uses the actual recorded observation clock and raw source snapshot. It is not a claim that this prematch offer remains available after match start.",
+    "All displayed prices remain source observations rather than verified current bookmaker prices.",
+    "No observed milestone row contained active, suspended or availability flags; none are inferred.",
+    "No arbitrary price ceiling or easier-threshold replacement was used."
+  ],
+  "matchPriceAudit": {
+    "observedAt": "2026-11-29T20:53:03.576Z",
+    "fixture": {
+      "sport": "nba",
+      "route": "basketball/nba",
+      "id": "basketball/nba:401910051",
+      "homeId": "29",
+      "awayId": "13",
+      "startTime": "2026-11-29T21:00:00.000Z"
+    },
+    "quotes": [
+      {
+        "market": "winner",
+        "line": null,
+        "prices": [
+          {
+            "side": "home",
+            "american": 169,
+            "decimal": 2.69
+          },
+          {
+            "side": "away",
+            "american": -203,
+            "decimal": 1.492611
+          }
+        ]
+      },
+      {
+        "market": "total_points",
+        "line": 229.5,
+        "prices": [
+          {
+            "side": "over",
+            "american": -108,
+            "decimal": 1.925926
+          },
+          {
+            "side": "under",
+            "american": -112,
+            "decimal": 1.892857
+          }
+        ]
+      }
+    ],
+    "validSourcePreserved": true,
+    "changedSelectionDetailsSuppressOnlyTotal": true
+  }
+}

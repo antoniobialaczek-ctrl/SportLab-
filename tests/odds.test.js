@@ -113,15 +113,57 @@ test('started, completed, postponed and past fixtures never expose prematch quot
   assert.equal(extractOdds(source(), fixture, { now: Date.parse(fixture.startTime) }).status, 'closed');
 });
 
-test('only source timestamps affect freshness; fetched time, future or malformed timestamps never certify it', () => {
+test('missing timestamps stay unverified, while stale, future, malformed or contradictory supplied timestamps suppress a price', () => {
   const data = source(); data.pickcenter[0].lastUpdated = '2026-11-18T11:55Z';
   assert.equal(extract(data).quotes[0].freshness, 'fresh');
   assert.equal(extract(data).quotes[0].quotedAt, '2026-11-18T11:55:00.000Z');
   data.pickcenter[0].lastUpdated = '2026-11-18T11:00:00Z';
-  assert.equal(extract(data).quotes[0].freshness, 'stale');
+  assert.equal(extract(data).quotes.length, 0);
   for (const value of ['2026-11-18T12:01:00Z', '2026-02-30T11:55:00Z', now, '18/11/2026']) {
-    data.pickcenter[0].lastUpdated = value; assert.equal(extract(data).quotes[0].freshness, 'unverified');
-    assert.equal(extract(data).quotes[0].quotedAt, null);
+    data.pickcenter[0].lastUpdated = value; assert.equal(extract(data).quotes.length, 0);
+  }
+  data.pickcenter[0].lastUpdated = '2026-11-18T11:55:00Z';
+  data.pickcenter[0].moneyline.updatedAt = '2026-11-18T11:56:00Z';
+  assert.equal(extract(data).quotes.length, 0);
+  data.pickcenter[0].moneyline.updatedAt = '2026-11-18T11:55:00Z';
+  assert.equal(extract(data).quotes[0].freshness, 'fresh');
+});
+
+test('selection tracking must corroborate the exact sport, straight market, direction and close total line', () => {
+  const data = withTotals(), row = data.pickcenter[0];
+  const tags = { sport: 'basketball', league: 'nba', gameId: '401910007', betSide: 'over', betType: 'straight', betDetails: 'Over:238.5' };
+  row.total.over.close.link = { tracking: { tags } };
+  assert.equal(extract(data).quotes.find(q => q.market === 'total_points').line, 238.5);
+  for (const change of [{ sport: 'hockey' }, { league: 'nhl' }, { gameId: '999999' }, { betType: 'parlay' }, { betSide: 'under' },
+    { betDetails: 'Over:236.5' }, { betDetails: 'Under:238.5' }, { betDetails: 'Spread:MEM+4.5' }, { betDetails: 238.5 }]) {
+    const changed = structuredClone(data); Object.assign(changed.pickcenter[0].total.over.close.link.tracking.tags, change);
+    const result = extract(changed);
+    assert.equal(result.quotes.some(q => q.market === 'total_points'), false);
+    assert.equal(result.quotes.some(q => q.market === 'winner'), true);
+  }
+  for (const change of [close => close.line = '+4.5', close => close.link = { tracking: { tags: { sport: 'hockey' } } },
+    close => close.link = { tracking: { tags: { betDetails: 'Over:238.5' } } }, close => close.link = { tracking: { tags: [] } }]) {
+    const changed = structuredClone(data); change(changed.pickcenter[0].moneyline.home.close);
+    const result = extract(changed);
+    assert.equal(result.quotes.some(q => q.market === 'winner'), false);
+    assert.equal(result.quotes.some(q => q.market === 'total_points'), true);
+  }
+});
+
+test('explicit suspended, closed, live or unavailable source markets and selections cannot expose pregame odds', () => {
+  for (const change of [row => row.suspended = true, row => row.isAvailable = false, row => row.status = 'SUSPENDED', row => row.status = { type: { state: 'live' } }, row => row.status = { type: { state: 'in' } }, row => row.status = { type: { state: 'post' } }]) {
+    const data = withTotals(); change(data.pickcenter[0]); assert.equal(extract(data).quotes.length, 0);
+  }
+  for (const change of [row => row.moneyline.isSuspended = true, row => row.moneyline.home.closed = true,
+    row => row.moneyline.home.close.active = false, row => row.moneyline.home.close.status = 'STATUS_CLOSED']) {
+    const data = withTotals(); change(data.pickcenter[0]);
+    assert.equal(extract(data).quotes.some(q => q.market === 'winner'), false);
+    assert.equal(extract(data).quotes.some(q => q.market === 'total_points'), true);
+  }
+  for (const change of [row => row.total.settled = true, row => row.total.over.isOpen = false, row => row.total.under.close.status = 'UNAVAILABLE']) {
+    const data = withTotals(); change(data.pickcenter[0]);
+    assert.equal(extract(data).quotes.some(q => q.market === 'total_points'), false);
+    assert.equal(extract(data).quotes.some(q => q.market === 'winner'), true);
   }
 });
 
@@ -136,12 +178,12 @@ test('football and NHL cannot silently reinterpret two-way prices as a 90-minute
 
 test('view escapes source names and explicitly labels unknown scope and update time', () => {
   const data = source(); data.pickcenter[0].provider.name = '<img src=x onerror=1>';
-  const result = extract(data), event = { ...fixture, home: 'Test A', away: 'Test B' };
-  const html = oddsHTML(result, event);
+  const result = extract(data), event = { ...fixture, home: 'Test A', away: 'Test B', state: 'pre' };
+  const html = oddsHTML(result, event, { now });
   assert.ok(!html.includes('<img')); assert.match(html, /&lt;img/);
   assert.match(html, /Świeżość niepotwierdzona/); assert.match(html, /nie potwierdza zasad/);
   assert.match(html, /Aktualizacja kursu w źródle: niepodany/);
-  assert.ok(!oddsHTML(result, { ...event, id: 'wrong' }).includes('<table>'));
+  assert.ok(!oddsHTML(result, { ...event, id: 'wrong' }, { now }).includes('<table>'));
 });
 
 test('odds API validates all bindings before source access and handles missing source without fabricating prices', async t => {
@@ -164,7 +206,7 @@ test('NHL total-goal prices require an explicit full overtime and shootout scope
   const result = extractOdds(data, nhl, { now }); const total = result.quotes.find(q => q.market === 'total_goals');
   assert.equal(total.line, 5.5); assert.equal(total.scope, 'including_overtime_shootout');
   assert.deepEqual(total.outcomes.map(q => q.direction), ['over', 'under']);
-  const html = oddsHTML(result, { ...nhl, date: nhl.startTime, home: 'A', away: 'B', state: 'pre' });
+  const html = oddsHTML(result, { ...nhl, date: nhl.startTime, home: 'A', away: 'B', state: 'pre' }, { now });
   assert.match(html, /5,5 gola/); assert.doesNotMatch(html, /5,5 pkt/);
   for (const label of ['Total', 'Total (including overtime)', 'Total (including overtime excluding shootouts)', 'Total first period (including overtime and shootouts)', 'Team total (including overtime and shootouts)']) {
     row.total.displayName = label;
