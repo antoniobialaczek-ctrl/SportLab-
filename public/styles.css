@@ -144,12 +144,12 @@ body.modal-open{overflow:hidden}.modal-open .back-to-top{visibility:hidden}
   .date-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:9px;gap:7px}
   .date-navigation{grid-column:1/-1;gap:6px}.date-field{flex:1}.date-toolbar .date-field input{width:100%;order:initial}
   .date-navigation>button{order:initial;grid-column:auto;width:44px}
-  .date-toolbar>button{width:100%;grid-column:auto;font-size:12px;min-height:40px}.date-toolbar #refresh{margin:0}
+  .date-toolbar>button{width:100%;grid-column:auto;font-size:12px;min-height:44px}.date-toolbar #refresh{margin:0}
   .betting-overview{padding:16px}.betting-overview>h2,.daily-mode .betting-overview>h2{font-size:23px}
   .other-views{margin:14px 0 10px!important}.other-views .market-tabs button{font-size:12px;padding:9px 5px;min-height:44px}
   .daily-extra-filters{grid-template-columns:minmax(0,1fr) 120px;gap:7px;margin:12px 0 6px}.daily-extra-filters>input,.daily-extra-filters>select{font-size:12px;padding:10px;min-height:44px}
   .daily-settings{margin:6px 0 12px!important}.daily-settings>summary{min-height:44px!important;padding:8px 0!important}
-  .section-nav{top:6px;padding:5px;gap:5px;margin-bottom:18px;border-radius:10px}.section-nav a{font-size:11px;padding:8px 10px;min-height:42px}
+  .section-nav{top:6px;padding:5px;gap:5px;margin-bottom:18px;border-radius:10px}.section-nav a{font-size:11px;padding:8px 10px;min-height:44px}
   #betting-summary>section>h3{font-size:20px}#betting-summary>section+section{margin-top:24px;padding-top:20px}
   .matches-heading{margin-top:25px}.matches-heading h2{font-size:21px}.back-to-top{right:12px;bottom:12px;font-size:11px;padding:9px 12px}
   .dialog{padding:14px;max-height:94dvh}.dialog>.row{top:-14px;margin:-1px -4px 14px;padding:9px 4px;gap:8px}.dialog>.row h2{font-size:17px;max-width:calc(100% - 92px)}.dialog #close{font-size:11px;padding:9px 10px}
