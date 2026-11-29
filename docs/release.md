@@ -59,3 +59,8 @@ Opublikowano dodatkowe porównania sum rożnych, żółtych kartek, strzałów i
 ## Czytelniejsza strona i nawigacja — 29 listopada 2026
 
 Opublikowano widoczne przełączniki analiz, wyszukiwarkę, nawigację daty i skróty między sekcjami. Rozwinięte uzasadnienia i wykresy zachowują stan podczas aktualizacji. Mobilne tabele dodatkowych statystyk mają pionowy układ, a przycisk zamknięcia długiej analizy pozostaje widoczny. 418 testów i kompilacja przeszły lokalnie, w CI i podczas budowania na Vercel. Rzeczywisty publiczny przepływ sprawdzono w szerokościach 320, 390 i 1440 pikseli, z niezależnymi uzasadnieniami pięciu pozycji kursowych, prawidłowymi tabelami i własną linią. Zachowano źródła i zasady analiz. [Dowody i ograniczenia](ui-polish-release.json).
+
+
+## Spójność kursów NBA i pozostałych rynków — 29 listopada 2026
+
+Naprawiono akceptowanie sprzecznych progów zawodników oraz łączenie niekompletnych reprezentacji ceny. Na rzeczywistym zapisanym odczycie NBA usunięto cztery sprzeczne zestawy zbiórek; 230 pozostałych cen zachowano bez zmian. Kursy meczowe wymagają zgodnych linków, linii i poprawnych znaczników czasu. Przy cenie widać dostawcę, moment odczytu oraz niepotwierdzoną aktualność; czas rekordu ESPN jest osobny. Analizy pozostają dostępne po odrzuceniu ceny. 429 testów i kompilacja przeszły lokalnie, w CI i podczas budowania na Vercel. Publiczna strona potwierdziła dopasowanie 17 wyświetlanych kursów, spójność 434 cen API, brak cen dla odrzuconych zestawów i widok mobilny bez błędów JavaScript. [Dowody wydania i ograniczenia](odds-integrity-release.json).

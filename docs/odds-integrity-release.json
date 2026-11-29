@@ -1,0 +1,81 @@
+{
+  "verifiedAt": "2026-11-29T21:15:39.327103+00:00",
+  "sourceCommit": "5848269e21d4615c62ede97859f98fba5c9a2b28",
+  "deploymentId": "dpl_Cdo8yyb2rsRgf2s2kPttqiu6fk9m",
+  "deploymentState": "READY",
+  "productionURL": "https://sportlab-2-analizy.vercel.app",
+  "ci": {
+    "runId": 46310877439,
+    "conclusion": "success",
+    "tests": 429,
+    "failures": 0,
+    "command": "npm run check"
+  },
+  "localRealSources": {
+    "target": "http://127.0.0.1:3290",
+    "mockedLiveSources": false,
+    "matchedBadges": 11,
+    "apiQuotesChecked": 209,
+    "scopedConflictDiagnostics": 6,
+    "everyDisplayedPriceMatchesExactApiSelection": true,
+    "everyAmericanDecimalPairConsistent": true,
+    "noInvertedAcceptedMilestoneLadders": true,
+    "rejectedPlayerMetricsHaveNoPrices": true,
+    "visibleProviderAndObservationTime": true,
+    "visibleUnverifiedFreshness": true,
+    "visibleOlderSourceRecordTime": true,
+    "realSnapshotReplay": {
+      "observedAt": "2026-11-29T20:56:17.058Z",
+      "currentOfferClaimed": false,
+      "actualRetainedPlayerPriceRecordTimeVisible": true,
+      "conflictingReboundPriceRemoved": true,
+      "explicitConflictMessage": true
+    },
+    "sourcePanelRetained": true,
+    "mobileNoOverflow": true,
+    "pageErrors": []
+  },
+  "productionRealSources": {
+    "target": "https://sportlab-2-analizy.vercel.app",
+    "mockedLiveSources": false,
+    "matchedBadges": 17,
+    "apiQuotesChecked": 434,
+    "scopedConflictDiagnostics": 12,
+    "everyDisplayedPriceMatchesExactApiSelection": true,
+    "everyAmericanDecimalPairConsistent": true,
+    "noInvertedAcceptedMilestoneLadders": true,
+    "rejectedPlayerMetricsHaveNoPrices": true,
+    "visibleProviderAndObservationTime": true,
+    "visibleUnverifiedFreshness": true,
+    "visibleOlderSourceRecordTime": false,
+    "realSnapshotReplay": {
+      "observedAt": "2026-11-29T20:56:17.058Z",
+      "currentOfferClaimed": false,
+      "actualRetainedPlayerPriceRecordTimeVisible": true,
+      "conflictingReboundPriceRemoved": true,
+      "explicitConflictMessage": true
+    },
+    "sourcePanelRetained": true,
+    "mobileNoOverflow": true,
+    "pageErrors": []
+  },
+  "recordedSourceAudit": "odds-source-integrity-audit.json",
+  "runtimeLogs": {
+    "checkedAt": "2026-11-29T21:15:12.329Z",
+    "window": "10m",
+    "levels": [
+      "error",
+      "fatal"
+    ],
+    "matchingEntries": 0,
+    "limitation": "No matching logs does not replace executed browser/API checks."
+  },
+  "limits": [
+    "Rejects contradictory price ladders instead of capping, averaging, modifying prices or substituting an easier threshold.",
+    "All230 retained prices in the recorded277-price before/after audit remained identical. The historical snapshot replay uses its actual observation clock; it is not a current-offer claim.",
+    "Live-source production checks verified17 displayed matched badges and434 API quotes at that observation; counts can change with source availability.",
+    "Current offer availability and bookmaker price-update time remain unverified where the source lacks them. ESPN record time is displayed separately from fetch time.",
+    "DraftKings source observations do not establish the price offered by a different bookmaker.",
+    "No probability, expected value, paid provider, model experiment or history-workflow change was introduced."
+  ]
+}
