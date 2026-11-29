@@ -54,3 +54,8 @@ Opublikowano analizę drużyn NHL oraz uzasadnienia typów na strzały na bramk�
 ## Piłka: rożne, żółte kartki i strzały — 28 listopada 2026
 
 Opublikowano dodatkowe porównania sum rożnych, żółtych kartek, strzałów i strzałów celnych po 90 minutach, z argumentami za i przeciw, wykresami oraz własną linią. 418 testów i kompilacja przeszły lokalnie, w CI i podczas budowania na Vercel. Publiczna strona potwierdziła po osiem wcześniejszych meczów obu drużyn dla każdej z czterech statystyk Leeds–Coventry, zgodność wykresów z odpowiedzią źródła, niezależne ręczne linie i widok mobilny bez błędów JavaScript. Kursów dla nowych rynków ani reguł rozliczania kartek nie zgadywano. [Dowody wydania i ograniczenia](football-extra-analysis-release.json).
+
+
+## Czytelniejsza strona i nawigacja — 29 listopada 2026
+
+Opublikowano widoczne przełączniki analiz, wyszukiwarkę, nawigację daty i skróty między sekcjami. Rozwinięte uzasadnienia i wykresy zachowują stan podczas aktualizacji. Mobilne tabele dodatkowych statystyk mają pionowy układ, a przycisk zamknięcia długiej analizy pozostaje widoczny. 418 testów i kompilacja przeszły lokalnie, w CI i podczas budowania na Vercel. Rzeczywisty publiczny przepływ sprawdzono w szerokościach 320, 390 i 1440 pikseli, z niezależnymi uzasadnieniami pięciu pozycji kursowych, prawidłowymi tabelami i własną linią. Zachowano źródła i zasady analiz. [Dowody i ograniczenia](ui-polish-release.json).

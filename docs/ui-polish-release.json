@@ -1,0 +1,119 @@
+{
+  "verifiedAt": "2026-11-29T20:23:18.965649+00:00",
+  "sourceCommit": "b0594365efc95c557324bd813b79ce0b6f192121",
+  "deploymentId": "dpl_94RUAt8BdW1qQPXhGCWeRuLsBtos",
+  "deploymentState": "READY",
+  "productionURL": "https://sportlab-2-analizy.vercel.app",
+  "ci": {
+    "runId": 46305947079,
+    "conclusion": "success",
+    "tests": 418,
+    "failures": 0,
+    "command": "npm run check"
+  },
+  "localRealSources": {
+    "target": "http://127.0.0.1:3280",
+    "mockedSources": false,
+    "visibleViewNavigation": true,
+    "independentPricedExplanationsTested": true,
+    "pricedExplanations": 4,
+    "searchVisible": true,
+    "searchNoScoreRefetch": true,
+    "datePreviousTodayNext": true,
+    "polishDay": "2026-11-29",
+    "nbaPlayerFirst": true,
+    "playerSectionTopMobile": 606.15625,
+    "quickSectionLinks": true,
+    "disclosuresSurviveAsyncRendersAndViewChanges": true,
+    "footballInitialCards": 2,
+    "footballExpandedCards": 4,
+    "extraChartsStayOpen": true,
+    "manualLineRetained": true,
+    "footballFixture": "soccer/ita.1:401875095",
+    "extraSamples": {
+      "corners": {
+        "home": 8,
+        "away": 8
+      },
+      "yellowCards": {
+        "home": 8,
+        "away": 8
+      },
+      "shots": {
+        "home": 8,
+        "away": 8
+      },
+      "shotsOnTarget": {
+        "home": 8,
+        "away": 8
+      }
+    },
+    "stackedMobileTableMatchesSource": true,
+    "stickyModalClose": true,
+    "bodyScrollLock": true,
+    "desktopAnd320And390NoOverflow": true,
+    "pageErrors": []
+  },
+  "productionRealSources": {
+    "target": "https://sportlab-2-analizy.vercel.app",
+    "mockedSources": false,
+    "visibleViewNavigation": true,
+    "navigationTouchTargets44px": true,
+    "independentPricedExplanationsTested": true,
+    "pricedExplanations": 5,
+    "searchVisible": true,
+    "searchNoScoreRefetch": true,
+    "datePreviousTodayNext": true,
+    "polishDay": "2026-11-29",
+    "nbaPlayerFirst": true,
+    "playerSectionTopMobile": 608.15625,
+    "quickSectionLinks": true,
+    "disclosuresSurviveAsyncRendersAndViewChanges": true,
+    "footballInitialCards": 2,
+    "footballExpandedCards": 4,
+    "extraChartsStayOpen": true,
+    "manualLineRetained": true,
+    "footballFixture": "soccer/ita.1:401875095",
+    "extraSamples": {
+      "corners": {
+        "home": 8,
+        "away": 8
+      },
+      "yellowCards": {
+        "home": 8,
+        "away": 8
+      },
+      "shots": {
+        "home": 8,
+        "away": 8
+      },
+      "shotsOnTarget": {
+        "home": 8,
+        "away": 8
+      }
+    },
+    "stackedMobileTableMatchesSource": true,
+    "stickyModalClose": true,
+    "bodyScrollLock": true,
+    "desktopAnd320And390NoOverflow": true,
+    "pageErrors": []
+  },
+  "review": "Read-only review identified the daily-fixture disclosure identity gap. Added exact daily-fixture binding; real browser verification confirmed separate states for multiple priced explanations.",
+  "runtimeLogs": {
+    "checkedAt": "2026-11-29T20:22:47.600Z",
+    "window": "10m",
+    "levels": [
+      "error",
+      "fatal"
+    ],
+    "matchingEntries": 0,
+    "limitation": "No matching entries does not replace the executed browser and API checks."
+  },
+  "limits": [
+    "Presentation and navigation changes only. Source feeds, analysis rules, odds matching, model experiment and history workflow were not changed.",
+    "Disclosure state is bounded and held for the current browser session, separately by sport, league, day, view, fixture and metric. It is not a cross-device preference store.",
+    "Football initially shows two team analyses, with further cards available on request; no available fixture was deleted.",
+    "The mobile table uses the same actual data as the desktop table, including missing values. It does not fill or estimate unavailable statistics.",
+    "No paid service, dependency, tracking script or additional provider was added."
+  ]
+}
