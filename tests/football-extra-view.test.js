@@ -22,13 +22,15 @@ test('football extra cards retain an analytical direction and explicit yellow-ca
   assert.match(html, /Sprawdź kurs i zasady dokładnie tego rynku/);
   assert.doesNotMatch(html, /Kurs \d|expectedValue|probability|\d%/);
   assert.match(html, /data-football-extra-line data-fixture-id="soccer\/eng\.1:401000999" data-metric="corners"/);
+  assert.match(html, /<th scope="row">Home FC<\/th><td data-label="Mecze">8<\/td>/);
+  for (const label of ['Własne / mecz', 'Rywale / mecz', 'Suma / mecz', 'Suma ostatnich 5']) assert.ok(html.includes(`data-label="${label}"`));
 });
 
 test('null extra statistics stay missing while genuine zero observations remain on a zero-baseline chart', () => {
   const data = result(); data.metrics[0].home.averageOwn = null;
   data.metrics[0].away.recent[1] = { ...data.metrics[0].away.recent[1], own: null, against: null, total: null };
   const html = footballExtraDetailHTML(data, event);
-  assert.match(html, /<td>—<\/td>/); assert.match(html, /data-total="0"/); assert.match(html, /data-zero-baseline="true"/);
+  assert.match(html, /<td data-label="Własne \/ mecz">—<\/td>/); assert.match(html, /data-total="0"/); assert.match(html, /data-zero-baseline="true"/);
   assert.equal((html.match(/data-total="0"/g) || []).length, 4);
   assert.doesNotMatch(html, /NaN|Infinity/);
   assert.match(html, /sumę statystyki obu drużyn/);

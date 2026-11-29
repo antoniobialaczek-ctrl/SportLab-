@@ -34,12 +34,12 @@ const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const number = value => Number.isFinite(value) ? value.toFixed(3) : '—';
 const percent = value => Number.isFinite(value) ? `${(value * 100).toFixed(1)}%` : '—';
-const localDate = value => value ? new Date(value).toLocaleString('pl-PL') : '—';
+const localDate = value => value ? new Date(value).toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw' }) : '—';
 let sport = 'nba', league = 'all', events = [], archiveEvents = [], report = null, readinessReport = null, detailEvent = null, nextFixture = null;
 let loadController, detailController, previewController, lastDetailButton, renderVersion = 0;
 let viewAsOf = Math.floor(Date.now() / 60000) * 60000;
 let marketView = 'daily';
-let playerCardContext = '', playerCardAthlete = 'all', playerCardMetric = 'all', playerCardsExpanded = false, footballCardLimit = 6, nbaCardLimit = 4, nhlCardLimit = 4, footballExtraLimit = 2;
+let playerCardContext = '', playerCardAthlete = 'all', playerCardMetric = 'all', playerCardsExpanded = false, footballCardLimit = 2, nbaCardLimit = 4, nhlCardLimit = 4, footballExtraLimit = 2;
 let pickScreening = { minOdds: 1.5, band: 'all' };
 try {
   const saved = JSON.parse(localStorage.getItem('sportlab.pick-screening.v1'));
@@ -62,8 +62,8 @@ const playerForms = new Map(), fixtureDetails = new Map(), playerDrafts = new Ma
 let playerQueue = [], playerWorkers = 0;
 let detailRequests = 0;
 const detailWaiters = [];
-const today = new Date();
-$('date').value = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, '0'), String(today.getDate()).padStart(2, '0')].join('-');
+const todayInPoland = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw' }).format(new Date());
+$('date').value = todayInPoland();
 
 async function json(url, signal) {
   const response = await fetch(url, { signal });
@@ -338,7 +338,9 @@ function updateFootballExtraDetail(event) {
   const node = $('football-extra-detail');
   if (!node || detailEvent?.id !== event.id || !$('modal').classList.contains('on')) return;
   const focus = extraFocus(node);
+  const disclosures = new Map([...node.querySelectorAll('details')].map(detail => [disclosureKey(detail, node), detail.open]));
   node.innerHTML = footballExtraDetailHTML(footballExtraResult(event), event);
+  for (const detail of node.querySelectorAll('details')) if (disclosures.has(disclosureKey(detail, node))) detail.open = disclosures.get(disclosureKey(detail, node));
   restoreExtraForms(node, focus);
 }
 function requestFootballExtras(event, signal) {
@@ -397,7 +399,7 @@ function bindFootballAnalysisActions(upcoming, focus) {
   document.querySelectorAll('[data-bet-id]').forEach(button => button.onclick = () => detail(button.dataset.betId, button));
   const more = document.querySelector('[data-more-football]');
   if (more) more.onclick = () => {
-    footballCardLimit += 6;
+    footballCardLimit += 2;
     renderBetting();
     queuePreviews(upcoming.slice(0, footballCardLimit).filter(event => !previews.get(previewKey(event))?.data).slice(0, 12));
   };
@@ -469,10 +471,62 @@ function playerAnalysisSection(rows, loading) {
   const visibleCards = !playerCardsExpanded && count > 4 ? cards.replace('class="player-form-cards"', 'class="player-form-cards pfc-collapsed"') : cards;
   return `<section class="daily-player-section" data-player-analysis><h3>Zawodnicy — linia i ostatnie występy</h3><p class="small">Automatyczne porównania z historią. Brak kursu nie ukrywa wyników; linia analityczna nie jest rekomendacją.</p><div class="player-card-controls"><label>Zawodnik<select data-player-card-athlete><option value="all">Wszyscy zawodnicy</option>${playerCardAthlete !== 'all' && !athletes.has(playerCardAthlete) ? `<option value="${esc(playerCardAthlete)}" selected>Wybrany zawodnik — oczekiwanie na dane</option>` : ''}${[...athletes].sort((a, b) => a[1].localeCompare(b[1], 'pl')).map(([id, name]) => `<option value="${esc(id)}" ${id === playerCardAthlete ? 'selected' : ''}>${esc(name)}</option>`).join('')}</select></label><label>Statystyka<select data-player-card-metric><option value="all">Wszystkie</option>${metrics.map(([key, name]) => `<option value="${key}" ${key === playerCardMetric ? 'selected' : ''}>${name}</option>`).join('')}</select></label></div>${visibleCards || `<p class="small" role="status">${loading ? 'Pobieranie ostatnich występów zawodników…' : 'Brak aktualnej porównywalnej historii dla tego wyboru. Pełne dostępne dane znajdziesz w szczegółach.'}</p>`}${count > 4 ? `<button type="button" data-expand-player-cards>${playerCardsExpanded ? 'Pokaż mniej kart' : `Pokaż pozostałe karty (${count - 4})`}</button>` : ''}</section>`;
 }
+const dashboardDisclosures = new Map();
+let renderedDashboardContext = '';
+function disclosureKey(node, root) {
+  const path = [node.className, node.querySelector(':scope > summary')?.textContent.trim()];
+  for (let owner = node.parentElement; owner && owner !== root; owner = owner.parentElement) {
+    for (const name of ['data-fixture-id', 'data-daily-fixture', 'data-player-id', 'data-team-id', 'data-event-id', 'data-metric', 'data-extra-metric']) {
+      if (owner.hasAttribute(name)) path.push([name, owner.getAttribute(name)]);
+    }
+  }
+  return JSON.stringify(path);
+}
+function updateDashboardNavigation() {
+  const sections = [
+    ['.daily-player-section', 'daily-player-analysis', 'Zawodnicy'],
+    ['.football-daily-analysis', 'football-team-analysis', 'Wynik i gole'],
+    ['#nba-team-analysis', 'nba-team-analysis', 'Drużyny i punkty'],
+    ['#nhl-team-analysis', 'nhl-team-analysis', 'Drużyny i gole'],
+    ['#football-extra-analysis', 'football-extra-analysis', 'Rożne i kartki'],
+    ['.daily-priced-section', 'daily-priced-analysis', 'Typy z kursem'],
+  ].flatMap(([selector, id, label]) => {
+    const node = $('betting-summary').querySelector(selector);
+    if (!node) return [];
+    node.id = id;
+    return [{ node, id, label }];
+  }).sort((a, b) => a.node.compareDocumentPosition(b.node) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+  const html = sections.map(({ id, label }) => `<a href="#${id}">${label}</a>`).join('') + '<a href="#matches-section">Terminarz</a>';
+  if ($('section-nav').innerHTML !== html) $('section-nav').innerHTML = html;
+  $('section-nav').hidden = !sections.length;
+  $('screening-value').textContent = `od ${priceLabel(pickScreening.minOdds)}`;
+  $('today').setAttribute('aria-pressed', String($('date').value === todayInPoland()));
+}
 function renderBetting() {
+  const root = $('betting-summary');
+  const context = `${sport}:${league}:${$('date').value}:${marketView}`;
+  if (renderedDashboardContext) {
+    const saved = dashboardDisclosures.get(renderedDashboardContext) || new Map();
+    for (const node of root.querySelectorAll('details')) saved.set(disclosureKey(node, root), node.open);
+    dashboardDisclosures.set(renderedDashboardContext, saved);
+    if (dashboardDisclosures.size > 12) dashboardDisclosures.delete(dashboardDisclosures.keys().next().value);
+  }
+  const focus = root.contains(document.activeElement) && document.activeElement?.tagName === 'SUMMARY'
+    ? disclosureKey(document.activeElement.parentElement, root) : null;
+  renderBettingContent();
+  renderedDashboardContext = context;
+  const saved = dashboardDisclosures.get(context);
+  for (const node of root.querySelectorAll('details')) {
+    const key = disclosureKey(node, root);
+    if (saved?.has(key)) node.open = saved.get(key);
+    if (focus === key) node.querySelector(':scope > summary')?.focus({ preventScroll: true });
+  }
+  updateDashboardNavigation();
+}
+function renderBettingContent() {
   const focusedExtra = extraFocus($('betting-summary'));
   const playerContext = `${sport}:${league}:${$('date').value}`;
-  if (playerCardContext !== playerContext) { playerCardContext = playerContext; playerCardAthlete = 'all'; playerCardMetric = 'all'; playerCardsExpanded = false; footballCardLimit = 6; nbaCardLimit = 4; nhlCardLimit = 4; footballExtraLimit = 2; }
+  if (playerCardContext !== playerContext) { playerCardContext = playerContext; playerCardAthlete = 'all'; playerCardMetric = 'all'; playerCardsExpanded = false; footballCardLimit = 2; nbaCardLimit = 4; nhlCardLimit = 4; footballExtraLimit = 2; }
   const query = $('q').value.toLocaleLowerCase('pl'), status = $('status').value;
   const upcoming = events.filter(event => event.state === 'pre' && Date.parse(event.date) > Date.now()
     && (status === 'all' || status === 'pre')
@@ -590,10 +644,12 @@ function queuePreviews(selected) {
   void Promise.all([worker(), worker(), worker()]);
 }
 function nav() {
-  document.querySelector('[data-market-view=matches]').textContent = ['nhl', 'football'].includes(sport) ? 'Wynik i suma goli' : sport === 'nba' ? 'Wynik i suma punktów' : 'Wynik meczu';
+  const teamsButton = document.querySelector('[data-market-view=matches]');
+  teamsButton.textContent = 'Drużyny';
+  teamsButton.setAttribute('aria-label', ['nhl', 'football'].includes(sport) ? 'Drużyny — wynik i suma goli' : sport === 'nba' ? 'Drużyny — wynik i suma punktów' : 'Drużyny — wynik meczu');
   document.querySelector('.betting-overview > p.small').textContent = sport === 'football'
-    ? 'Analiza wyniku, goli i obu drużyn strzelających: forma, argumenty za i przeciw, kurs właściwego rynku. Wybierz mecz po pełne porównanie.'
-    : 'Linie zawodników z ostatnimi występami oraz lista typów z dopasowanym kursem. Skuteczność prognoz nie jest potwierdzona.';
+    ? 'Wynik, gole i statystyki dodatkowe. Forma drużyn, argumenty za i przeciw oraz kursy właściwych rynków.'
+    : 'Linie zawodników, ostatnie mecze i dopasowane kursy. Analiza historii nie potwierdza przyszłej skuteczności.';
   $('sports').innerHTML = Object.entries(sports).map(([key, title]) => `<button data-s="${key}" class="${key === sport ? 'active' : ''}" aria-pressed="${key === sport}">${title}</button>`).join('');
   $('leagues').innerHTML = leagues[sport].map(([key, title]) => `<button data-l="${key}" class="${key === league ? 'active' : ''}" aria-pressed="${key === league}">${title}</button>`).join('');
   $('leagues').hidden = leagues[sport].length === 1;
@@ -677,7 +733,7 @@ async function detail(id, button) {
   if (!event) return;
   detailEvent = event;
   detailController?.abort(); const controller = new AbortController(); detailController = controller;
-  lastDetailButton = button; $('modal').classList.add('on'); $('close').focus();
+  lastDetailButton = button; $('modal').classList.add('on'); document.body.classList.add('modal-open'); $('close').focus();
   $('mtitle').textContent = `${event.home} — ${event.away}`;
   $('detail').innerHTML = `<p class="small">${esc(event.league)} • ${esc(localDate(event.date))}</p>
     ${event.sport !== 'tennis' ? `<section class="player-analysis-section"><h3>Zawodnicy — forma i wykresy</h3><p class="small">Aktualna historia zawodników w tej lidze, również po wybraniu starszego meczu. Wybierz gracza i statystykę; data ostatniego dostępnego występu jest podana przy profilu.</p><div class="analysis-sides"><div id="players-home"><p class="small">Ładowanie: ${esc(event.home)}…</p></div><div id="players-away"><p class="small">Ładowanie: ${esc(event.away)}…</p></div></div></section>` : ''}
@@ -762,7 +818,7 @@ async function loadReadiness() {
 
 
 function closeDetail() {
-  detailController?.abort(); detailEvent = null; $('modal').classList.remove('on');
+  detailController?.abort(); detailEvent = null; $('modal').classList.remove('on'); document.body.classList.remove('modal-open');
   if (lastDetailButton?.isConnected) lastDetailButton.focus();
 }
 let searchTimer;
@@ -770,8 +826,19 @@ document.querySelectorAll('[data-market-view]').forEach(button => button.onclick
 $('pick-market').onchange = renderBetting;
 $('q').oninput = () => { clearTimeout(searchTimer); searchTimer = setTimeout(render, 150); }; $('status').onchange = render; $('date').onchange = () => { closeDetail(); load(); };
 $('refresh').onclick = () => { closeDetail(); load(); loadModel(); loadReadiness(); };
+$('today').onclick = () => {
+  const value = todayInPoland();
+  if ($('date').value !== value) { $('date').value = value; $('date').dispatchEvent(new Event('change')); }
+};
+document.querySelectorAll('[data-day-shift]').forEach(button => button.onclick = () => {
+  if (!$('date').value) $('date').value = todayInPoland();
+  $('date').stepUp(Number(button.dataset.dayShift));
+  $('date').dispatchEvent(new Event('change'));
+});
 $('show-archive').onclick = () => loadArchive(loadController?.signal, true);
 $('close').onclick = closeDetail;
+const topLink = document.querySelector('.back-to-top');
+window.addEventListener('scroll', () => { topLink.hidden = window.scrollY < 600; }, { passive: true });
 $('modal').onclick = event => { if (event.target === $('modal')) closeDetail(); };
 document.addEventListener('click', async click => {
   const save = click.target.closest('[data-journal-pick]');

@@ -38,7 +38,7 @@ function support(pick, event) {
   return `<p class="fex-support">${esc(event.home)}: <b>${ratio(pick.support?.home)}</b> · ${esc(event.away)}: <b>${ratio(pick.support?.away)}</b><small>wcześniejszych sum zgodnych z kierunkiem</small></p>`;
 }
 function teamRow(team, name) {
-  return `<tr><th scope="row">${esc(name)}</th><td>${integer(team?.sample) ? team.sample : '—'}</td><td>${number(team?.averageOwn)}</td><td>${number(team?.averageAgainst)}</td><td>${number(team?.averageTotal)}</td><td>${number(team?.last5?.averageTotal)}</td></tr>`;
+  return `<tr><th scope="row">${esc(name)}</th><td data-label="Mecze">${integer(team?.sample) ? team.sample : '—'}</td><td data-label="Własne / mecz">${number(team?.averageOwn)}</td><td data-label="Rywale / mecz">${number(team?.averageAgainst)}</td><td data-label="Suma / mecz">${number(team?.averageTotal)}</td><td data-label="Suma ostatnich 5">${number(team?.last5?.averageTotal)}</td></tr>`;
 }
 function comparisons(metric, event, detail) {
   const candidates = (Array.isArray(metric.candidates) ? metric.candidates : []).filter(pick => pick && pick.market === RULES[metric.key].market && pick.scope === 'regulation_90' && pick.line === metric.line && ['over', 'under'].includes(pick.direction));
