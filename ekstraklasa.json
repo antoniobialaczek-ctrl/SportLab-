@@ -17,12 +17,12 @@
     "seasonLimit": 15
   },
   "createdAt": "2026-11-19T10:01:10.307Z",
-  "fetchedAt": "2026-11-30T08:25:44.834Z",
+  "fetchedAt": "2026-12-01T09:17:44.179Z",
   "modelExperimentEligible": false,
   "coverage": {
     "complete": false,
     "from": "2026-08-11",
-    "to": "2026-11-29",
+    "to": "2026-11-30",
     "dayLimit": 3,
     "refreshDays": 7,
     "note": "Darmowy dzienny odczyt TheSportsDB: do 3 spotkań, bez gwarancji pełnego sezonu. Wynik jest dostępny od rzeczywistej obserwacji, z co najmniej 24h od rozpoczęcia meczu."
@@ -3903,7 +3903,7 @@
       "source": {
         "provider": "TheSportsDB",
         "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-27&l=4422",
-        "fetchedAt": "2026-11-30T08:25:32.832Z"
+        "fetchedAt": "2026-12-01T09:17:26.193Z"
       },
       "startTime": "2026-11-27T17:00:00.000Z",
       "status": "completed",
@@ -3940,7 +3940,7 @@
       "source": {
         "provider": "TheSportsDB",
         "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-27&l=4422",
-        "fetchedAt": "2026-11-30T08:25:32.832Z"
+        "fetchedAt": "2026-12-01T09:17:26.193Z"
       },
       "startTime": "2026-11-27T19:30:00.000Z",
       "status": "completed",
@@ -3977,7 +3977,7 @@
       "source": {
         "provider": "TheSportsDB",
         "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-28&l=4422",
-        "fetchedAt": "2026-11-30T08:25:38.871Z"
+        "fetchedAt": "2026-12-01T09:17:32.178Z"
       },
       "startTime": "2026-11-28T13:45:00.000Z",
       "status": "completed",
@@ -4014,7 +4014,7 @@
       "source": {
         "provider": "TheSportsDB",
         "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-28&l=4422",
-        "fetchedAt": "2026-11-30T08:25:38.871Z"
+        "fetchedAt": "2026-12-01T09:17:32.178Z"
       },
       "startTime": "2026-11-28T16:30:00.000Z",
       "status": "completed",
@@ -4051,7 +4051,7 @@
       "source": {
         "provider": "TheSportsDB",
         "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-28&l=4422",
-        "fetchedAt": "2026-11-30T08:25:38.871Z"
+        "fetchedAt": "2026-12-01T09:17:32.178Z"
       },
       "startTime": "2026-11-28T19:15:00.000Z",
       "status": "completed",
@@ -4088,7 +4088,7 @@
       "source": {
         "provider": "TheSportsDB",
         "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-29&l=4422",
-        "fetchedAt": "2026-11-30T08:25:44.834Z"
+        "fetchedAt": "2026-12-01T09:17:38.187Z"
       },
       "startTime": "2026-11-29T13:45:00.000Z",
       "status": "completed",
@@ -4125,7 +4125,7 @@
       "source": {
         "provider": "TheSportsDB",
         "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-29&l=4422",
-        "fetchedAt": "2026-11-30T08:25:44.834Z"
+        "fetchedAt": "2026-12-01T09:17:38.187Z"
       },
       "startTime": "2026-11-29T16:30:00.000Z",
       "status": "completed",
@@ -4162,12 +4162,49 @@
       "source": {
         "provider": "TheSportsDB",
         "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-29&l=4422",
-        "fetchedAt": "2026-11-30T08:25:44.834Z"
+        "fetchedAt": "2026-12-01T09:17:38.187Z"
       },
       "startTime": "2026-11-29T19:15:00.000Z",
       "status": "completed",
       "firstObservedAt": "2026-11-30T08:25:44.834Z",
       "resultAvailableAt": "2026-11-30T19:15:00.000Z",
+      "availabilityBasis": "observed-result",
+      "neutralSite": true,
+      "neutralSiteBasis": "unknown-assume-neutral"
+    },
+    {
+      "id": "soccer/pol.1:tsdb-2490329",
+      "sourceEventId": "tsdb-2490329",
+      "sourceRawEventId": "2490329",
+      "provider": "TheSportsDB",
+      "sport": "football",
+      "route": "soccer/pol.1",
+      "league": "pol.1",
+      "leagueId": "pol.1",
+      "date": "2026-11-30T18:00:00.000Z",
+      "home": "Korona Kielce",
+      "away": "Cracovia",
+      "homeId": "tsdb-135298",
+      "awayId": "tsdb-135294",
+      "homeScore": 0,
+      "awayScore": 1,
+      "state": "post",
+      "statusDetail": "Koniec meczu",
+      "homeRecord": null,
+      "awayRecord": null,
+      "forecast": {
+        "status": "withheld",
+        "reason": "Osobne źródło opisowe — bez zweryfikowanego modelu Ekstraklasy."
+      },
+      "source": {
+        "provider": "TheSportsDB",
+        "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-30&l=4422",
+        "fetchedAt": "2026-12-01T09:17:44.179Z"
+      },
+      "startTime": "2026-11-30T18:00:00.000Z",
+      "status": "completed",
+      "firstObservedAt": "2026-12-01T09:17:44.179Z",
+      "resultAvailableAt": "2026-12-01T18:00:00.000Z",
       "availabilityBasis": "observed-result",
       "neutralSite": true,
       "neutralSiteBasis": "unknown-assume-neutral"
@@ -5122,7 +5159,7 @@
     {
       "day": "2026-11-24",
       "sourceURL": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-24&l=4422",
-      "observedAt": "2026-11-30T08:25:14.833Z",
+      "observedAt": "2026-12-01T09:17:08.238Z",
       "rawCount": 0,
       "completedCount": 0,
       "possiblyTruncated": false,
@@ -5131,7 +5168,7 @@
     {
       "day": "2026-11-25",
       "sourceURL": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-25&l=4422",
-      "observedAt": "2026-11-30T08:25:20.847Z",
+      "observedAt": "2026-12-01T09:17:14.176Z",
       "rawCount": 0,
       "completedCount": 0,
       "possiblyTruncated": false,
@@ -5140,7 +5177,7 @@
     {
       "day": "2026-11-26",
       "sourceURL": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-26&l=4422",
-      "observedAt": "2026-11-30T08:25:26.821Z",
+      "observedAt": "2026-12-01T09:17:20.181Z",
       "rawCount": 0,
       "completedCount": 0,
       "possiblyTruncated": false,
@@ -5149,7 +5186,7 @@
     {
       "day": "2026-11-27",
       "sourceURL": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-27&l=4422",
-      "observedAt": "2026-11-30T08:25:32.832Z",
+      "observedAt": "2026-12-01T09:17:26.193Z",
       "rawCount": 2,
       "completedCount": 2,
       "possiblyTruncated": false,
@@ -5158,7 +5195,7 @@
     {
       "day": "2026-11-28",
       "sourceURL": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-28&l=4422",
-      "observedAt": "2026-11-30T08:25:38.871Z",
+      "observedAt": "2026-12-01T09:17:32.178Z",
       "rawCount": 3,
       "completedCount": 3,
       "possiblyTruncated": true,
@@ -5167,10 +5204,19 @@
     {
       "day": "2026-11-29",
       "sourceURL": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-29&l=4422",
-      "observedAt": "2026-11-30T08:25:44.834Z",
+      "observedAt": "2026-12-01T09:17:38.187Z",
       "rawCount": 3,
       "completedCount": 3,
       "possiblyTruncated": true,
+      "exclusions": []
+    },
+    {
+      "day": "2026-11-30",
+      "sourceURL": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-30&l=4422",
+      "observedAt": "2026-12-01T09:17:44.179Z",
+      "rawCount": 1,
+      "completedCount": 1,
+      "possiblyTruncated": false,
       "exclusions": []
     }
   ]
