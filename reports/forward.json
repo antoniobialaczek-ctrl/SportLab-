@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T22:03:03.746Z",
+  "generatedAt": "2026-12-02T02:18:16.464Z",
   "kind": "prospective",
   "modelVersion": "3.2.0",
   "validation": {
@@ -48,9 +48,9 @@
           "selection": {
             "target": 45,
             "minimumValid": 30,
-            "recorded": 19,
+            "recorded": 22,
             "settled": 0,
-            "pending": 19,
+            "pending": 22,
             "void": 0,
             "frozenAt": null
           },
@@ -87,9 +87,9 @@
           "selection": {
             "target": 45,
             "minimumValid": 30,
-            "recorded": 12,
+            "recorded": 24,
             "settled": 0,
-            "pending": 12,
+            "pending": 24,
             "void": 0,
             "frozenAt": null
           },
@@ -117,9 +117,9 @@
           "calibration": {
             "target": 60,
             "minimumValid": 40,
-            "recorded": 29,
+            "recorded": 30,
             "settled": 21,
-            "pending": 8,
+            "pending": 9,
             "void": 0,
             "frozenAt": null
           },
@@ -548,8 +548,8 @@
             "minimumValid": 40,
             "recorded": 60,
             "settled": 0,
-            "pending": 4,
-            "void": 56,
+            "pending": 3,
+            "void": 57,
             "frozenAt": null
           },
           "selection": {
@@ -579,9 +579,9 @@
     ]
   },
   "audit": {
-    "verified": 491,
+    "verified": 507,
     "legacyResearch": 43,
-    "checkedAt": "2026-12-01T22:03:03.746Z"
+    "checkedAt": "2026-12-02T02:18:16.464Z"
   },
   "note": "Prawdopodobieństwa rejestrowano prywatnie przed rozpoczęciem meczu, wyniki rozliczano wyłącznie z późniejszych zachowanych migawek. Nie są opublikowanymi prognozami. Metryki całego rejestru to opis badawczy, nie osobny końcowy test kalibracji.",
   "sports": {
@@ -597,10 +597,10 @@
         ]
       },
       "samples": {
-        "recorded": 112,
+        "recorded": 115,
         "settled": 93,
         "hiddenTestResults": 0,
-        "pending": 19,
+        "pending": 22,
         "void": 0
       },
       "metrics": {
@@ -784,10 +784,10 @@
             ]
           },
           "samples": {
-            "recorded": 112,
+            "recorded": 115,
             "settled": 93,
             "hiddenTestResults": 0,
-            "pending": 19,
+            "pending": 22,
             "void": 0
           },
           "metrics": {
@@ -974,10 +974,10 @@
         ]
       },
       "samples": {
-        "recorded": 104,
+        "recorded": 116,
         "settled": 92,
         "hiddenTestResults": 0,
-        "pending": 12,
+        "pending": 24,
         "void": 0
       },
       "metrics": {
@@ -1161,10 +1161,10 @@
             ]
           },
           "samples": {
-            "recorded": 104,
+            "recorded": 116,
             "settled": 92,
             "hiddenTestResults": 0,
-            "pending": 12,
+            "pending": 24,
             "void": 0
           },
           "metrics": {
@@ -1351,10 +1351,10 @@
         ]
       },
       "samples": {
-        "recorded": 206,
+        "recorded": 207,
         "settled": 196,
         "hiddenTestResults": 0,
-        "pending": 10,
+        "pending": 11,
         "void": 0
       },
       "metrics": {
@@ -2099,10 +2099,10 @@
             ]
           },
           "samples": {
-            "recorded": 29,
+            "recorded": 30,
             "settled": 21,
             "hiddenTestResults": 0,
-            "pending": 8,
+            "pending": 9,
             "void": 0
           },
           "metrics": {
@@ -3414,8 +3414,8 @@
         "recorded": 112,
         "settled": 0,
         "hiddenTestResults": 0,
-        "pending": 21,
-        "void": 91
+        "pending": 19,
+        "void": 93
       },
       "metrics": null,
       "baselineMetrics": null,
@@ -3456,8 +3456,8 @@
             "recorded": 103,
             "settled": 0,
             "hiddenTestResults": 0,
-            "pending": 21,
-            "void": 82
+            "pending": 19,
+            "void": 84
           },
           "metrics": null,
           "baselineMetrics": null,
