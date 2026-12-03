@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T18:07:03.331Z",
+  "generatedAt": "2026-12-03T22:00:22.897Z",
   "kind": "prospective",
   "modelVersion": "3.2.0",
   "validation": {
@@ -118,8 +118,8 @@
             "target": 60,
             "minimumValid": 40,
             "recorded": 30,
-            "settled": 29,
-            "pending": 1,
+            "settled": 30,
+            "pending": 0,
             "void": 0,
             "frozenAt": null
           },
@@ -581,7 +581,7 @@
   "audit": {
     "verified": 528,
     "legacyResearch": 43,
-    "checkedAt": "2026-12-03T18:07:03.331Z"
+    "checkedAt": "2026-12-03T22:00:22.897Z"
   },
   "note": "Prawdopodobieństwa rejestrowano prywatnie przed rozpoczęciem meczu, wyniki rozliczano wyłącznie z późniejszych zachowanych migawek. Nie są opublikowanymi prognozami. Metryki całego rejestru to opis badawczy, nie osobny końcowy test kalibracji.",
   "sports": {
@@ -1352,22 +1352,22 @@
       },
       "samples": {
         "recorded": 214,
-        "settled": 206,
+        "settled": 207,
         "hiddenTestResults": 0,
-        "pending": 8,
+        "pending": 7,
         "void": 0
       },
       "metrics": {
-        "count": 206,
+        "count": 207,
         "correct": 102,
-        "accuracy": 0.49514563106796117,
+        "accuracy": 0.4927536231884058,
         "accuracyInterval": {
-          "lower": 0.4275869038401442,
-          "upper": 0.5628820911275806,
+          "lower": 0.4254025059904806,
+          "upper": 0.5603687933698065,
           "level": 0.95
         },
-        "brier": 0.2045464978039736,
-        "logLoss": 1.0209809405054646,
+        "brier": 0.20486878287251756,
+        "logLoss": 1.0224815346245222,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -1393,9 +1393,9 @@
           {
             "lower": 0.3,
             "upper": 0.4,
-            "count": 26,
-            "confidence": 0.3839450670514648,
-            "accuracy": 0.5
+            "count": 27,
+            "confidence": 0.38431663412005207,
+            "accuracy": 0.48148148148148145
           },
           {
             "lower": 0.4,
@@ -1442,16 +1442,16 @@
         ]
       },
       "baselineMetrics": {
-        "count": 206,
+        "count": 207,
         "correct": 85,
-        "accuracy": 0.41262135922330095,
+        "accuracy": 0.4106280193236715,
         "accuracyInterval": {
-          "lower": 0.34759206724128566,
-          "upper": 0.48084984217776106,
+          "lower": 0.345833167662909,
+          "upper": 0.47867952444729917,
           "level": 0.95
         },
-        "brier": 0.2198978966296267,
-        "logLoss": 1.0875914012240262,
+        "brier": 0.22017629291705795,
+        "logLoss": 1.088897548341271,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -1484,9 +1484,9 @@
           {
             "lower": 0.4,
             "upper": 0.5,
-            "count": 168,
-            "confidence": 0.42957642776743393,
-            "accuracy": 0.40476190476190477
+            "count": 169,
+            "confidence": 0.4295255436474743,
+            "accuracy": 0.40236686390532544
           },
           {
             "lower": 0.5,
@@ -2100,22 +2100,22 @@
           },
           "samples": {
             "recorded": 30,
-            "settled": 29,
+            "settled": 30,
             "hiddenTestResults": 0,
-            "pending": 1,
+            "pending": 0,
             "void": 0
           },
           "metrics": {
-            "count": 29,
+            "count": 30,
             "correct": 15,
-            "accuracy": 0.5172413793103449,
+            "accuracy": 0.5,
             "accuracyInterval": {
-              "lower": 0.34431021881994717,
-              "upper": 0.6861390984731652,
+              "lower": 0.33154125640533766,
+              "upper": 0.6684587435946623,
               "level": 0.95
             },
-            "brier": 0.21489224070421958,
-            "logLoss": 1.0605060972369298,
+            "brier": 0.21677114958049784,
+            "logLoss": 1.0695426914340447,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -2141,9 +2141,9 @@
               {
                 "lower": 0.3,
                 "upper": 0.4,
-                "count": 5,
-                "confidence": 0.3871349718090616,
-                "accuracy": 0.8
+                "count": 6,
+                "confidence": 0.38827537282477137,
+                "accuracy": 0.6666666666666666
               },
               {
                 "lower": 0.4,
@@ -2190,16 +2190,16 @@
             ]
           },
           "baselineMetrics": {
-            "count": 29,
+            "count": 30,
             "correct": 14,
-            "accuracy": 0.4827586206896552,
+            "accuracy": 0.4666666666666667,
             "accuracyInterval": {
-              "lower": 0.3138609015268349,
-              "upper": 0.6556897811800528,
+              "lower": 0.30232388907699753,
+              "upper": 0.638577003801267,
               "level": 0.95
             },
-            "brier": 0.21631939259959732,
-            "logLoss": 1.0754350221050186,
+            "brier": 0.2183596104505404,
+            "logLoss": 1.0848526498513067,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -2232,9 +2232,9 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 29,
-                "confidence": 0.42163458297835954,
-                "accuracy": 0.4827586206896552
+                "count": 30,
+                "confidence": 0.42161266392888935,
+                "accuracy": 0.4666666666666667
               },
               {
                 "lower": 0.5,
@@ -3414,8 +3414,8 @@
         "recorded": 120,
         "settled": 0,
         "hiddenTestResults": 0,
-        "pending": 12,
-        "void": 108
+        "pending": 9,
+        "void": 111
       },
       "metrics": null,
       "baselineMetrics": null,
@@ -3456,8 +3456,8 @@
             "recorded": 111,
             "settled": 0,
             "hiddenTestResults": 0,
-            "pending": 12,
-            "void": 99
+            "pending": 9,
+            "void": 102
           },
           "metrics": null,
           "baselineMetrics": null,
