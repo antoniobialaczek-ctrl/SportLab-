@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T22:00:22.897Z",
+  "generatedAt": "2026-12-04T02:26:16.645Z",
   "kind": "prospective",
   "modelVersion": "3.2.0",
   "validation": {
@@ -48,9 +48,9 @@
           "selection": {
             "target": 45,
             "minimumValid": 30,
-            "recorded": 24,
+            "recorded": 26,
             "settled": 19,
-            "pending": 5,
+            "pending": 7,
             "void": 0,
             "frozenAt": null
           },
@@ -87,9 +87,9 @@
           "selection": {
             "target": 45,
             "minimumValid": 30,
-            "recorded": 28,
+            "recorded": 40,
             "settled": 12,
-            "pending": 16,
+            "pending": 28,
             "void": 0,
             "frozenAt": null
           },
@@ -117,9 +117,9 @@
           "calibration": {
             "target": 60,
             "minimumValid": 40,
-            "recorded": 30,
+            "recorded": 37,
             "settled": 30,
-            "pending": 0,
+            "pending": 7,
             "void": 0,
             "frozenAt": null
           },
@@ -156,9 +156,9 @@
           "calibration": {
             "target": 60,
             "minimumValid": 40,
-            "recorded": 23,
+            "recorded": 27,
             "settled": 22,
-            "pending": 1,
+            "pending": 5,
             "void": 0,
             "frozenAt": null
           },
@@ -195,9 +195,9 @@
           "calibration": {
             "target": 60,
             "minimumValid": 40,
-            "recorded": 19,
+            "recorded": 25,
             "settled": 18,
-            "pending": 1,
+            "pending": 7,
             "void": 0,
             "frozenAt": null
           },
@@ -234,9 +234,9 @@
           "calibration": {
             "target": 60,
             "minimumValid": 40,
-            "recorded": 21,
+            "recorded": 24,
             "settled": 20,
-            "pending": 1,
+            "pending": 4,
             "void": 0,
             "frozenAt": null
           },
@@ -273,9 +273,9 @@
           "calibration": {
             "target": 60,
             "minimumValid": 40,
-            "recorded": 19,
+            "recorded": 24,
             "settled": 18,
-            "pending": 1,
+            "pending": 6,
             "void": 0,
             "frozenAt": null
           },
@@ -390,9 +390,9 @@
           "calibration": {
             "target": 60,
             "minimumValid": 40,
-            "recorded": 37,
+            "recorded": 47,
             "settled": 36,
-            "pending": 1,
+            "pending": 11,
             "void": 0,
             "frozenAt": null
           },
@@ -429,9 +429,9 @@
           "calibration": {
             "target": 60,
             "minimumValid": 40,
-            "recorded": 19,
+            "recorded": 23,
             "settled": 18,
-            "pending": 1,
+            "pending": 5,
             "void": 0,
             "frozenAt": null
           },
@@ -468,9 +468,9 @@
           "calibration": {
             "target": 60,
             "minimumValid": 40,
-            "recorded": 10,
+            "recorded": 13,
             "settled": 9,
-            "pending": 1,
+            "pending": 4,
             "void": 0,
             "frozenAt": null
           },
@@ -579,9 +579,9 @@
     ]
   },
   "audit": {
-    "verified": 528,
+    "verified": 588,
     "legacyResearch": 43,
-    "checkedAt": "2026-12-03T22:00:22.897Z"
+    "checkedAt": "2026-12-04T02:26:16.645Z"
   },
   "note": "Prawdopodobieństwa rejestrowano prywatnie przed rozpoczęciem meczu, wyniki rozliczano wyłącznie z późniejszych zachowanych migawek. Nie są opublikowanymi prognozami. Metryki całego rejestru to opis badawczy, nie osobny końcowy test kalibracji.",
   "sports": {
@@ -597,10 +597,10 @@
         ]
       },
       "samples": {
-        "recorded": 117,
+        "recorded": 119,
         "settled": 112,
         "hiddenTestResults": 0,
-        "pending": 5,
+        "pending": 7,
         "void": 0
       },
       "metrics": {
@@ -784,10 +784,10 @@
             ]
           },
           "samples": {
-            "recorded": 117,
+            "recorded": 119,
             "settled": 112,
             "hiddenTestResults": 0,
-            "pending": 5,
+            "pending": 7,
             "void": 0
           },
           "metrics": {
@@ -974,10 +974,10 @@
         ]
       },
       "samples": {
-        "recorded": 120,
+        "recorded": 132,
         "settled": 104,
         "hiddenTestResults": 0,
-        "pending": 16,
+        "pending": 28,
         "void": 0
       },
       "metrics": {
@@ -1161,10 +1161,10 @@
             ]
           },
           "samples": {
-            "recorded": 120,
+            "recorded": 132,
             "settled": 104,
             "hiddenTestResults": 0,
-            "pending": 16,
+            "pending": 28,
             "void": 0
           },
           "metrics": {
@@ -1351,10 +1351,10 @@
         ]
       },
       "samples": {
-        "recorded": 214,
+        "recorded": 256,
         "settled": 207,
         "hiddenTestResults": 0,
-        "pending": 7,
+        "pending": 49,
         "void": 0
       },
       "metrics": {
@@ -1538,10 +1538,10 @@
             ]
           },
           "samples": {
-            "recorded": 23,
+            "recorded": 27,
             "settled": 22,
             "hiddenTestResults": 0,
-            "pending": 1,
+            "pending": 5,
             "void": 0
           },
           "metrics": {
@@ -1725,10 +1725,10 @@
             ]
           },
           "samples": {
-            "recorded": 19,
+            "recorded": 25,
             "settled": 18,
             "hiddenTestResults": 0,
-            "pending": 1,
+            "pending": 7,
             "void": 0
           },
           "metrics": {
@@ -1912,10 +1912,10 @@
             ]
           },
           "samples": {
-            "recorded": 19,
+            "recorded": 24,
             "settled": 18,
             "hiddenTestResults": 0,
-            "pending": 1,
+            "pending": 6,
             "void": 0
           },
           "metrics": {
@@ -2099,10 +2099,10 @@
             ]
           },
           "samples": {
-            "recorded": 30,
+            "recorded": 37,
             "settled": 30,
             "hiddenTestResults": 0,
-            "pending": 0,
+            "pending": 7,
             "void": 0
           },
           "metrics": {
@@ -2286,10 +2286,10 @@
             ]
           },
           "samples": {
-            "recorded": 21,
+            "recorded": 24,
             "settled": 20,
             "hiddenTestResults": 0,
-            "pending": 1,
+            "pending": 4,
             "void": 0
           },
           "metrics": {
@@ -2473,10 +2473,10 @@
             ]
           },
           "samples": {
-            "recorded": 37,
+            "recorded": 47,
             "settled": 36,
             "hiddenTestResults": 0,
-            "pending": 1,
+            "pending": 11,
             "void": 0
           },
           "metrics": {
@@ -2660,10 +2660,10 @@
             ]
           },
           "samples": {
-            "recorded": 19,
+            "recorded": 23,
             "settled": 18,
             "hiddenTestResults": 0,
-            "pending": 1,
+            "pending": 5,
             "void": 0
           },
           "metrics": {
@@ -3221,10 +3221,10 @@
             ]
           },
           "samples": {
-            "recorded": 10,
+            "recorded": 13,
             "settled": 9,
             "hiddenTestResults": 0,
-            "pending": 1,
+            "pending": 4,
             "void": 0
           },
           "metrics": {
@@ -3411,10 +3411,10 @@
         ]
       },
       "samples": {
-        "recorded": 120,
+        "recorded": 124,
         "settled": 0,
         "hiddenTestResults": 0,
-        "pending": 9,
+        "pending": 13,
         "void": 111
       },
       "metrics": null,
@@ -3453,10 +3453,10 @@
             ]
           },
           "samples": {
-            "recorded": 111,
+            "recorded": 115,
             "settled": 0,
             "hiddenTestResults": 0,
-            "pending": 9,
+            "pending": 13,
             "void": 102
           },
           "metrics": null,
