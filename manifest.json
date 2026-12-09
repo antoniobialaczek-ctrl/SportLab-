@@ -2,32 +2,32 @@
   "schemaVersion": 1,
   "repository": "antoniobialaczek-ctrl/SportLab-",
   "branch": "sportlab-data",
-  "generatedAt": "2026-12-08T13:30:33.306Z",
-  "dataCommit": "14b94ef842d62d229620973f5d71b4b6971a0fa2",
+  "generatedAt": "2026-12-09T01:52:55.246Z",
+  "dataCommit": "479e5327e029d171e67ad80930b0b68b811e9f49",
   "files": {
     "history/nba.json": {
       "bytes": 2090008,
-      "sha256": "9eee08c76ee6476960dcd36e076f212cea126a8660b48a4dcf64078bf574efa0"
+      "sha256": "3c2f6b4dd6dd79ac7b9039c5f0f32b372a144a9512544a4a5df0f10edc6956cc"
     },
     "history/football.json": {
-      "bytes": 5114199,
-      "sha256": "f1a96c980302c7187be942009ba6497ea9429858b4192b51c2887b549bc841df"
+      "bytes": 5128445,
+      "sha256": "9881be601fc48d01beb019f0a52ae1ceefdce7eca1934a314329917f4f3def02"
     },
     "history/nhl.json": {
       "bytes": 2215114,
-      "sha256": "90be366ffb50439da71fbb0ad9a16b2292f9d7df9cdf2d256fe14744cd1a76bf"
+      "sha256": "01bed21a8ddba2daf677ab43260bb1d6d563850e8f982def828fb4b6b6d3585a"
     },
     "history/tennis.json": {
       "bytes": 15427663,
-      "sha256": "d5e477459fea0df64142fa68e4422e23b9f98caf44647973a02f668067e0a5c4"
+      "sha256": "78c509915cf2d6c75d60ad55cf73c02634ce2776423299bb99974b254868e75f"
     },
     "reports/models.json": {
-      "bytes": 175111,
-      "sha256": "134ac4ee210b5eb7dae95087493d5ba7849a8704ac6c57cd828cbfb46ab65005"
+      "bytes": 175065,
+      "sha256": "ebdbaeb407ac87317964db59b2445f21e46528b86d93fad519462cf3320ab78f"
     },
     "reports/forward.json": {
-      "bytes": 96092,
-      "sha256": "8f4a6af7823531e4403f0a7090f8a24f72f80ff663e77b90c83f658b3be0658f"
+      "bytes": 96126,
+      "sha256": "c6fab563d88b978e18a04404ca422368f23ed285f6cf209d8495a5abbd1b2970"
     }
   }
 }
