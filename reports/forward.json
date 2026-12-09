@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T01:51:14.276Z",
+  "generatedAt": "2026-12-09T17:54:52.557Z",
   "kind": "prospective",
   "modelVersion": "3.2.0",
   "validation": {
@@ -49,8 +49,8 @@
             "target": 45,
             "minimumValid": 30,
             "recorded": 45,
-            "settled": 37,
-            "pending": 8,
+            "settled": 39,
+            "pending": 6,
             "void": 0,
             "frozenAt": null
           },
@@ -509,8 +509,8 @@
             "minimumValid": 40,
             "recorded": 17,
             "settled": 0,
-            "pending": 12,
-            "void": 5,
+            "pending": 10,
+            "void": 7,
             "frozenAt": null
           },
           "selection": {
@@ -581,7 +581,7 @@
   "audit": {
     "verified": 740,
     "legacyResearch": 43,
-    "checkedAt": "2026-12-09T01:51:14.276Z"
+    "checkedAt": "2026-12-09T17:54:52.557Z"
   },
   "note": "Prawdopodobieństwa rejestrowano prywatnie przed rozpoczęciem meczu, wyniki rozliczano wyłącznie z późniejszych zachowanych migawek. Nie są opublikowanymi prognozami. Metryki całego rejestru to opis badawczy, nie osobny końcowy test kalibracji.",
   "sports": {
@@ -598,22 +598,22 @@
       },
       "samples": {
         "recorded": 145,
-        "settled": 130,
+        "settled": 132,
         "hiddenTestResults": 0,
-        "pending": 15,
+        "pending": 13,
         "void": 0
       },
       "metrics": {
-        "count": 130,
-        "correct": 75,
-        "accuracy": 0.5769230769230769,
+        "count": 132,
+        "correct": 77,
+        "accuracy": 0.5833333333333334,
         "accuracyInterval": {
-          "lower": 0.49098693591749765,
-          "upper": 0.6584435931295127,
+          "lower": 0.4980375063078832,
+          "upper": 0.6639159958923488,
           "level": 0.95
         },
-        "brier": 0.267270024931109,
-        "logLoss": 0.7535044818128225,
+        "brier": 0.26513628333891087,
+        "logLoss": 0.7486212754253699,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -653,9 +653,9 @@
           {
             "lower": 0.5,
             "upper": 0.6,
-            "count": 29,
-            "confidence": 0.5626688791804945,
-            "accuracy": 0.4482758620689655
+            "count": 30,
+            "confidence": 0.5627925473716526,
+            "accuracy": 0.4666666666666667
           },
           {
             "lower": 0.6,
@@ -667,9 +667,9 @@
           {
             "lower": 0.7,
             "upper": 0.8,
-            "count": 36,
-            "confidence": 0.751505730855659,
-            "accuracy": 0.5277777777777778
+            "count": 37,
+            "confidence": 0.7513387070351556,
+            "accuracy": 0.5405405405405406
           },
           {
             "lower": 0.8,
@@ -688,16 +688,16 @@
         ]
       },
       "baselineMetrics": {
-        "count": 130,
+        "count": 132,
         "correct": 67,
-        "accuracy": 0.5153846153846153,
+        "accuracy": 0.5075757575757576,
         "accuracyInterval": {
-          "lower": 0.43027433372748797,
-          "upper": 0.5996117720819141,
+          "lower": 0.4232891159052686,
+          "upper": 0.591433929749298,
           "level": 0.95
         },
-        "brier": 0.25085493082339644,
-        "logLoss": 0.6948697706296446,
+        "brier": 0.2515819608746377,
+        "logLoss": 0.6963280533664195,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -737,9 +737,9 @@
           {
             "lower": 0.5,
             "upper": 0.6,
-            "count": 130,
-            "confidence": 0.547170373204913,
-            "accuracy": 0.5153846153846153
+            "count": 132,
+            "confidence": 0.5471626646487435,
+            "accuracy": 0.5075757575757576
           },
           {
             "lower": 0.6,
@@ -785,22 +785,22 @@
           },
           "samples": {
             "recorded": 145,
-            "settled": 130,
+            "settled": 132,
             "hiddenTestResults": 0,
-            "pending": 15,
+            "pending": 13,
             "void": 0
           },
           "metrics": {
-            "count": 130,
-            "correct": 75,
-            "accuracy": 0.5769230769230769,
+            "count": 132,
+            "correct": 77,
+            "accuracy": 0.5833333333333334,
             "accuracyInterval": {
-              "lower": 0.49098693591749765,
-              "upper": 0.6584435931295127,
+              "lower": 0.4980375063078832,
+              "upper": 0.6639159958923488,
               "level": 0.95
             },
-            "brier": 0.267270024931109,
-            "logLoss": 0.7535044818128225,
+            "brier": 0.26513628333891087,
+            "logLoss": 0.7486212754253699,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -840,9 +840,9 @@
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 29,
-                "confidence": 0.5626688791804945,
-                "accuracy": 0.4482758620689655
+                "count": 30,
+                "confidence": 0.5627925473716526,
+                "accuracy": 0.4666666666666667
               },
               {
                 "lower": 0.6,
@@ -854,9 +854,9 @@
               {
                 "lower": 0.7,
                 "upper": 0.8,
-                "count": 36,
-                "confidence": 0.751505730855659,
-                "accuracy": 0.5277777777777778
+                "count": 37,
+                "confidence": 0.7513387070351556,
+                "accuracy": 0.5405405405405406
               },
               {
                 "lower": 0.8,
@@ -875,16 +875,16 @@
             ]
           },
           "baselineMetrics": {
-            "count": 130,
+            "count": 132,
             "correct": 67,
-            "accuracy": 0.5153846153846153,
+            "accuracy": 0.5075757575757576,
             "accuracyInterval": {
-              "lower": 0.43027433372748797,
-              "upper": 0.5996117720819141,
+              "lower": 0.4232891159052686,
+              "upper": 0.591433929749298,
               "level": 0.95
             },
-            "brier": 0.25085493082339644,
-            "logLoss": 0.6948697706296446,
+            "brier": 0.2515819608746377,
+            "logLoss": 0.6963280533664195,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -924,9 +924,9 @@
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 130,
-                "confidence": 0.547170373204913,
-                "accuracy": 0.5153846153846153
+                "count": 132,
+                "confidence": 0.5471626646487435,
+                "accuracy": 0.5075757575757576
               },
               {
                 "lower": 0.6,
@@ -975,22 +975,22 @@
       },
       "samples": {
         "recorded": 166,
-        "settled": 142,
+        "settled": 152,
         "hiddenTestResults": 0,
-        "pending": 24,
+        "pending": 14,
         "void": 0
       },
       "metrics": {
-        "count": 142,
-        "correct": 82,
-        "accuracy": 0.5774647887323944,
+        "count": 152,
+        "correct": 87,
+        "accuracy": 0.5723684210526315,
         "accuracyInterval": {
-          "lower": 0.49523026877575627,
-          "upper": 0.6556184691475805,
+          "lower": 0.4928894235012159,
+          "upper": 0.6482796862240238,
           "level": 0.95
         },
-        "brier": 0.23617281107481092,
-        "logLoss": 0.6646199092916287,
+        "brier": 0.23544059587719224,
+        "logLoss": 0.6631417223582451,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -1030,16 +1030,16 @@
           {
             "lower": 0.5,
             "upper": 0.6,
-            "count": 99,
-            "confidence": 0.543858809066136,
-            "accuracy": 0.5454545454545454
+            "count": 106,
+            "confidence": 0.5438197050449097,
+            "accuracy": 0.5377358490566038
           },
           {
             "lower": 0.6,
             "upper": 0.7,
-            "count": 41,
-            "confidence": 0.6250707076460398,
-            "accuracy": 0.6341463414634146
+            "count": 44,
+            "confidence": 0.6250173293847175,
+            "accuracy": 0.6363636363636364
           },
           {
             "lower": 0.7,
@@ -1065,16 +1065,16 @@
         ]
       },
       "baselineMetrics": {
-        "count": 142,
-        "correct": 67,
-        "accuracy": 0.47183098591549294,
+        "count": 152,
+        "correct": 75,
+        "accuracy": 0.4934210526315789,
         "accuracyInterval": {
-          "lower": 0.39155048447383195,
-          "upper": 0.5535954290085909,
+          "lower": 0.4150885967902005,
+          "upper": 0.5720778477802321,
           "level": 0.95
         },
-        "brier": 0.2538099032417983,
-        "logLoss": 0.7007864197931587,
+        "brier": 0.25213835479588437,
+        "logLoss": 0.6974366121996398,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -1114,9 +1114,9 @@
           {
             "lower": 0.5,
             "upper": 0.6,
-            "count": 142,
-            "confidence": 0.5397297234138019,
-            "accuracy": 0.47183098591549294
+            "count": 152,
+            "confidence": 0.5396462901932578,
+            "accuracy": 0.4934210526315789
           },
           {
             "lower": 0.6,
@@ -1162,22 +1162,22 @@
           },
           "samples": {
             "recorded": 166,
-            "settled": 142,
+            "settled": 152,
             "hiddenTestResults": 0,
-            "pending": 24,
+            "pending": 14,
             "void": 0
           },
           "metrics": {
-            "count": 142,
-            "correct": 82,
-            "accuracy": 0.5774647887323944,
+            "count": 152,
+            "correct": 87,
+            "accuracy": 0.5723684210526315,
             "accuracyInterval": {
-              "lower": 0.49523026877575627,
-              "upper": 0.6556184691475805,
+              "lower": 0.4928894235012159,
+              "upper": 0.6482796862240238,
               "level": 0.95
             },
-            "brier": 0.23617281107481092,
-            "logLoss": 0.6646199092916287,
+            "brier": 0.23544059587719224,
+            "logLoss": 0.6631417223582451,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -1217,16 +1217,16 @@
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 99,
-                "confidence": 0.543858809066136,
-                "accuracy": 0.5454545454545454
+                "count": 106,
+                "confidence": 0.5438197050449097,
+                "accuracy": 0.5377358490566038
               },
               {
                 "lower": 0.6,
                 "upper": 0.7,
-                "count": 41,
-                "confidence": 0.6250707076460398,
-                "accuracy": 0.6341463414634146
+                "count": 44,
+                "confidence": 0.6250173293847175,
+                "accuracy": 0.6363636363636364
               },
               {
                 "lower": 0.7,
@@ -1252,16 +1252,16 @@
             ]
           },
           "baselineMetrics": {
-            "count": 142,
-            "correct": 67,
-            "accuracy": 0.47183098591549294,
+            "count": 152,
+            "correct": 75,
+            "accuracy": 0.4934210526315789,
             "accuracyInterval": {
-              "lower": 0.39155048447383195,
-              "upper": 0.5535954290085909,
+              "lower": 0.4150885967902005,
+              "upper": 0.5720778477802321,
               "level": 0.95
             },
-            "brier": 0.2538099032417983,
-            "logLoss": 0.7007864197931587,
+            "brier": 0.25213835479588437,
+            "logLoss": 0.6974366121996398,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -1301,9 +1301,9 @@
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 142,
-                "confidence": 0.5397297234138019,
-                "accuracy": 0.47183098591549294
+                "count": 152,
+                "confidence": 0.5396462901932578,
+                "accuracy": 0.4934210526315789
               },
               {
                 "lower": 0.6,
@@ -3414,8 +3414,8 @@
         "recorded": 138,
         "settled": 0,
         "hiddenTestResults": 0,
-        "pending": 13,
-        "void": 125
+        "pending": 11,
+        "void": 127
       },
       "metrics": null,
       "baselineMetrics": null,
@@ -3435,8 +3435,8 @@
             "recorded": 21,
             "settled": 0,
             "hiddenTestResults": 0,
-            "pending": 12,
-            "void": 9
+            "pending": 10,
+            "void": 11
           },
           "metrics": null,
           "baselineMetrics": null,
