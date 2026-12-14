@@ -195,24 +195,28 @@ async function analyzeItem(item){
   catch(error){return {...item,event:fixture.home+' – '+fixture.away,score:null,risk:'nieocenione',positives:[],negatives:['Nie udało się pobrać i zweryfikować historii boxscore zawodnika: '+error.message],reason:'Brak wiarygodnych danych dla dokładnej linii.',evidence:[],dataStatus:'player_data_unavailable'};}
  }
  let facts=null,warning=null,currentEvidence=[];
- try{
-  const detail=await fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+fixture.route+'/summary?event='+encodeURIComponent(fixture.id),{timeoutMs:6500,retries:1});
-  const injuryRows=(detail.injuries||[]).flatMap(group=>(group.injuries||[]).map(row=>({team:group.team?.displayName||'Drużyna',player:row.athlete?.displayName||'Zawodnik',status:row.status||'status niepodany',detail:row.shortComment||row.longComment||''})));
-  if(injuryRows.length)currentEvidence.push('Raport absencji ESPN: '+injuryRows.map(row=>row.team+' — '+row.player+': '+row.status+(row.detail?' ('+row.detail+')':'')).join('; ')+'.');
-  else currentEvidence.push('Raport absencji ESPN: brak wpisów dla tego meczu. Brak wpisu nie potwierdza, że wszyscy zawodnicy są dostępni.');
-  const competition=(detail.header?.competitions||[]).find(row=>String(row.id)===String(fixture.id));
-  const state=competition?.status?.type?.state;
-  if(state==='pre')currentEvidence.push('Skład: spotkanie jeszcze się nie rozpoczęło; źródło nie potwierdza składu wyjściowego.');
-  else if(state==='in'||state==='post')currentEvidence.push('Skład: spotkanie rozpoczęte lub zakończone; dane boxscore nie są prognozą przedmeczową.');
-  else currentEvidence.push('Skład: brak potwierdzonego statusu składu w źródle.');
- }catch{currentEvidence.push('Nie udało się pobrać bieżącego raportu absencji i składu z ESPN.');}
+ if(fixture.route==='soccer/pol.1'){
+  currentEvidence.push('TheSportsDB nie dostarcza dla tego wydarzenia zweryfikowanego raportu absencji ani potwierdzonego składu.');
+ }else{
+  try{
+   const detail=await fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+fixture.route+'/summary?event='+encodeURIComponent(fixture.id),{timeoutMs:6500,retries:1});
+   const injuryRows=(detail.injuries||[]).flatMap(group=>(group.injuries||[]).map(row=>({team:group.team?.displayName||'Drużyna',player:row.athlete?.displayName||'Zawodnik',status:row.status||'status niepodany',detail:row.shortComment||row.longComment||''})));
+   if(injuryRows.length)currentEvidence.push('Raport absencji ESPN: '+injuryRows.map(row=>row.team+' — '+row.player+': '+row.status+(row.detail?' ('+row.detail+')':'')).join('; ')+'.');
+   else currentEvidence.push('Raport absencji ESPN: brak wpisów dla tego meczu. Brak wpisu nie potwierdza, że wszyscy zawodnicy są dostępni.');
+   const competition=(detail.header?.competitions||[]).find(row=>String(row.id)===String(fixture.id));
+   const state=competition?.status?.type?.state;
+   if(state==='pre')currentEvidence.push('Skład: spotkanie jeszcze się nie rozpoczęło; źródło nie potwierdza składu wyjściowego.');
+   else if(state==='in'||state==='post')currentEvidence.push('Skład: spotkanie rozpoczęte lub zakończone; dane boxscore nie są prognozą przedmeczową.');
+   else currentEvidence.push('Skład: brak potwierdzonego statusu składu w źródle.');
+  }catch{currentEvidence.push('Nie udało się pobrać bieżącego raportu absencji i składu z ESPN.');}
+ }
  try{
   if(fixture.route==='soccer/pol.1'){const h=await loadEkstraklasaHistory();facts=buildMatchAnalysis(h.events,{sport:'football',route:fixture.route,homeId:fixture.homeId,awayId:fixture.awayId,cutoff:new Date().toISOString(),fixtureId:fixture.fixtureId});}
   else{const h=await readSiteHistory(fixture.sport,{route:fixture.route});facts=buildMatchAnalysis(h.events,{sport:fixture.sport,route:fixture.route,homeId:fixture.homeId,awayId:fixture.awayId,cutoff:new Date().toISOString(),fixtureId:fixture.fixtureId});}
  }catch{warning='Nie udało się odczytać historii tej ligi.';}
  const scored=scoreSelection(item,fixture,facts);
  return {...item,event:fixture.home+' – '+fixture.away,fixtureDate:fixture.startTime,league:LABELS[fixture.route]||fixture.route,
-  source:'ESPN / dane historyczne SportLab',sourceUrl:sourceUrl(fixture.route),...scored,evidence:[...(scored.evidence||[]),...currentEvidence],...(warning?{dataWarning:warning}:{})};
+  source:fixture.route==='soccer/pol.1'?'TheSportsDB / dane historyczne SportLab':'ESPN / dane historyczne SportLab',sourceUrl:fixture.route==='soccer/pol.1'?'https://www.thesportsdb.com':sourceUrl(fixture.route),...scored,evidence:[...(scored.evidence||[]),...currentEvidence],...(warning?{dataWarning:warning}:{})};
 }
 export default async function handler(req,res){
  if(req.method!=='POST'){res.setHeader('Allow','POST');return failure(res,405,'Dozwolona jest tylko metoda POST.');}
