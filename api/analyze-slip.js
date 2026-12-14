@@ -81,6 +81,8 @@ function factsFor(analysis,fixture){
 }
 function scoreSelection(item,fixture,facts){
  if(!facts||!facts.home?.sample||!facts.away?.sample)return {score:null,risk:'nieocenione',positives:[],negatives:['Brak wystarczającej historii obu drużyn w zapisanych danych.'],reason:'Nie ma podstaw do oceny tego typu.',evidence:[],dataStatus:'insufficient_history'};
+ const marketText=normalize(item.market+' '+item.pick);
+ if(!/moneyline|match winner|winner|match result|1x2|zwyciestwo|zwyciezca|wynik meczu/.test(marketText))return {score:null,risk:'nieocenione',positives:[],negatives:['Dostępna historia drużyn nie wystarcza do oceny tego konkretnego rynku (np. handicapu lub sumy).'],reason:'Nie przenosimy bilansu zwycięstw na inny rynek. Do oceny potrzebne są dane odpowiadające dokładnie tej linii i zasadom rozliczenia.',evidence:factsFor(facts,fixture),dataStatus:'market_not_supported'};
  const h=facts.home,a=facts.away,pick=normalize(item.pick),homePick=closeName(item.pick,fixture.home)||item.direction==='home'||/\b(home|gospodarze)\b/.test(pick),awayPick=closeName(item.pick,fixture.away)||item.direction==='away'||/\b(away|goscie)\b/.test(pick);
  let positives=[],negatives=[],rating=null;
  if(homePick){
