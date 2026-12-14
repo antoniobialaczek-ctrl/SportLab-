@@ -84,7 +84,7 @@ function scoreSelection(item,fixture,facts){
  const marketText=normalize(item.market+' '+item.pick);
  const totalLine=item.line!==null&&item.line!==undefined&&item.line!==''&&Number.isFinite(Number(item.line))?Number(item.line):null;
  const totalDirection=item.direction==='over'||/\bover\b|powyzej/.test(marketText)?'over':item.direction==='under'||/\bunder\b|ponizej/.test(marketText)?'under':null;
- if(totalLine!==null&&totalDirection&&/total|over|under|suma|gole|goals|punkty|points/.test(marketText)){
+ if(totalLine!==null&&totalDirection&&/total|over|under|suma|gole|goals|punkty|points/.test(marketText)&&!/team total|team points|team goals|suma druzyny|druzyny total/.test(marketText)){
   const rows=new Map([...(facts.home.recent||[]),...(facts.away.recent||[])].filter(row=>Number.isFinite(row.scoreFor)&&Number.isFinite(row.scoreAgainst))
    .map(row=>[row.id,{date:row.date,total:row.scoreFor+row.scoreAgainst,scoreFor:row.scoreFor,scoreAgainst:row.scoreAgainst}]));
   const sample=[...rows.values()].sort((a,b)=>b.date.localeCompare(a.date));
