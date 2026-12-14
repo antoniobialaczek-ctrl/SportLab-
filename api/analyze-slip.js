@@ -8,7 +8,7 @@ import { loadRecentPlayerMatches } from '../src/server/recent-player-matches.js'
 import { buildPlayerForm } from '../src/server/player-form.js';
 import { loadEkstraklasaHistory } from '../src/server/ekstraklasa-history.js';
 
-export const config = { api: { bodyParser: { sizeLimit: '4mb' } } };
+export const config = { api: { bodyParser: { sizeLimit: '5mb' } } };
 const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
 const ALLOWED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const LABELS = {'basketball/nba':'NBA','hockey/nhl':'NHL','soccer/eng.1':'Premier League','soccer/esp.1':'La Liga','soccer/ger.1':'Bundesliga','soccer/ita.1':'Serie A','soccer/fra.1':'Ligue 1','soccer/uefa.champions':'Liga Mistrzów','soccer/usa.1':'MLS','soccer/pol.1':'Ekstraklasa','tennis/atp':'ATP','tennis/wta':'WTA'};
@@ -165,13 +165,24 @@ async function analyzeItem(item){
    source:'ESPN — boxscore zawodnika',sourceUrl:sourceUrl(fixture.route),...await analyzePlayerItem(item,fixture)};}
   catch(error){return {...item,event:fixture.home+' – '+fixture.away,score:null,risk:'nieocenione',positives:[],negatives:['Nie udało się pobrać i zweryfikować historii boxscore zawodnika: '+error.message],reason:'Brak wiarygodnych danych dla dokładnej linii.',evidence:[],dataStatus:'player_data_unavailable'};}
  }
- let facts=null,warning=null;
+ let facts=null,warning=null,currentEvidence=[];
+ try{
+  const detail=await fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+fixture.route+'/summary?event='+encodeURIComponent(fixture.id),{timeoutMs:6500,retries:1});
+  const injuryRows=(detail.injuries||[]).flatMap(group=>(group.injuries||[]).map(row=>({team:group.team?.displayName||'Drużyna',player:row.athlete?.displayName||'Zawodnik',status:row.status||'status niepodany',detail:row.shortComment||row.longComment||''})));
+  if(injuryRows.length)currentEvidence.push('Raport absencji ESPN: '+injuryRows.map(row=>row.team+' — '+row.player+': '+row.status+(row.detail?' ('+row.detail+')':'')).join('; ')+'.');
+  else currentEvidence.push('Raport absencji ESPN: brak wpisów dla tego meczu. Brak wpisu nie potwierdza, że wszyscy zawodnicy są dostępni.');
+  const competition=(detail.header?.competitions||[]).find(row=>String(row.id)===String(fixture.id));
+  const state=competition?.status?.type?.state;
+  if(state==='pre')currentEvidence.push('Skład: spotkanie jeszcze się nie rozpoczęło; źródło nie potwierdza składu wyjściowego.');
+  else if(state==='in'||state==='post')currentEvidence.push('Skład: spotkanie rozpoczęte lub zakończone; dane boxscore nie są prognozą przedmeczową.');
+  else currentEvidence.push('Skład: brak potwierdzonego statusu składu w źródle.');
+ }catch{currentEvidence.push('Nie udało się pobrać bieżącego raportu absencji i składu z ESPN.');}
  try{
   if(fixture.route==='soccer/pol.1'){const h=await loadEkstraklasaHistory();facts=buildMatchAnalysis(h.events,{sport:'football',route:fixture.route,homeId:fixture.homeId,awayId:fixture.awayId,cutoff:new Date().toISOString(),fixtureId:fixture.fixtureId});}
   else{const h=await readSiteHistory(fixture.sport,{route:fixture.route});facts=buildMatchAnalysis(h.events,{sport:fixture.sport,route:fixture.route,homeId:fixture.homeId,awayId:fixture.awayId,cutoff:new Date().toISOString(),fixtureId:fixture.fixtureId});}
  }catch{warning='Nie udało się odczytać historii tej ligi.';}
  return {...item,event:fixture.home+' – '+fixture.away,fixtureDate:fixture.startTime,league:LABELS[fixture.route]||fixture.route,
-  source:'ESPN / dane historyczne SportLab',sourceUrl:sourceUrl(fixture.route),...scoreSelection(item,fixture,facts),...(warning?{dataWarning:warning}:{})};
+  source:'ESPN / dane historyczne SportLab',sourceUrl:sourceUrl(fixture.route),...scoreSelection(item,fixture,facts),evidence:[...(scoreSelection(item,fixture,facts).evidence||[]),...currentEvidence],...(warning?{dataWarning:warning}:{})};
 }
 export default async function handler(req,res){
  if(req.method!=='POST'){res.setHeader('Allow','POST');return failure(res,405,'Dozwolona jest tylko metoda POST.');}
@@ -184,13 +195,13 @@ export default async function handler(req,res){
   if(!parsed.readable||!Array.isArray(parsed.selections)||!parsed.selections.length)return res.status(200).json({analysis:{readable:false,summary:'Nie udało się jednoznacznie odczytać typów. Prześlij wyraźniejsze zdjęcie.',selections:[],verificationMode:'no_data'}});
   const selections=await Promise.all(parsed.selections.slice(0,20).map(analyzeItem));
   const rated=selections.filter(row=>Number.isFinite(row.score));
-  const overallScore=rated.length?score(rated.reduce((sum,row)=>sum+row.score,0)/rated.length):null;
+  const overallScore=rated.length===selections.length&&rated.length?Math.min(...rated.map(row=>row.score)):null;
   const couponPositives=rated.length?[rated.length+' z '+selections.length+' typów otrzymało ocenę na podstawie zapisanej historii.']:['Brak typów z wystarczającymi danymi do wskazania mocnych stron.'];
   const couponNegatives=selections.filter(row=>!Number.isFinite(row.score)).map(row=>(row.pick||row.event||'Typ')+': '+row.reason);
   if(selections.length>1)couponNegatives.push('Każdy dodatkowy typ w kuponie łączonym zwiększa łączne ryzyko.');
   couponNegatives.push('Ocena nie jest prawdopodobieństwem wygranej ani wyceną opłacalności kursu.');
   return res.status(200).json({analysis:{readable:true,checkedAt:new Date().toISOString(),verificationMode:'structured_sports_data',overallScore,
-   summary:rated.length?'Oceniono '+rated.length+' z '+selections.length+' typów na podstawie dostępnej historii. Nie jest to prognoza prawdopodobieństwa.':'Nie wystawiono oceny kuponu, ponieważ brakuje zweryfikowanych danych dla rozpoznanych typów.',
+   summary:overallScore!==null?'Ocena kuponu odpowiada najsłabszemu ocenionemu typowi ('+overallScore+'/10), ponieważ wszystkie pozycje muszą wejść. Oceniono '+rated.length+' typów; nie jest to prawdopodobieństwo wygranej.':'Nie wystawiono oceny kuponu, ponieważ co najmniej jeden typ nie ma wystarczających zweryfikowanych danych.',
    couponPositives,couponNegatives,selections,strongestPoint:[...rated].sort((a,b)=>b.score-a.score)[0]?.pick||'Brak danych.',
    riskiestPoint:selections.find(row=>!Number.isFinite(row.score))?.pick||[...selections].sort((a,b)=>(a.score??0)-(b.score??0))[0]?.pick||'Brak danych.',
    missingInformation:[...new Set(selections.filter(row=>!Number.isFinite(row.score)).map(row=>row.reason))],
