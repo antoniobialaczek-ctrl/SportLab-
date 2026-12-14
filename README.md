@@ -225,3 +225,8 @@ Rozwinięte uzasadnienia i wykresy są zachowywane podczas aktualizacji, osobno 
 Kursy progów tego samego zawodnika i statystyki muszą tworzyć spójny zestaw: trudniejszy próg N+ nie może mieć niższego kursu, a ten sam próg nie może mieć sprzecznych cen. Taki zestaw jest w całości pomijany, bez uśredniania cen, podstawiania innego progu ani zmiany pozostałych statystyk zawodnika. Analizy historyczne pozostają dostępne. Cena dziesiętna i amerykańska muszą się zgadzać w jednej kompletnej reprezentacji źródłowej; nie łączymy fragmentów różnych rekordów.
 
 Przy kursie widać dostawcę, moment odczytu i — jeśli podano — czas rekordu ESPN. Aktualność ceny pozostaje jawnie niepotwierdzona, gdy źródło nie potwierdza jej zmiany. Jest to odczyt konkretnego dostawcy, a nie automatycznie oferta Betclic czy innego bukmachera. Rynki meczowe odrzucają także sprzeczne linie i linki wyborów, jawne zawieszenie oraz błędne lub przeterminowane znaczniki czasu. Szczegóły kursów nie pokazują cen po rozpoczęciu meczu ani po wygaśnięciu odczytu.
+
+
+## Analizator kuponów ze zdjęcia
+
+Sekcja „Analizator kuponów” przyjmuje zdjęcie JPG, PNG lub WEBP do 3 MB i wysyła je do endpointu `/api/analyze-slip`. Funkcja korzysta z OpenAI Responses API i wymaga ustawienia zmiennej środowiskowej `OPENAI_API_KEY` w projekcie Vercel. Opcjonalnie można ustawić `OPENAI_VISION_MODEL` (domyślnie `gpt-4.1-mini`). Klucz API pozostaje wyłącznie po stronie serwera. Analizator odczytuje widoczne pozycje, ocenia je osobno oraz wystawia ocenę ryzyka kuponu 1–10; nie pobiera automatycznie bieżących składów ani statystyk i nie gwarantuje wyniku.
