@@ -99,7 +99,7 @@ function scoreSelection(item,fixture,facts){
    evidence:sample.slice(0,10).map(row=>row.date.slice(0,10)+': '+row.total+' (wynik '+row.scoreFor+':'+row.scoreAgainst+')'),dataStatus:'historical_exact_total_line'};
  }
  if(!/moneyline|match winner|winner|match result|1x2|zwyciestwo|zwyciezca|wynik meczu/.test(marketText))return {score:null,risk:'nieocenione',positives:[],negatives:['Dostępna historia drużyn nie wystarcza do oceny tego konkretnego rynku (np. handicapu lub sumy).'],reason:'Nie przenosimy bilansu zwycięstw na inny rynek. Do oceny potrzebne są dane odpowiadające dokładnie tej linii i zasadom rozliczenia.',evidence:factsFor(facts,fixture),dataStatus:'market_not_supported'};
- const h=facts.home,a=facts.away,pick=normalize(item.pick),homePick=closeName(item.pick,fixture.home)||item.direction==='home'||/\b(home|gospodarze)\b/.test(pick),awayPick=closeName(item.pick,fixture.away)||item.direction==='away'||/\b(away|goscie)\b/.test(pick);
+ const h=facts.home,a=facts.away,pick=normalize(item.pick),direction=item.direction,homePick=closeName(item.pick,fixture.home)||item.direction==='home'||/\b(home|gospodarze)\b/.test(pick),awayPick=closeName(item.pick,fixture.away)||item.direction==='away'||/\b(away|goscie)\b/.test(pick);
  let positives=[],negatives=[],rating=null;
  if(h.sample<5||a.sample<5)return {score:null,risk:'nieocenione',positives:['Dostępna próba: '+fixture.home+' '+h.sample+' meczów; '+fixture.away+' '+a.sample+' meczów.'],negatives:['Co najmniej 5 potwierdzonych spotkań na każdą stronę jest wymagane do oceny zwycięzcy.'],reason:'Próba historyczna jest zbyt mała do wystawienia oceny.',evidence:factsFor(facts,fixture),dataStatus:'short_team_sample'};
  if(direction==='draw'||/\b(draw|remis|x)\b/.test(pick)){
