@@ -125,8 +125,21 @@ function scoreSelection(item,fixture,facts){
 }
 async function analyzePlayerItem(item,fixture){
  const summary=await fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+fixture.route+'/summary?event='+encodeURIComponent(fixture.id),{timeoutMs:6500,retries:1});
+ const teamRosters=await Promise.all([fixture.homeId,fixture.awayId].map(async teamId=>{
+  try{return {teamId,data:await fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+fixture.route+'/teams/'+encodeURIComponent(teamId)+'/roster',{timeoutMs:6500,retries:1})};}
+  catch{return {teamId,data:null};}
+ }));
  const groups=[...(summary.rosters||[]),...(summary.boxscore?.players||[])];
  const matches=[];
+ const visitRoster=(node,teamId)=>{
+  if(Array.isArray(node)){for(const child of node)visitRoster(child,teamId);return;}
+  if(!node||typeof node!=='object')return;
+  const athlete=node.athlete||node;
+  const name=athlete.displayName||athlete.fullName||athlete.name;
+  if(athlete.id&&name&&closeName(name,item.player))matches.push({id:String(athlete.id),teamId,name});
+  for(const [key,value] of Object.entries(node))if(key!=='athlete')visitRoster(value,teamId);
+ };
+ for(const roster of teamRosters)if(roster.data)visitRoster(roster.data.athletes||roster.data.roster||roster.data,roster.teamId);
  for(const group of groups){
   const teamId=String(group.team?.id||'');
   const rows=[...(group.roster||[]),...(group.statistics||[]).flatMap(category=>category.athletes||[])];
