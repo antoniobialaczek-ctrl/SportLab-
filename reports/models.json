@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T08:35:49.802Z",
+  "generatedAt": "2026-12-14T03:47:31.787Z",
   "sports": {
     "nba": {
       "sport": "nba",
       "modelVersion": "3.2.0",
       "modelName": "NBA: Elo z przewagą parkietu i malejącą wagą różnicy punktów",
-      "generatedAt": "2026-12-13T08:35:49.802Z",
+      "generatedAt": "2026-12-14T03:47:31.787Z",
       "status": "research",
       "reason": "nba: Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
       "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
@@ -15,23 +15,23 @@
         "away"
       ],
       "samples": {
-        "total": 2659,
-        "train": 1335,
-        "calibration": 522,
-        "selection": 286,
-        "test": 510
+        "total": 2667,
+        "train": 1340,
+        "calibration": 523,
+        "selection": 279,
+        "test": 512
       },
       "metrics": {
-        "count": 510,
+        "count": 512,
         "correct": 311,
-        "accuracy": 0.6098039215686275,
+        "accuracy": 0.607421875,
         "accuracyInterval": {
-          "lower": 0.5667985886044682,
-          "upper": 0.6511674748133196,
+          "lower": 0.5644739555080028,
+          "upper": 0.6487698583015341,
           "level": 0.95
         },
-        "brier": 0.24315702647315127,
-        "logLoss": 0.695787030819835,
+        "brier": 0.24390599371999847,
+        "logLoss": 0.6972234807929923,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -71,22 +71,22 @@
           {
             "lower": 0.5,
             "upper": 0.6,
-            "count": 123,
-            "confidence": 0.5541778305094621,
-            "accuracy": 0.43089430894308944
+            "count": 124,
+            "confidence": 0.554080412437933,
+            "accuracy": 0.4274193548387097
           },
           {
             "lower": 0.6,
             "upper": 0.7,
-            "count": 113,
-            "confidence": 0.6499230403920393,
-            "accuracy": 0.672566371681416
+            "count": 114,
+            "confidence": 0.6489508620257495,
+            "accuracy": 0.6666666666666666
           },
           {
             "lower": 0.7,
             "upper": 0.8,
             "count": 135,
-            "confidence": 0.7463634413740923,
+            "confidence": 0.7468877565583752,
             "accuracy": 0.6148148148148148
           },
           {
@@ -106,16 +106,16 @@
         ]
       },
       "rawMetrics": {
-        "count": 510,
+        "count": 512,
         "correct": 311,
-        "accuracy": 0.6098039215686275,
+        "accuracy": 0.607421875,
         "accuracyInterval": {
-          "lower": 0.5667985886044682,
-          "upper": 0.6511674748133196,
+          "lower": 0.5644739555080028,
+          "upper": 0.6487698583015341,
           "level": 0.95
         },
-        "brier": 0.24315702647315127,
-        "logLoss": 0.695787030819835,
+        "brier": 0.24390599371999847,
+        "logLoss": 0.6972234807929923,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -155,22 +155,22 @@
           {
             "lower": 0.5,
             "upper": 0.6,
-            "count": 123,
-            "confidence": 0.554177830509462,
-            "accuracy": 0.43089430894308944
+            "count": 124,
+            "confidence": 0.5540804124379329,
+            "accuracy": 0.4274193548387097
           },
           {
             "lower": 0.6,
             "upper": 0.7,
-            "count": 113,
-            "confidence": 0.6499230403920393,
-            "accuracy": 0.672566371681416
+            "count": 114,
+            "confidence": 0.6489508620257495,
+            "accuracy": 0.6666666666666666
           },
           {
             "lower": 0.7,
             "upper": 0.8,
             "count": 135,
-            "confidence": 0.7463634413740923,
+            "confidence": 0.7468877565583752,
             "accuracy": 0.6148148148148148
           },
           {
@@ -190,16 +190,16 @@
         ]
       },
       "baselineMetrics": {
-        "count": 510,
-        "correct": 268,
-        "accuracy": 0.5254901960784314,
+        "count": 512,
+        "correct": 264,
+        "accuracy": 0.515625,
         "accuracyInterval": {
-          "lower": 0.48212360760591816,
-          "upper": 0.5684756571160683,
+          "lower": 0.4723816267229168,
+          "upper": 0.5586356552857431,
           "level": 0.95
         },
-        "brier": 0.2499487087183138,
-        "logLoss": 0.6930526889228203,
+        "brier": 0.2508990733567524,
+        "logLoss": 0.6949593770563729,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -239,9 +239,9 @@
           {
             "lower": 0.5,
             "upper": 0.6,
-            "count": 510,
-            "confidence": 0.5492731523772453,
-            "accuracy": 0.5254901960784314
+            "count": 512,
+            "confidence": 0.5492012536577086,
+            "accuracy": 0.515625
           },
           {
             "lower": 0.6,
@@ -290,14 +290,14 @@
           "ESPN"
         ],
         "firstEventAt": "2025-01-02T00:00:00.000Z",
-        "lastEventAt": "2026-12-12T01:00:00.000Z",
+        "lastEventAt": "2026-12-13T03:00:00.000Z",
         "availabilityBases": [
           "conservative-24h"
         ],
         "pointInTimeVerified": false,
         "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
       },
-      "dataFingerprint": "472a34870b4f175555f6c5dc3b06671ddce36bbbf3be9e26066f6d9c750d331e",
+      "dataFingerprint": "60bac048abb95bf0ff26cbbcf3d4cc3928ce5199acb02d3e1aa27b1985968960",
       "leagues": [
         {
           "sport": "nba",
@@ -305,7 +305,7 @@
           "route": "basketball/nba",
           "modelVersion": "3.2.0",
           "modelName": "NBA: Elo z przewagą parkietu i malejącą wagą różnicy punktów",
-          "generatedAt": "2026-12-13T08:35:49.802Z",
+          "generatedAt": "2026-12-14T03:47:31.787Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -314,28 +314,28 @@
           ],
           "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
           "samples": {
-            "total": 2659,
-            "train": 1335,
-            "calibration": 522,
-            "selection": 286,
-            "test": 510
+            "total": 2667,
+            "train": 1340,
+            "calibration": 523,
+            "selection": 279,
+            "test": 512
           },
           "boundaries": {
-            "calibrationAt": "2025-12-23T01:00:00.000Z",
-            "selectionAt": "2026-03-08T17:00:00.000Z",
-            "testAt": "2026-04-17T23:30:00.000Z"
+            "calibrationAt": "2025-12-24T00:00:00.000Z",
+            "selectionAt": "2026-03-09T02:00:00.000Z",
+            "testAt": "2026-04-19T17:00:00.000Z"
           },
           "metrics": {
-            "count": 510,
+            "count": 512,
             "correct": 311,
-            "accuracy": 0.6098039215686275,
+            "accuracy": 0.607421875,
             "accuracyInterval": {
-              "lower": 0.5667985886044682,
-              "upper": 0.6511674748133196,
+              "lower": 0.5644739555080028,
+              "upper": 0.6487698583015341,
               "level": 0.95
             },
-            "brier": 0.24315702647315127,
-            "logLoss": 0.695787030819835,
+            "brier": 0.24390599371999847,
+            "logLoss": 0.6972234807929923,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -375,22 +375,22 @@
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 123,
-                "confidence": 0.5541778305094621,
-                "accuracy": 0.43089430894308944
+                "count": 124,
+                "confidence": 0.554080412437933,
+                "accuracy": 0.4274193548387097
               },
               {
                 "lower": 0.6,
                 "upper": 0.7,
-                "count": 113,
-                "confidence": 0.6499230403920393,
-                "accuracy": 0.672566371681416
+                "count": 114,
+                "confidence": 0.6489508620257495,
+                "accuracy": 0.6666666666666666
               },
               {
                 "lower": 0.7,
                 "upper": 0.8,
                 "count": 135,
-                "confidence": 0.7463634413740923,
+                "confidence": 0.7468877565583752,
                 "accuracy": 0.6148148148148148
               },
               {
@@ -410,16 +410,16 @@
             ]
           },
           "rawMetrics": {
-            "count": 510,
+            "count": 512,
             "correct": 311,
-            "accuracy": 0.6098039215686275,
+            "accuracy": 0.607421875,
             "accuracyInterval": {
-              "lower": 0.5667985886044682,
-              "upper": 0.6511674748133196,
+              "lower": 0.5644739555080028,
+              "upper": 0.6487698583015341,
               "level": 0.95
             },
-            "brier": 0.24315702647315127,
-            "logLoss": 0.695787030819835,
+            "brier": 0.24390599371999847,
+            "logLoss": 0.6972234807929923,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -459,22 +459,22 @@
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 123,
-                "confidence": 0.554177830509462,
-                "accuracy": 0.43089430894308944
+                "count": 124,
+                "confidence": 0.5540804124379329,
+                "accuracy": 0.4274193548387097
               },
               {
                 "lower": 0.6,
                 "upper": 0.7,
-                "count": 113,
-                "confidence": 0.6499230403920393,
-                "accuracy": 0.672566371681416
+                "count": 114,
+                "confidence": 0.6489508620257495,
+                "accuracy": 0.6666666666666666
               },
               {
                 "lower": 0.7,
                 "upper": 0.8,
                 "count": 135,
-                "confidence": 0.7463634413740923,
+                "confidence": 0.7468877565583752,
                 "accuracy": 0.6148148148148148
               },
               {
@@ -494,16 +494,16 @@
             ]
           },
           "baselineMetrics": {
-            "count": 510,
-            "correct": 268,
-            "accuracy": 0.5254901960784314,
+            "count": 512,
+            "correct": 264,
+            "accuracy": 0.515625,
             "accuracyInterval": {
-              "lower": 0.48212360760591816,
-              "upper": 0.5684756571160683,
+              "lower": 0.4723816267229168,
+              "upper": 0.5586356552857431,
               "level": 0.95
             },
-            "brier": 0.2499487087183138,
-            "logLoss": 0.6930526889228203,
+            "brier": 0.2508990733567524,
+            "logLoss": 0.6949593770563729,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -543,9 +543,9 @@
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 510,
-                "confidence": 0.5492731523772453,
-                "accuracy": 0.5254901960784314
+                "count": 512,
+                "confidence": 0.5492012536577086,
+                "accuracy": 0.515625
               },
               {
                 "lower": 0.6,
@@ -580,10 +580,10 @@
           "calibration": {
             "method": "temperature",
             "temperature": 1,
-            "candidateTemperature": 1.2,
+            "candidateTemperature": 1.5,
             "selected": false,
-            "selectionRawBrier": 0.1602738597276519,
-            "selectionCalibratedBrier": 0.16491767337302984,
+            "selectionRawBrier": 0.1592000653919775,
+            "selectionCalibratedBrier": 0.17149097488380868,
             "reason": "Brak poprawy na wcześniejszym oknie; użyto modelu surowego."
           },
           "publication": {
@@ -598,35 +598,35 @@
               "ESPN"
             ],
             "firstEventAt": "2025-01-02T00:00:00.000Z",
-            "lastEventAt": "2026-12-12T01:00:00.000Z",
+            "lastEventAt": "2026-12-13T03:00:00.000Z",
             "availabilityBases": [
               "conservative-24h"
             ],
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "472a34870b4f175555f6c5dc3b06671ddce36bbbf3be9e26066f6d9c750d331e"
+          "dataFingerprint": "60bac048abb95bf0ff26cbbcf3d4cc3928ce5199acb02d3e1aa27b1985968960"
         }
       ],
       "dataQuality": {
         "excludedRecords": 0,
         "coverage": {
           "lastFetch": {
-            "from": "2026-12-05",
-            "to": "2026-12-12",
+            "from": "2026-12-06",
+            "to": "2026-12-13",
             "routes": [
               "basketball/nba"
             ]
           }
         },
-        "historyUpdatedAt": "2026-12-13T08:35:46.665Z"
+        "historyUpdatedAt": "2026-12-14T03:47:26.671Z"
       }
     },
     "football": {
       "sport": "football",
       "modelVersion": "3.2.0",
       "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-      "generatedAt": "2026-12-13T08:35:49.802Z",
+      "generatedAt": "2026-12-14T03:47:31.787Z",
       "status": "research",
       "reason": "eng.2: Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
       "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
@@ -636,23 +636,23 @@
         "away"
       ],
       "samples": {
-        "total": 6337,
-        "train": 3191,
-        "calibration": 1157,
-        "selection": 585,
-        "test": 1364
+        "total": 6374,
+        "train": 3203,
+        "calibration": 1170,
+        "selection": 579,
+        "test": 1366
       },
       "metrics": {
-        "count": 1364,
-        "correct": 672,
-        "accuracy": 0.49266862170087977,
+        "count": 1366,
+        "correct": 679,
+        "accuracy": 0.4970717423133236,
         "accuracyInterval": {
-          "lower": 0.4661948377295687,
-          "upper": 0.5191835846957586,
+          "lower": 0.47060254315958705,
+          "upper": 0.5235573649462114,
           "level": 0.95
         },
-        "brier": 0.20197582903723402,
-        "logLoss": 1.0130429355410357,
+        "brier": 0.20136215662636658,
+        "logLoss": 1.0103422766085133,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -678,30 +678,30 @@
           {
             "lower": 0.3,
             "upper": 0.4,
-            "count": 267,
-            "confidence": 0.38347386190360483,
-            "accuracy": 0.39325842696629215
+            "count": 266,
+            "confidence": 0.3833508794830305,
+            "accuracy": 0.39473684210526316
           },
           {
             "lower": 0.4,
             "upper": 0.5,
-            "count": 620,
-            "confidence": 0.44265425762797606,
-            "accuracy": 0.4258064516129032
+            "count": 617,
+            "confidence": 0.44293499901834554,
+            "accuracy": 0.4343598055105348
           },
           {
             "lower": 0.5,
             "upper": 0.6,
-            "count": 316,
-            "confidence": 0.5459506841623689,
-            "accuracy": 0.5759493670886076
+            "count": 320,
+            "confidence": 0.545998052809479,
+            "accuracy": 0.571875
           },
           {
             "lower": 0.6,
             "upper": 0.7,
-            "count": 111,
-            "confidence": 0.6418247463650885,
-            "accuracy": 0.7297297297297297
+            "count": 113,
+            "confidence": 0.6413720913600208,
+            "accuracy": 0.7345132743362832
           },
           {
             "lower": 0.7,
@@ -714,7 +714,7 @@
             "lower": 0.8,
             "upper": 0.9,
             "count": 10,
-            "confidence": 0.8177207402282447,
+            "confidence": 0.8227343537649826,
             "accuracy": 0.7
           },
           {
@@ -727,16 +727,16 @@
         ]
       },
       "rawMetrics": {
-        "count": 1364,
-        "correct": 672,
-        "accuracy": 0.49266862170087977,
+        "count": 1366,
+        "correct": 679,
+        "accuracy": 0.4970717423133236,
         "accuracyInterval": {
-          "lower": 0.4661948377295687,
-          "upper": 0.5191835846957586,
+          "lower": 0.47060254315958705,
+          "upper": 0.5235573649462114,
           "level": 0.95
         },
-        "brier": 0.20197582903723402,
-        "logLoss": 1.0130429355410357,
+        "brier": 0.2013621566263666,
+        "logLoss": 1.0103422766085133,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -762,30 +762,30 @@
           {
             "lower": 0.3,
             "upper": 0.4,
-            "count": 267,
-            "confidence": 0.38347386190360483,
-            "accuracy": 0.39325842696629215
+            "count": 266,
+            "confidence": 0.3833508794830305,
+            "accuracy": 0.39473684210526316
           },
           {
             "lower": 0.4,
             "upper": 0.5,
-            "count": 620,
-            "confidence": 0.44265425762797583,
-            "accuracy": 0.4258064516129032
+            "count": 617,
+            "confidence": 0.44293499901834554,
+            "accuracy": 0.4343598055105348
           },
           {
             "lower": 0.5,
             "upper": 0.6,
-            "count": 316,
-            "confidence": 0.5459506841623689,
-            "accuracy": 0.5759493670886076
+            "count": 320,
+            "confidence": 0.545998052809479,
+            "accuracy": 0.571875
           },
           {
             "lower": 0.6,
             "upper": 0.7,
-            "count": 111,
-            "confidence": 0.6418247463650886,
-            "accuracy": 0.7297297297297297
+            "count": 113,
+            "confidence": 0.6413720913600208,
+            "accuracy": 0.7345132743362832
           },
           {
             "lower": 0.7,
@@ -798,7 +798,7 @@
             "lower": 0.8,
             "upper": 0.9,
             "count": 10,
-            "confidence": 0.8177207402282447,
+            "confidence": 0.8227343537649825,
             "accuracy": 0.7
           },
           {
@@ -811,16 +811,16 @@
         ]
       },
       "baselineMetrics": {
-        "count": 1364,
-        "correct": 588,
-        "accuracy": 0.4310850439882698,
+        "count": 1366,
+        "correct": 590,
+        "accuracy": 0.43191800878477304,
         "accuracyInterval": {
-          "lower": 0.40503354944361175,
-          "upper": 0.4575236213544665,
+          "lower": 0.4058769797711263,
+          "upper": 0.45834088368868703,
           "level": 0.95
         },
-        "brier": 0.21679083027725451,
-        "logLoss": 1.0730684958221044,
+        "brier": 0.2165313942287128,
+        "logLoss": 1.0718445229764384,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -846,16 +846,16 @@
           {
             "lower": 0.3,
             "upper": 0.4,
-            "count": 90,
-            "confidence": 0.39489063778912364,
-            "accuracy": 0.4888888888888889
+            "count": 85,
+            "confidence": 0.3949708418743446,
+            "accuracy": 0.4823529411764706
           },
           {
             "lower": 0.4,
             "upper": 0.5,
-            "count": 1086,
-            "confidence": 0.4303320527751266,
-            "accuracy": 0.42357274401473294
+            "count": 1093,
+            "confidence": 0.43032004244695643,
+            "accuracy": 0.4254345837145471
           },
           {
             "lower": 0.5,
@@ -924,14 +924,14 @@
           "ESPN"
         ],
         "firstEventAt": "2025-01-01T12:30:00.000Z",
-        "lastEventAt": "2026-12-11T20:15:00.000Z",
+        "lastEventAt": "2026-12-12T20:30:00.000Z",
         "availabilityBases": [
           "conservative-24h"
         ],
         "pointInTimeVerified": false,
         "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
       },
-      "dataFingerprint": "ac1b7492ad7af14a7bb6ab2d57904ea7ca24f8f6d3c347d6e231b0e5e3d76c93",
+      "dataFingerprint": "e7fd5456c197ed880d285bcaa9c8ed06fe25e5bcaace6aa01be3db253c4180de",
       "leagues": [
         {
           "sport": "football",
@@ -939,7 +939,7 @@
           "route": "soccer/eng.2",
           "modelVersion": "3.2.0",
           "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-          "generatedAt": "2026-12-13T08:35:49.802Z",
+          "generatedAt": "2026-12-14T03:47:31.787Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -949,28 +949,28 @@
           ],
           "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
           "samples": {
-            "total": 1069,
-            "train": 535,
-            "calibration": 204,
-            "selection": 100,
-            "test": 229
+            "total": 1079,
+            "train": 536,
+            "calibration": 203,
+            "selection": 91,
+            "test": 228
           },
           "boundaries": {
-            "calibrationAt": "2025-12-26T13:00:00.000Z",
-            "selectionAt": "2026-04-03T14:00:00.000Z",
-            "testAt": "2026-08-22T11:30:00.000Z"
+            "calibrationAt": "2025-12-26T15:00:00.000Z",
+            "selectionAt": "2026-04-03T19:00:00.000Z",
+            "testAt": "2026-08-23T11:00:00.000Z"
           },
           "metrics": {
-            "count": 229,
-            "correct": 98,
-            "accuracy": 0.4279475982532751,
+            "count": 228,
+            "correct": 99,
+            "accuracy": 0.4342105263157895,
             "accuracyInterval": {
-              "lower": 0.36557293436446736,
-              "upper": 0.4926997282140103,
+              "lower": 0.37148991159345646,
+              "upper": 0.4991113167088467,
               "level": 0.95
             },
-            "brier": 0.2216664043455812,
-            "logLoss": 1.0958413343005136,
+            "brier": 0.2204116244271881,
+            "logLoss": 1.0900238694898818,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -996,23 +996,23 @@
               {
                 "lower": 0.3,
                 "upper": 0.4,
-                "count": 72,
-                "confidence": 0.3816049493497513,
-                "accuracy": 0.4305555555555556
+                "count": 71,
+                "confidence": 0.38107350854099453,
+                "accuracy": 0.4225352112676056
               },
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 117,
-                "confidence": 0.44120793124549074,
-                "accuracy": 0.4700854700854701
+                "count": 115,
+                "confidence": 0.4415623931808927,
+                "accuracy": 0.48695652173913045
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 37,
-                "confidence": 0.5360551872236957,
-                "accuracy": 0.32432432432432434
+                "count": 39,
+                "confidence": 0.5369493024010312,
+                "accuracy": 0.3333333333333333
               },
               {
                 "lower": 0.6,
@@ -1045,16 +1045,16 @@
             ]
           },
           "rawMetrics": {
-            "count": 229,
-            "correct": 98,
-            "accuracy": 0.4279475982532751,
+            "count": 228,
+            "correct": 99,
+            "accuracy": 0.4342105263157895,
             "accuracyInterval": {
-              "lower": 0.36557293436446736,
-              "upper": 0.4926997282140103,
+              "lower": 0.37148991159345646,
+              "upper": 0.4991113167088467,
               "level": 0.95
             },
-            "brier": 0.2216664043455812,
-            "logLoss": 1.0958413343005136,
+            "brier": 0.22041162442718812,
+            "logLoss": 1.0900238694898818,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -1080,23 +1080,23 @@
               {
                 "lower": 0.3,
                 "upper": 0.4,
-                "count": 72,
-                "confidence": 0.3816049493497513,
-                "accuracy": 0.4305555555555556
+                "count": 71,
+                "confidence": 0.38107350854099453,
+                "accuracy": 0.4225352112676056
               },
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 117,
-                "confidence": 0.44120793124549057,
-                "accuracy": 0.4700854700854701
+                "count": 115,
+                "confidence": 0.4415623931808927,
+                "accuracy": 0.48695652173913045
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 37,
-                "confidence": 0.5360551872236957,
-                "accuracy": 0.32432432432432434
+                "count": 39,
+                "confidence": 0.5369493024010312,
+                "accuracy": 0.3333333333333333
               },
               {
                 "lower": 0.6,
@@ -1129,16 +1129,16 @@
             ]
           },
           "baselineMetrics": {
-            "count": 229,
-            "correct": 100,
-            "accuracy": 0.4366812227074236,
+            "count": 228,
+            "correct": 102,
+            "accuracy": 0.4473684210526316,
             "accuracyInterval": {
-              "lower": 0.37401174677772603,
-              "upper": 0.5014399870033606,
+              "lower": 0.38423114945775605,
+              "upper": 0.5122498331840865,
               "level": 0.95
             },
-            "brier": 0.2170552047803128,
-            "logLoss": 1.0763214860404116,
+            "brier": 0.21585577761302757,
+            "logLoss": 1.0709753702045237,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -1171,9 +1171,9 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 229,
-                "confidence": 0.4262106856879393,
-                "accuracy": 0.4366812227074236
+                "count": 228,
+                "confidence": 0.42629019289087305,
+                "accuracy": 0.4473684210526316
               },
               {
                 "lower": 0.5,
@@ -1217,8 +1217,8 @@
             "temperature": 1,
             "candidateTemperature": 0.6,
             "selected": false,
-            "selectionRawBrier": 0.2197693221475889,
-            "selectionCalibratedBrier": 0.2263689223294328,
+            "selectionRawBrier": 0.21829883053816157,
+            "selectionCalibratedBrier": 0.22408543876848813,
             "reason": "Brak poprawy na wcześniejszym oknie; użyto modelu surowego."
           },
           "publication": {
@@ -1233,14 +1233,14 @@
               "ESPN"
             ],
             "firstEventAt": "2025-01-01T12:30:00.000Z",
-            "lastEventAt": "2026-12-11T20:00:00.000Z",
+            "lastEventAt": "2026-12-12T15:00:00.000Z",
             "availabilityBases": [
               "conservative-24h"
             ],
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "4a5b2a3e8f4aed25985ca4b94872760c585d4971ac6dcbdbe18ee1a3da9085c4"
+          "dataFingerprint": "eae184490bdb769ed7a7764b5a5ec9dcb526abaa23111abce441b1f3dcca5433"
         },
         {
           "sport": "football",
@@ -1248,7 +1248,7 @@
           "route": "soccer/eng.1",
           "modelVersion": "3.2.0",
           "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-          "generatedAt": "2026-12-13T08:35:49.802Z",
+          "generatedAt": "2026-12-14T03:47:31.787Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -1258,28 +1258,28 @@
           ],
           "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
           "samples": {
-            "total": 712,
-            "train": 360,
-            "calibration": 141,
-            "selection": 60,
-            "test": 150
+            "total": 716,
+            "train": 361,
+            "calibration": 140,
+            "selection": 69,
+            "test": 143
           },
           "boundaries": {
-            "calibrationAt": "2025-12-21T16:30:00.000Z",
-            "selectionAt": "2026-04-11T11:30:00.000Z",
-            "testAt": "2026-05-24T15:00:00.000Z"
+            "calibrationAt": "2025-12-22T20:00:00.000Z",
+            "selectionAt": "2026-04-11T14:00:00.000Z",
+            "testAt": "2026-08-22T11:30:00.000Z"
           },
           "metrics": {
-            "count": 150,
+            "count": 143,
             "correct": 64,
-            "accuracy": 0.4266666666666667,
+            "accuracy": 0.44755244755244755,
             "accuracyInterval": {
-              "lower": 0.3503209045656491,
-              "upper": 0.5066747312750022,
+              "lower": 0.3684877717153971,
+              "upper": 0.5293612409512758,
               "level": 0.95
             },
-            "brier": 0.21313947212549833,
-            "logLoss": 1.0609396710367553,
+            "brier": 0.21148268777528687,
+            "logLoss": 1.0538845722949928,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -1305,30 +1305,30 @@
               {
                 "lower": 0.3,
                 "upper": 0.4,
-                "count": 34,
-                "confidence": 0.38407272004886484,
-                "accuracy": 0.29411764705882354
+                "count": 32,
+                "confidence": 0.3843005912041751,
+                "accuracy": 0.3125
               },
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 69,
-                "confidence": 0.4394879757662691,
-                "accuracy": 0.4057971014492754
+                "count": 65,
+                "confidence": 0.44060962960396616,
+                "accuracy": 0.4461538461538462
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 38,
-                "confidence": 0.5482184315227855,
-                "accuracy": 0.5263157894736842
+                "count": 36,
+                "confidence": 0.5471548281037125,
+                "accuracy": 0.5
               },
               {
                 "lower": 0.6,
                 "upper": 0.7,
-                "count": 7,
-                "confidence": 0.623855846747383,
-                "accuracy": 0.5714285714285714
+                "count": 8,
+                "confidence": 0.6218306560365254,
+                "accuracy": 0.625
               },
               {
                 "lower": 0.7,
@@ -1354,16 +1354,16 @@
             ]
           },
           "rawMetrics": {
-            "count": 150,
+            "count": 143,
             "correct": 64,
-            "accuracy": 0.4266666666666667,
+            "accuracy": 0.44755244755244755,
             "accuracyInterval": {
-              "lower": 0.3503209045656491,
-              "upper": 0.5066747312750022,
+              "lower": 0.3684877717153971,
+              "upper": 0.5293612409512758,
               "level": 0.95
             },
-            "brier": 0.21313947212549833,
-            "logLoss": 1.0609396710367556,
+            "brier": 0.21148268777528687,
+            "logLoss": 1.053884572294993,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -1389,30 +1389,30 @@
               {
                 "lower": 0.3,
                 "upper": 0.4,
-                "count": 34,
-                "confidence": 0.38407272004886484,
-                "accuracy": 0.29411764705882354
+                "count": 32,
+                "confidence": 0.38430059120417515,
+                "accuracy": 0.3125
               },
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 69,
-                "confidence": 0.4394879757662691,
-                "accuracy": 0.4057971014492754
+                "count": 65,
+                "confidence": 0.4406096296039661,
+                "accuracy": 0.4461538461538462
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 38,
-                "confidence": 0.5482184315227854,
-                "accuracy": 0.5263157894736842
+                "count": 36,
+                "confidence": 0.5471548281037125,
+                "accuracy": 0.5
               },
               {
                 "lower": 0.6,
                 "upper": 0.7,
-                "count": 7,
-                "confidence": 0.6238558467473829,
-                "accuracy": 0.5714285714285714
+                "count": 8,
+                "confidence": 0.6218306560365253,
+                "accuracy": 0.625
               },
               {
                 "lower": 0.7,
@@ -1438,16 +1438,16 @@
             ]
           },
           "baselineMetrics": {
-            "count": 150,
-            "correct": 63,
-            "accuracy": 0.42,
+            "count": 143,
+            "correct": 58,
+            "accuracy": 0.40559440559440557,
             "accuracyInterval": {
-              "lower": 0.3439800445299174,
-              "upper": 0.5000151945689748,
+              "lower": 0.3286091413996841,
+              "upper": 0.48751908140032707,
               "level": 0.95
             },
-            "brier": 0.2199977811476713,
-            "logLoss": 1.0899487451781136,
+            "brier": 0.22128033725988713,
+            "logLoss": 1.0954980577306015,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -1480,9 +1480,9 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 150,
-                "confidence": 0.42013887144141004,
-                "accuracy": 0.42
+                "count": 143,
+                "confidence": 0.4200803346460085,
+                "accuracy": 0.40559440559440557
               },
               {
                 "lower": 0.5,
@@ -1524,10 +1524,10 @@
           "calibration": {
             "method": "temperature",
             "temperature": 1,
-            "candidateTemperature": 1.5,
+            "candidateTemperature": 2,
             "selected": false,
-            "selectionRawBrier": 0.2049601656576251,
-            "selectionCalibratedBrier": 0.2074889709236113,
+            "selectionRawBrier": 0.20899320384713516,
+            "selectionCalibratedBrier": 0.2122614629710043,
             "reason": "Brak poprawy na wcześniejszym oknie; użyto modelu surowego."
           },
           "publication": {
@@ -1541,14 +1541,14 @@
               "ESPN"
             ],
             "firstEventAt": "2025-01-01T17:30:00.000Z",
-            "lastEventAt": "2026-12-06T16:30:00.000Z",
+            "lastEventAt": "2026-12-12T17:30:00.000Z",
             "availabilityBases": [
               "conservative-24h"
             ],
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "86045890642dc9e2dc564eec33033dae9ced79c9158f9d2fd16130c9116cd0dd"
+          "dataFingerprint": "757ca62ccaacaa10216dfc2161fbe86ca379ea87b9e9a78ce5ac12d4fdb2858d"
         },
         {
           "sport": "football",
@@ -1556,7 +1556,7 @@
           "route": "soccer/esp.1",
           "modelVersion": "3.2.0",
           "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-          "generatedAt": "2026-12-13T08:35:49.802Z",
+          "generatedAt": "2026-12-14T03:47:31.787Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -1566,28 +1566,28 @@
           ],
           "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
           "samples": {
-            "total": 732,
-            "train": 368,
-            "calibration": 133,
-            "selection": 86,
-            "test": 139
+            "total": 736,
+            "train": 370,
+            "calibration": 137,
+            "selection": 87,
+            "test": 140
           },
           "boundaries": {
-            "calibrationAt": "2025-12-21T20:00:00.000Z",
-            "selectionAt": "2026-04-12T14:15:00.000Z",
-            "testAt": "2026-08-24T17:30:00.000Z"
+            "calibrationAt": "2026-01-02T20:00:00.000Z",
+            "selectionAt": "2026-04-13T19:00:00.000Z",
+            "testAt": "2026-08-26T19:00:00.000Z"
           },
           "metrics": {
-            "count": 139,
-            "correct": 67,
-            "accuracy": 0.48201438848920863,
+            "count": 140,
+            "correct": 68,
+            "accuracy": 0.4857142857142857,
             "accuracyInterval": {
-              "lower": 0.40055403923543487,
-              "upper": 0.5644421177537177,
+              "lower": 0.4044181106648916,
+              "upper": 0.5677734950599487,
               "level": 0.95
             },
-            "brier": 0.19010017154961006,
-            "logLoss": 0.9643122958292466,
+            "brier": 0.18900983426127388,
+            "logLoss": 0.9594055037412257,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -1620,16 +1620,16 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 58,
-                "confidence": 0.4380665357930011,
-                "accuracy": 0.3448275862068966
+                "count": 56,
+                "confidence": 0.4378199001322974,
+                "accuracy": 0.3392857142857143
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 28,
-                "confidence": 0.5498669715173976,
-                "accuracy": 0.7142857142857143
+                "count": 30,
+                "confidence": 0.5495303724427636,
+                "accuracy": 0.7
               },
               {
                 "lower": 0.6,
@@ -1648,9 +1648,9 @@
               {
                 "lower": 0.8,
                 "upper": 0.9,
-                "count": 0,
-                "confidence": null,
-                "accuracy": null
+                "count": 1,
+                "confidence": 0.8696549141981957,
+                "accuracy": 1
               },
               {
                 "lower": 0.9,
@@ -1662,16 +1662,16 @@
             ]
           },
           "rawMetrics": {
-            "count": 139,
-            "correct": 67,
-            "accuracy": 0.48201438848920863,
+            "count": 140,
+            "correct": 68,
+            "accuracy": 0.4857142857142857,
             "accuracyInterval": {
-              "lower": 0.40055403923543487,
-              "upper": 0.5644421177537177,
+              "lower": 0.4044181106648916,
+              "upper": 0.5677734950599487,
               "level": 0.95
             },
-            "brier": 0.19010017154961004,
-            "logLoss": 0.9643122958292466,
+            "brier": 0.18900983426127388,
+            "logLoss": 0.9594055037412257,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -1704,16 +1704,16 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 58,
-                "confidence": 0.4380665357930011,
-                "accuracy": 0.3448275862068966
+                "count": 56,
+                "confidence": 0.4378199001322974,
+                "accuracy": 0.3392857142857143
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 28,
-                "confidence": 0.5498669715173976,
-                "accuracy": 0.7142857142857143
+                "count": 30,
+                "confidence": 0.5495303724427636,
+                "accuracy": 0.7
               },
               {
                 "lower": 0.6,
@@ -1732,9 +1732,9 @@
               {
                 "lower": 0.8,
                 "upper": 0.9,
-                "count": 0,
-                "confidence": null,
-                "accuracy": null
+                "count": 1,
+                "confidence": 0.8696549141981957,
+                "accuracy": 1
               },
               {
                 "lower": 0.9,
@@ -1746,16 +1746,16 @@
             ]
           },
           "baselineMetrics": {
-            "count": 139,
-            "correct": 57,
-            "accuracy": 0.41007194244604317,
+            "count": 140,
+            "correct": 58,
+            "accuracy": 0.4142857142857143,
             "accuracyInterval": {
-              "lower": 0.3317955756508697,
-              "upper": 0.4931852092948933,
+              "lower": 0.33604171053291565,
+              "upper": 0.4971079238161267,
               "level": 0.95
             },
-            "brier": 0.21966332130567814,
-            "logLoss": 1.0856485622867413,
+            "brier": 0.2190935446324662,
+            "logLoss": 1.08334736979952,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -1788,9 +1788,9 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 139,
-                "confidence": 0.46592501560459904,
-                "accuracy": 0.41007194244604317
+                "count": 140,
+                "confidence": 0.4656455866063089,
+                "accuracy": 0.4142857142857143
               },
               {
                 "lower": 0.5,
@@ -1834,8 +1834,8 @@
             "temperature": 1,
             "candidateTemperature": 1.5,
             "selected": false,
-            "selectionRawBrier": 0.20504982528478774,
-            "selectionCalibratedBrier": 0.20779012262035054,
+            "selectionRawBrier": 0.2039370264412265,
+            "selectionCalibratedBrier": 0.20692480337264954,
             "reason": "Brak poprawy na wcześniejszym oknie; użyto modelu surowego."
           },
           "publication": {
@@ -1849,14 +1849,14 @@
               "ESPN"
             ],
             "firstEventAt": "2025-01-03T20:00:00.000Z",
-            "lastEventAt": "2026-12-11T20:00:00.000Z",
+            "lastEventAt": "2026-12-12T20:00:00.000Z",
             "availabilityBases": [
               "conservative-24h"
             ],
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "0f2a771afbb886f45e47cf1b7e20a28e67391483735118d6c4fdb268f4a0b20f"
+          "dataFingerprint": "8140b62169de47969192a529ca17e8ae69c4910a5bc1dd0c3a635a26c49ac30d"
         },
         {
           "sport": "football",
@@ -1864,7 +1864,7 @@
           "route": "soccer/fra.1",
           "modelVersion": "3.2.0",
           "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-          "generatedAt": "2026-12-13T08:35:49.802Z",
+          "generatedAt": "2026-12-14T03:47:31.787Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -1874,28 +1874,28 @@
           ],
           "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
           "samples": {
-            "total": 593,
-            "train": 296,
-            "calibration": 102,
+            "total": 598,
+            "train": 297,
+            "calibration": 106,
             "selection": 54,
-            "test": 137
+            "test": 141
           },
           "boundaries": {
-            "calibrationAt": "2025-12-05T18:00:00.000Z",
-            "selectionAt": "2026-03-15T19:45:00.000Z",
-            "testAt": "2026-05-08T18:45:00.000Z"
+            "calibrationAt": "2025-12-05T20:00:00.000Z",
+            "selectionAt": "2026-03-20T19:45:00.000Z",
+            "testAt": "2026-05-10T19:00:00.000Z"
           },
           "metrics": {
-            "count": 137,
-            "correct": 67,
-            "accuracy": 0.48905109489051096,
+            "count": 141,
+            "correct": 68,
+            "accuracy": 0.48226950354609927,
             "accuracyInterval": {
-              "lower": 0.406793178139353,
-              "upper": 0.5719062756640947,
+              "lower": 0.40136199991789767,
+              "upper": 0.5641174971769932,
               "level": 0.95
             },
-            "brier": 0.19999228730258234,
-            "logLoss": 1.003544229973751,
+            "brier": 0.20119995808153934,
+            "logLoss": 1.008571241734447,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -1928,16 +1928,16 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 65,
-                "confidence": 0.4436379165304369,
-                "accuracy": 0.3384615384615385
+                "count": 68,
+                "confidence": 0.4446393480172512,
+                "accuracy": 0.3382352941176471
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 41,
-                "confidence": 0.5424123096996475,
-                "accuracy": 0.6829268292682927
+                "count": 42,
+                "confidence": 0.5438853709314542,
+                "accuracy": 0.6666666666666666
               },
               {
                 "lower": 0.6,
@@ -1970,16 +1970,16 @@
             ]
           },
           "rawMetrics": {
-            "count": 137,
-            "correct": 67,
-            "accuracy": 0.48905109489051096,
+            "count": 141,
+            "correct": 68,
+            "accuracy": 0.48226950354609927,
             "accuracyInterval": {
-              "lower": 0.406793178139353,
-              "upper": 0.5719062756640947,
+              "lower": 0.40136199991789767,
+              "upper": 0.5641174971769932,
               "level": 0.95
             },
-            "brier": 0.19999228730258234,
-            "logLoss": 1.003544229973751,
+            "brier": 0.20119995808153932,
+            "logLoss": 1.008571241734447,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -2012,16 +2012,16 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 65,
-                "confidence": 0.4436379165304369,
-                "accuracy": 0.3384615384615385
+                "count": 68,
+                "confidence": 0.4446393480172512,
+                "accuracy": 0.3382352941176471
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 41,
-                "confidence": 0.5424123096996475,
-                "accuracy": 0.6829268292682927
+                "count": 42,
+                "confidence": 0.5438853709314542,
+                "accuracy": 0.6666666666666666
               },
               {
                 "lower": 0.6,
@@ -2054,16 +2054,16 @@
             ]
           },
           "baselineMetrics": {
-            "count": 137,
-            "correct": 60,
-            "accuracy": 0.43795620437956206,
+            "count": 141,
+            "correct": 62,
+            "accuracy": 0.4397163120567376,
             "accuracyInterval": {
-              "lower": 0.3576933765384078,
-              "upper": 0.5216035283477964,
+              "lower": 0.36046573420361816,
+              "upper": 0.5221645559190112,
               "level": 0.95
             },
-            "brier": 0.21475100692097912,
-            "logLoss": 1.0630956268158391,
+            "brier": 0.2141745628321011,
+            "logLoss": 1.0601116576421032,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -2096,9 +2096,9 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 137,
-                "confidence": 0.4598555054105209,
-                "accuracy": 0.43795620437956206
+                "count": 141,
+                "confidence": 0.45978914610438637,
+                "accuracy": 0.4397163120567376
               },
               {
                 "lower": 0.5,
@@ -2142,8 +2142,8 @@
             "temperature": 1,
             "candidateTemperature": 0.8,
             "selected": false,
-            "selectionRawBrier": 0.21067424329847195,
-            "selectionCalibratedBrier": 0.21351183522144815,
+            "selectionRawBrier": 0.2090262128587676,
+            "selectionCalibratedBrier": 0.2115878829815546,
             "reason": "Brak poprawy na wcześniejszym oknie; użyto modelu surowego."
           },
           "publication": {
@@ -2157,14 +2157,14 @@
               "ESPN"
             ],
             "firstEventAt": "2025-01-03T20:00:00.000Z",
-            "lastEventAt": "2026-12-11T19:45:00.000Z",
+            "lastEventAt": "2026-12-12T19:45:00.000Z",
             "availabilityBases": [
               "conservative-24h"
             ],
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "879daa2e8f5123ff366b563953762a09dc36e0b8d8082715dc12882b3577005a"
+          "dataFingerprint": "fbc55ecd030236904759eed5a2cb4f6438fbc79c8337eaa070eeb374724efea3"
         },
         {
           "sport": "football",
@@ -2172,7 +2172,7 @@
           "route": "soccer/por.1",
           "modelVersion": "3.2.0",
           "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-          "generatedAt": "2026-12-13T08:35:49.802Z",
+          "generatedAt": "2026-12-14T03:47:31.787Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -2182,28 +2182,28 @@
           ],
           "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
           "samples": {
-            "total": 585,
-            "train": 291,
-            "calibration": 104,
-            "selection": 68,
-            "test": 117
+            "total": 588,
+            "train": 292,
+            "calibration": 107,
+            "selection": 66,
+            "test": 118
           },
           "boundaries": {
-            "calibrationAt": "2025-12-21T15:30:00.000Z",
-            "selectionAt": "2026-03-22T15:30:00.000Z",
-            "testAt": "2026-08-07T19:15:00.000Z"
+            "calibrationAt": "2025-12-21T18:00:00.000Z",
+            "selectionAt": "2026-03-22T20:30:00.000Z",
+            "testAt": "2026-08-08T17:00:00.000Z"
           },
           "metrics": {
-            "count": 117,
+            "count": 118,
             "correct": 64,
-            "accuracy": 0.5470085470085471,
+            "accuracy": 0.5423728813559322,
             "accuracyInterval": {
-              "lower": 0.45674877894037474,
-              "upper": 0.6342795825785137,
+              "lower": 0.4525651223077117,
+              "upper": 0.6295087472666532,
               "level": 0.95
             },
-            "brier": 0.1868798609478842,
-            "logLoss": 0.9464558396979506,
+            "brier": 0.18602368296203253,
+            "logLoss": 0.9424793266467095,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -2229,16 +2229,16 @@
               {
                 "lower": 0.3,
                 "upper": 0.4,
-                "count": 20,
-                "confidence": 0.38407164108880887,
-                "accuracy": 0.45
+                "count": 21,
+                "confidence": 0.38378513408035464,
+                "accuracy": 0.42857142857142855
               },
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 46,
-                "confidence": 0.44048065097170586,
-                "accuracy": 0.391304347826087
+                "count": 45,
+                "confidence": 0.43895824149029955,
+                "accuracy": 0.37777777777777777
               },
               {
                 "lower": 0.5,
@@ -2250,9 +2250,9 @@
               {
                 "lower": 0.6,
                 "upper": 0.7,
-                "count": 19,
-                "confidence": 0.6462029128940852,
-                "accuracy": 0.7368421052631579
+                "count": 20,
+                "confidence": 0.6451350250542308,
+                "accuracy": 0.75
               },
               {
                 "lower": 0.7,
@@ -2278,16 +2278,16 @@
             ]
           },
           "rawMetrics": {
-            "count": 117,
+            "count": 118,
             "correct": 64,
-            "accuracy": 0.5470085470085471,
+            "accuracy": 0.5423728813559322,
             "accuracyInterval": {
-              "lower": 0.45674877894037474,
-              "upper": 0.6342795825785137,
+              "lower": 0.4525651223077117,
+              "upper": 0.6295087472666532,
               "level": 0.95
             },
-            "brier": 0.18687986094788422,
-            "logLoss": 0.9464558396979506,
+            "brier": 0.18602368296203253,
+            "logLoss": 0.9424793266467095,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -2313,16 +2313,16 @@
               {
                 "lower": 0.3,
                 "upper": 0.4,
-                "count": 20,
-                "confidence": 0.38407164108880887,
-                "accuracy": 0.45
+                "count": 21,
+                "confidence": 0.38378513408035464,
+                "accuracy": 0.42857142857142855
               },
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 46,
-                "confidence": 0.44048065097170586,
-                "accuracy": 0.391304347826087
+                "count": 45,
+                "confidence": 0.43895824149029955,
+                "accuracy": 0.37777777777777777
               },
               {
                 "lower": 0.5,
@@ -2334,9 +2334,9 @@
               {
                 "lower": 0.6,
                 "upper": 0.7,
-                "count": 19,
-                "confidence": 0.6462029128940852,
-                "accuracy": 0.7368421052631579
+                "count": 20,
+                "confidence": 0.6451350250542308,
+                "accuracy": 0.75
               },
               {
                 "lower": 0.7,
@@ -2362,16 +2362,16 @@
             ]
           },
           "baselineMetrics": {
-            "count": 117,
+            "count": 118,
             "correct": 47,
-            "accuracy": 0.4017094017094017,
+            "accuracy": 0.3983050847457627,
             "accuracyInterval": {
-              "lower": 0.3173699518631661,
-              "upper": 0.49229801950643115,
+              "lower": 0.314526855599215,
+              "upper": 0.4884958574223093,
               "level": 0.95
             },
-            "brier": 0.21797035641130996,
-            "logLoss": 1.0785419513988248,
+            "brier": 0.21762681301337783,
+            "logLoss": 1.0766540719472224,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -2404,9 +2404,9 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 108,
-                "confidence": 0.40284084921578184,
-                "accuracy": 0.37037037037037035
+                "count": 109,
+                "confidence": 0.4028493084921903,
+                "accuracy": 0.3669724770642202
               },
               {
                 "lower": 0.5,
@@ -2450,8 +2450,8 @@
             "temperature": 1,
             "candidateTemperature": 0.8,
             "selected": false,
-            "selectionRawBrier": 0.20908284912677577,
-            "selectionCalibratedBrier": 0.21345121300705744,
+            "selectionRawBrier": 0.210321795012589,
+            "selectionCalibratedBrier": 0.21457397665297873,
             "reason": "Brak poprawy na wcześniejszym oknie; użyto modelu surowego."
           },
           "publication": {
@@ -2465,14 +2465,14 @@
               "ESPN"
             ],
             "firstEventAt": "2025-01-03T20:15:00.000Z",
-            "lastEventAt": "2026-12-11T20:15:00.000Z",
+            "lastEventAt": "2026-12-12T20:30:00.000Z",
             "availabilityBases": [
               "conservative-24h"
             ],
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "ec5447b2dd856883cce8f393f2d4ee53b6704ef0af82d4ba341693449cc54514"
+          "dataFingerprint": "b27a5d18a55d488f2d7f17b369b4503060ebd864ad65a2b44c2981835b7e6141"
         },
         {
           "sport": "football",
@@ -2480,7 +2480,7 @@
           "route": "soccer/ita.1",
           "modelVersion": "3.2.0",
           "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-          "generatedAt": "2026-12-13T08:35:49.802Z",
+          "generatedAt": "2026-12-14T03:47:31.787Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -2490,28 +2490,28 @@
           ],
           "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
           "samples": {
-            "total": 723,
-            "train": 370,
-            "calibration": 132,
-            "selection": 69,
+            "total": 726,
+            "train": 373,
+            "calibration": 130,
+            "selection": 67,
             "test": 150
           },
           "boundaries": {
-            "calibrationAt": "2026-01-03T14:00:00.000Z",
-            "selectionAt": "2026-04-04T16:00:00.000Z",
-            "testAt": "2026-05-23T16:00:00.000Z"
+            "calibrationAt": "2026-01-03T19:45:00.000Z",
+            "selectionAt": "2026-04-05T16:00:00.000Z",
+            "testAt": "2026-05-24T16:00:00.000Z"
           },
           "metrics": {
             "count": 150,
-            "correct": 90,
-            "accuracy": 0.6,
+            "correct": 91,
+            "accuracy": 0.6066666666666667,
             "accuracyInterval": {
-              "lower": 0.52004915848891,
-              "upper": 0.6749567926374747,
+              "lower": 0.5267662048449178,
+              "upper": 0.681240143023226,
               "level": 0.95
             },
-            "brier": 0.1823973415661272,
-            "logLoss": 0.9348768916187757,
+            "brier": 0.18152565169042978,
+            "logLoss": 0.9313132747762125,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -2544,16 +2544,16 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 44,
-                "confidence": 0.44669173543850854,
-                "accuracy": 0.5454545454545454
+                "count": 46,
+                "confidence": 0.44723938402691593,
+                "accuracy": 0.5652173913043478
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 55,
-                "confidence": 0.5510259103862226,
-                "accuracy": 0.6181818181818182
+                "count": 53,
+                "confidence": 0.5497973371625502,
+                "accuracy": 0.6226415094339622
               },
               {
                 "lower": 0.6,
@@ -2587,15 +2587,15 @@
           },
           "rawMetrics": {
             "count": 150,
-            "correct": 90,
-            "accuracy": 0.6,
+            "correct": 91,
+            "accuracy": 0.6066666666666667,
             "accuracyInterval": {
-              "lower": 0.52004915848891,
-              "upper": 0.6749567926374747,
+              "lower": 0.5267662048449178,
+              "upper": 0.681240143023226,
               "level": 0.95
             },
-            "brier": 0.1823973415661272,
-            "logLoss": 0.9348768916187757,
+            "brier": 0.18152565169042978,
+            "logLoss": 0.9313132747762125,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -2628,16 +2628,16 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 44,
-                "confidence": 0.44669173543850865,
-                "accuracy": 0.5454545454545454
+                "count": 46,
+                "confidence": 0.44723938402691593,
+                "accuracy": 0.5652173913043478
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 55,
-                "confidence": 0.5510259103862226,
-                "accuracy": 0.6181818181818182
+                "count": 53,
+                "confidence": 0.5497973371625502,
+                "accuracy": 0.6226415094339622
               },
               {
                 "lower": 0.6,
@@ -2671,15 +2671,15 @@
           },
           "baselineMetrics": {
             "count": 150,
-            "correct": 72,
-            "accuracy": 0.48,
+            "correct": 71,
+            "accuracy": 0.47333333333333333,
             "accuracyInterval": {
-              "lower": 0.4015511788179087,
-              "upper": 0.5594476309568144,
+              "lower": 0.39509896658720245,
+              "upper": 0.5528994464457616,
               "level": 0.95
             },
-            "brier": 0.21218446699388252,
-            "logLoss": 1.0528165985193931,
+            "brier": 0.21246856079986026,
+            "logLoss": 1.0540046397882405,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -2705,16 +2705,16 @@
               {
                 "lower": 0.3,
                 "upper": 0.4,
-                "count": 69,
-                "confidence": 0.3937771479754917,
-                "accuracy": 0.463768115942029
+                "count": 66,
+                "confidence": 0.39382083549509195,
+                "accuracy": 0.45454545454545453
               },
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 81,
-                "confidence": 0.4042896849236616,
-                "accuracy": 0.49382716049382713
+                "count": 84,
+                "confidence": 0.4045305705606245,
+                "accuracy": 0.4880952380952381
               },
               {
                 "lower": 0.5,
@@ -2758,8 +2758,8 @@
             "temperature": 1,
             "candidateTemperature": 0.6,
             "selected": false,
-            "selectionRawBrier": 0.19855010888929814,
-            "selectionCalibratedBrier": 0.20128090758377085,
+            "selectionRawBrier": 0.20156033191898443,
+            "selectionCalibratedBrier": 0.2063173581033269,
             "reason": "Brak poprawy na wcześniejszym oknie; użyto modelu surowego."
           },
           "publication": {
@@ -2773,14 +2773,14 @@
               "ESPN"
             ],
             "firstEventAt": "2025-01-04T14:00:00.000Z",
-            "lastEventAt": "2026-12-11T19:45:00.000Z",
+            "lastEventAt": "2026-12-12T19:45:00.000Z",
             "availabilityBases": [
               "conservative-24h"
             ],
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "a3c2efbb8d5340c2fcdac836c122149d451ce2a95a542312f90b4b974c60c472"
+          "dataFingerprint": "2977de05ae341d0e85ec9e1335b98b57649c7e9bd9973459c12c69e07ad73dd6"
         },
         {
           "sport": "football",
@@ -2788,7 +2788,7 @@
           "route": "soccer/ned.1",
           "modelVersion": "3.2.0",
           "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-          "generatedAt": "2026-12-13T08:35:49.802Z",
+          "generatedAt": "2026-12-14T03:47:31.787Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -2798,28 +2798,28 @@
           ],
           "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
           "samples": {
-            "total": 598,
-            "train": 299,
-            "calibration": 109,
-            "selection": 68,
-            "test": 114
+            "total": 601,
+            "train": 301,
+            "calibration": 116,
+            "selection": 65,
+            "test": 115
           },
           "boundaries": {
-            "calibrationAt": "2025-12-20T15:30:00.000Z",
-            "selectionAt": "2026-04-05T12:30:00.000Z",
-            "testAt": "2026-08-22T19:00:00.000Z"
+            "calibrationAt": "2025-12-20T19:00:00.000Z",
+            "selectionAt": "2026-04-10T18:00:00.000Z",
+            "testAt": "2026-08-23T12:30:00.000Z"
           },
           "metrics": {
-            "count": 114,
-            "correct": 57,
-            "accuracy": 0.5,
+            "count": 115,
+            "correct": 59,
+            "accuracy": 0.5130434782608696,
             "accuracyInterval": {
-              "lower": 0.409724679232304,
-              "upper": 0.590275320767696,
+              "lower": 0.4227567576757675,
+              "upper": 0.6024869580255549,
               "level": 0.95
             },
-            "brier": 0.20491831075818398,
-            "logLoss": 1.030675896781127,
+            "brier": 0.20385640290373003,
+            "logLoss": 1.0262532785706382,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -2845,16 +2845,16 @@
               {
                 "lower": 0.3,
                 "upper": 0.4,
-                "count": 7,
-                "confidence": 0.3847076042577049,
-                "accuracy": 0.14285714285714285
+                "count": 8,
+                "confidence": 0.38486273250194897,
+                "accuracy": 0.25
               },
               {
                 "lower": 0.4,
                 "upper": 0.5,
                 "count": 51,
-                "confidence": 0.4466147478623812,
-                "accuracy": 0.4117647058823529
+                "confidence": 0.4459913367024435,
+                "accuracy": 0.43137254901960786
               },
               {
                 "lower": 0.5,
@@ -2894,16 +2894,16 @@
             ]
           },
           "rawMetrics": {
-            "count": 114,
-            "correct": 57,
-            "accuracy": 0.5,
+            "count": 115,
+            "correct": 59,
+            "accuracy": 0.5130434782608696,
             "accuracyInterval": {
-              "lower": 0.409724679232304,
-              "upper": 0.590275320767696,
+              "lower": 0.4227567576757675,
+              "upper": 0.6024869580255549,
               "level": 0.95
             },
-            "brier": 0.20491831075818398,
-            "logLoss": 1.0306758967811271,
+            "brier": 0.20385640290373003,
+            "logLoss": 1.0262532785706384,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -2929,16 +2929,16 @@
               {
                 "lower": 0.3,
                 "upper": 0.4,
-                "count": 7,
-                "confidence": 0.38470760425770484,
-                "accuracy": 0.14285714285714285
+                "count": 8,
+                "confidence": 0.3848627325019489,
+                "accuracy": 0.25
               },
               {
                 "lower": 0.4,
                 "upper": 0.5,
                 "count": 51,
-                "confidence": 0.4466147478623811,
-                "accuracy": 0.4117647058823529
+                "confidence": 0.4459913367024434,
+                "accuracy": 0.43137254901960786
               },
               {
                 "lower": 0.5,
@@ -2978,16 +2978,16 @@
             ]
           },
           "baselineMetrics": {
-            "count": 114,
-            "correct": 39,
-            "accuracy": 0.34210526315789475,
+            "count": 115,
+            "correct": 40,
+            "accuracy": 0.34782608695652173,
             "accuracyInterval": {
-              "lower": 0.2614420235959843,
-              "upper": 0.43306277666470266,
+              "lower": 0.2669736416451737,
+              "upper": 0.4385163418393998,
               "level": 0.95
             },
-            "brier": 0.2254698042990429,
-            "logLoss": 1.1115489251479653,
+            "brier": 0.22496517423093038,
+            "logLoss": 1.1093615553319423,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -3020,9 +3020,9 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 114,
-                "confidence": 0.42652390303434895,
-                "accuracy": 0.34210526315789475
+                "count": 115,
+                "confidence": 0.42611546021415875,
+                "accuracy": 0.34782608695652173
               },
               {
                 "lower": 0.5,
@@ -3066,8 +3066,8 @@
             "temperature": 1,
             "candidateTemperature": 1.2,
             "selected": false,
-            "selectionRawBrier": 0.19535390027629274,
-            "selectionCalibratedBrier": 0.19723882221401934,
+            "selectionRawBrier": 0.19286186917551054,
+            "selectionCalibratedBrier": 0.195224547646835,
             "reason": "Brak poprawy na wcześniejszym oknie; użyto modelu surowego."
           },
           "publication": {
@@ -3081,14 +3081,14 @@
               "ESPN"
             ],
             "firstEventAt": "2025-01-10T19:00:00.000Z",
-            "lastEventAt": "2026-12-06T13:30:00.000Z",
+            "lastEventAt": "2026-12-12T20:00:00.000Z",
             "availabilityBases": [
               "conservative-24h"
             ],
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "fc1fb993667e83aa35f4fe56a3c5f6e6f65c9ab96c7d94180fbc9d2fed8163cb"
+          "dataFingerprint": "76bbd3d992f9e24b9a0c3fb111f1a9d85554a74a901a4cf28141f42919f09ff9"
         },
         {
           "sport": "football",
@@ -3096,7 +3096,7 @@
           "route": "soccer/ger.1",
           "modelVersion": "3.2.0",
           "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-          "generatedAt": "2026-12-13T08:35:49.802Z",
+          "generatedAt": "2026-12-14T03:47:31.787Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -3106,28 +3106,28 @@
           ],
           "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
           "samples": {
-            "total": 586,
-            "train": 294,
-            "calibration": 111,
+            "total": 591,
+            "train": 295,
+            "calibration": 110,
             "selection": 54,
-            "test": 122
+            "test": 125
           },
           "boundaries": {
-            "calibrationAt": "2025-12-14T14:30:00.000Z",
-            "selectionAt": "2026-03-20T19:30:00.000Z",
-            "testAt": "2026-05-09T16:30:00.000Z"
+            "calibrationAt": "2025-12-14T16:30:00.000Z",
+            "selectionAt": "2026-03-21T17:30:00.000Z",
+            "testAt": "2026-05-10T15:30:00.000Z"
           },
           "metrics": {
-            "count": 122,
-            "correct": 62,
-            "accuracy": 0.5081967213114754,
+            "count": 125,
+            "correct": 63,
+            "accuracy": 0.504,
             "accuracyInterval": {
-              "lower": 0.4205991755478547,
-              "upper": 0.5952938379211778,
+              "lower": 0.4175477458666696,
+              "upper": 0.5902137309836637,
               "level": 0.95
             },
-            "brier": 0.20255848552035746,
-            "logLoss": 1.0110120300647938,
+            "brier": 0.20375090484821248,
+            "logLoss": 1.0165842160649123,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -3160,16 +3160,16 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 65,
-                "confidence": 0.44621071265235346,
-                "accuracy": 0.4461538461538462
+                "count": 66,
+                "confidence": 0.446799840146217,
+                "accuracy": 0.4393939393939394
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 25,
-                "confidence": 0.549184240137992,
-                "accuracy": 0.56
+                "count": 28,
+                "confidence": 0.551055777726391,
+                "accuracy": 0.5714285714285714
               },
               {
                 "lower": 0.6,
@@ -3188,9 +3188,9 @@
               {
                 "lower": 0.8,
                 "upper": 0.9,
-                "count": 4,
-                "confidence": 0.8181725533301003,
-                "accuracy": 0.5
+                "count": 3,
+                "confidence": 0.8177238114965282,
+                "accuracy": 0.3333333333333333
               },
               {
                 "lower": 0.9,
@@ -3202,16 +3202,16 @@
             ]
           },
           "rawMetrics": {
-            "count": 122,
-            "correct": 62,
-            "accuracy": 0.5081967213114754,
+            "count": 125,
+            "correct": 63,
+            "accuracy": 0.504,
             "accuracyInterval": {
-              "lower": 0.4205991755478547,
-              "upper": 0.5952938379211778,
+              "lower": 0.4175477458666696,
+              "upper": 0.5902137309836637,
               "level": 0.95
             },
-            "brier": 0.2025584855203575,
-            "logLoss": 1.0110120300647938,
+            "brier": 0.2037509048482125,
+            "logLoss": 1.0165842160649123,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -3244,16 +3244,16 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 65,
-                "confidence": 0.44621071265235346,
-                "accuracy": 0.4461538461538462
+                "count": 66,
+                "confidence": 0.446799840146217,
+                "accuracy": 0.4393939393939394
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 25,
-                "confidence": 0.549184240137992,
-                "accuracy": 0.56
+                "count": 28,
+                "confidence": 0.551055777726391,
+                "accuracy": 0.5714285714285714
               },
               {
                 "lower": 0.6,
@@ -3272,9 +3272,9 @@
               {
                 "lower": 0.8,
                 "upper": 0.9,
-                "count": 4,
-                "confidence": 0.8181725533301003,
-                "accuracy": 0.5
+                "count": 3,
+                "confidence": 0.8177238114965282,
+                "accuracy": 0.3333333333333333
               },
               {
                 "lower": 0.9,
@@ -3286,16 +3286,16 @@
             ]
           },
           "baselineMetrics": {
-            "count": 122,
-            "correct": 58,
-            "accuracy": 0.47540983606557374,
+            "count": 125,
+            "correct": 60,
+            "accuracy": 0.48,
             "accuracyInterval": {
-              "lower": 0.3889042501571566,
-              "upper": 0.5634167094357456,
+              "lower": 0.3943276701621969,
+              "upper": 0.5668649455861363,
               "level": 0.95
             },
-            "brier": 0.21309438905387487,
-            "logLoss": 1.0573229259847547,
+            "brier": 0.21294965899760965,
+            "logLoss": 1.056878465935068,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -3321,16 +3321,16 @@
               {
                 "lower": 0.3,
                 "upper": 0.4,
-                "count": 12,
-                "confidence": 0.39842642596164346,
-                "accuracy": 0.4166666666666667
+                "count": 10,
+                "confidence": 0.3991929337470738,
+                "accuracy": 0.4
               },
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 110,
-                "confidence": 0.4100113161402625,
-                "accuracy": 0.4818181818181818
+                "count": 115,
+                "confidence": 0.41030067920662777,
+                "accuracy": 0.48695652173913045
               },
               {
                 "lower": 0.5,
@@ -3374,8 +3374,8 @@
             "temperature": 1,
             "candidateTemperature": 1,
             "selected": false,
-            "selectionRawBrier": 0.20371393308227412,
-            "selectionCalibratedBrier": 0.20371393308227412,
+            "selectionRawBrier": 0.19811171009236508,
+            "selectionCalibratedBrier": 0.19811171009236508,
             "reason": "Brak poprawy na wcześniejszym oknie; użyto modelu surowego."
           },
           "publication": {
@@ -3389,14 +3389,14 @@
               "ESPN"
             ],
             "firstEventAt": "2025-01-10T19:45:00.000Z",
-            "lastEventAt": "2026-12-11T19:30:00.000Z",
+            "lastEventAt": "2026-12-12T17:30:00.000Z",
             "availabilityBases": [
               "conservative-24h"
             ],
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "a1c67899183575a7c2467d25c82376a24b5cfc0eefbc22b1f4bf70c634410639"
+          "dataFingerprint": "58f8c64e68f7f9c0858593e7eb20c1466697709675e19fce42f3d98f581c2153"
         },
         {
           "sport": "football",
@@ -3404,7 +3404,7 @@
           "route": "soccer/uefa.europa",
           "modelVersion": "3.2.0",
           "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-          "generatedAt": "2026-12-13T08:35:49.802Z",
+          "generatedAt": "2026-12-14T03:47:31.787Z",
           "status": "research",
           "reason": "Za mała próba total: 368/400.",
           "outcomes": [
@@ -3706,7 +3706,7 @@
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "9ce195ea8f491f24c1720b65c954f68881d9d1211b99180594b28da01f4a437d"
+          "dataFingerprint": "f133f2f1cba3e6df9af9dcd94b77010fc350ec398a300e47c3c89e788c489285"
         },
         {
           "sport": "football",
@@ -3714,7 +3714,7 @@
           "route": "soccer/uefa.champions",
           "modelVersion": "3.2.0",
           "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-          "generatedAt": "2026-12-13T08:35:49.802Z",
+          "generatedAt": "2026-12-14T03:47:31.787Z",
           "status": "research",
           "reason": "Za mała próba total: 371/400.",
           "outcomes": [
@@ -4016,15 +4016,15 @@
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "4ee55d8e43e9ca6bd9308fc2da9e501ca2dc22c0cb8cee6f9fc1f29a7f871b35"
+          "dataFingerprint": "e93882fc345286ad5420f9a8465f2ea986e594594b5ef8fe3b27da8b93b98c99"
         }
       ],
       "dataQuality": {
         "excludedRecords": 0,
         "coverage": {
           "lastFetch": {
-            "from": "2026-12-05",
-            "to": "2026-12-12",
+            "from": "2026-12-06",
+            "to": "2026-12-13",
             "routes": [
               "soccer/eng.1",
               "soccer/esp.1",
@@ -4039,14 +4039,14 @@
             ]
           }
         },
-        "historyUpdatedAt": "2026-12-13T08:35:46.665Z"
+        "historyUpdatedAt": "2026-12-14T03:47:26.671Z"
       }
     },
     "nhl": {
       "sport": "nhl",
       "modelVersion": "3.2.0",
       "modelName": "NHL: Poisson bramek końcowych, masa remisu rozdzielona 50/50",
-      "generatedAt": "2026-12-13T08:35:49.802Z",
+      "generatedAt": "2026-12-14T03:47:31.787Z",
       "status": "research",
       "reason": "nhl: Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
       "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
@@ -4055,23 +4055,23 @@
         "away"
       ],
       "samples": {
-        "total": 2881,
-        "train": 1420,
-        "calibration": 597,
-        "selection": 262,
-        "test": 593
+        "total": 2894,
+        "train": 1424,
+        "calibration": 604,
+        "selection": 256,
+        "test": 601
       },
       "metrics": {
-        "count": 593,
-        "correct": 344,
-        "accuracy": 0.5801011804384486,
+        "count": 601,
+        "correct": 348,
+        "accuracy": 0.5790349417637272,
         "accuracyInterval": {
-          "lower": 0.5399870441209107,
-          "upper": 0.6191842041159521,
+          "lower": 0.5391835808742681,
+          "upper": 0.6178823718883432,
           "level": 0.95
         },
-        "brier": 0.2375652524604366,
-        "logLoss": 0.6676657184532749,
+        "brier": 0.2374978516201488,
+        "logLoss": 0.6675416006623758,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -4111,16 +4111,16 @@
           {
             "lower": 0.5,
             "upper": 0.6,
-            "count": 441,
-            "confidence": 0.5451313150052042,
-            "accuracy": 0.5532879818594104
+            "count": 447,
+            "confidence": 0.5448852229671367,
+            "accuracy": 0.5525727069351231
           },
           {
             "lower": 0.6,
             "upper": 0.7,
-            "count": 142,
-            "confidence": 0.6336349348503816,
-            "accuracy": 0.647887323943662
+            "count": 144,
+            "confidence": 0.6334037596738091,
+            "accuracy": 0.6458333333333334
           },
           {
             "lower": 0.7,
@@ -4146,16 +4146,16 @@
         ]
       },
       "rawMetrics": {
-        "count": 593,
-        "correct": 344,
-        "accuracy": 0.5801011804384486,
+        "count": 601,
+        "correct": 348,
+        "accuracy": 0.5790349417637272,
         "accuracyInterval": {
-          "lower": 0.5399870441209107,
-          "upper": 0.6191842041159521,
+          "lower": 0.5391835808742681,
+          "upper": 0.6178823718883432,
           "level": 0.95
         },
-        "brier": 0.23756525246043655,
-        "logLoss": 0.6676657184532749,
+        "brier": 0.2374978516201488,
+        "logLoss": 0.6675416006623757,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -4195,16 +4195,16 @@
           {
             "lower": 0.5,
             "upper": 0.6,
-            "count": 441,
-            "confidence": 0.5451313150052042,
-            "accuracy": 0.5532879818594104
+            "count": 447,
+            "confidence": 0.5448852229671367,
+            "accuracy": 0.5525727069351231
           },
           {
             "lower": 0.6,
             "upper": 0.7,
-            "count": 142,
-            "confidence": 0.6336349348503816,
-            "accuracy": 0.647887323943662
+            "count": 144,
+            "confidence": 0.6334037596738092,
+            "accuracy": 0.6458333333333334
           },
           {
             "lower": 0.7,
@@ -4230,16 +4230,16 @@
         ]
       },
       "baselineMetrics": {
-        "count": 593,
-        "correct": 318,
-        "accuracy": 0.5362563237774031,
+        "count": 601,
+        "correct": 320,
+        "accuracy": 0.5324459234608985,
         "accuracyInterval": {
-          "lower": 0.49601456514717046,
-          "upper": 0.5760313682653043,
+          "lower": 0.4924761502172902,
+          "upper": 0.5720035567063081,
           "level": 0.95
         },
-        "brier": 0.2488164333161402,
-        "logLoss": 0.6907795836010593,
+        "brier": 0.2491070163070881,
+        "logLoss": 0.6913618745284331,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -4279,9 +4279,9 @@
           {
             "lower": 0.5,
             "upper": 0.6,
-            "count": 593,
-            "confidence": 0.5421119304458356,
-            "accuracy": 0.5362563237774031
+            "count": 601,
+            "confidence": 0.5420614021753243,
+            "accuracy": 0.5324459234608985
           },
           {
             "lower": 0.6,
@@ -4329,14 +4329,14 @@
           "ESPN"
         ],
         "firstEventAt": "2025-01-01T23:00:00.000Z",
-        "lastEventAt": "2026-12-12T03:00:00.000Z",
+        "lastEventAt": "2026-12-13T03:00:00.000Z",
         "availabilityBases": [
           "conservative-24h"
         ],
         "pointInTimeVerified": false,
         "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
       },
-      "dataFingerprint": "4c436541006b06f78328281b21c7378e6ee20774a0a4ac7cc4da09621570dd92",
+      "dataFingerprint": "d70d2269424c8101ea840663c59e3b164358e1b423d197e9b17e574aa8ef7931",
       "leagues": [
         {
           "sport": "nhl",
@@ -4344,7 +4344,7 @@
           "route": "hockey/nhl",
           "modelVersion": "3.2.0",
           "modelName": "NHL: Poisson bramek końcowych, masa remisu rozdzielona 50/50",
-          "generatedAt": "2026-12-13T08:35:49.802Z",
+          "generatedAt": "2026-12-14T03:47:31.787Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -4353,28 +4353,28 @@
           ],
           "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
           "samples": {
-            "total": 2881,
-            "train": 1420,
-            "calibration": 597,
-            "selection": 262,
-            "test": 593
+            "total": 2894,
+            "train": 1424,
+            "calibration": 604,
+            "selection": 256,
+            "test": 601
           },
           "boundaries": {
-            "calibrationAt": "2025-12-15T00:00:00.000Z",
-            "selectionAt": "2026-03-23T01:00:00.000Z",
-            "testAt": "2026-05-21T00:00:00.000Z"
+            "calibrationAt": "2025-12-16T00:30:00.000Z",
+            "selectionAt": "2026-03-25T00:00:00.000Z",
+            "testAt": "2026-05-26T00:00:00.000Z"
           },
           "metrics": {
-            "count": 593,
-            "correct": 344,
-            "accuracy": 0.5801011804384486,
+            "count": 601,
+            "correct": 348,
+            "accuracy": 0.5790349417637272,
             "accuracyInterval": {
-              "lower": 0.5399870441209107,
-              "upper": 0.6191842041159521,
+              "lower": 0.5391835808742681,
+              "upper": 0.6178823718883432,
               "level": 0.95
             },
-            "brier": 0.2375652524604366,
-            "logLoss": 0.6676657184532749,
+            "brier": 0.2374978516201488,
+            "logLoss": 0.6675416006623758,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -4414,16 +4414,16 @@
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 441,
-                "confidence": 0.5451313150052042,
-                "accuracy": 0.5532879818594104
+                "count": 447,
+                "confidence": 0.5448852229671367,
+                "accuracy": 0.5525727069351231
               },
               {
                 "lower": 0.6,
                 "upper": 0.7,
-                "count": 142,
-                "confidence": 0.6336349348503816,
-                "accuracy": 0.647887323943662
+                "count": 144,
+                "confidence": 0.6334037596738091,
+                "accuracy": 0.6458333333333334
               },
               {
                 "lower": 0.7,
@@ -4449,16 +4449,16 @@
             ]
           },
           "rawMetrics": {
-            "count": 593,
-            "correct": 344,
-            "accuracy": 0.5801011804384486,
+            "count": 601,
+            "correct": 348,
+            "accuracy": 0.5790349417637272,
             "accuracyInterval": {
-              "lower": 0.5399870441209107,
-              "upper": 0.6191842041159521,
+              "lower": 0.5391835808742681,
+              "upper": 0.6178823718883432,
               "level": 0.95
             },
-            "brier": 0.23756525246043655,
-            "logLoss": 0.6676657184532749,
+            "brier": 0.2374978516201488,
+            "logLoss": 0.6675416006623757,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -4498,16 +4498,16 @@
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 441,
-                "confidence": 0.5451313150052042,
-                "accuracy": 0.5532879818594104
+                "count": 447,
+                "confidence": 0.5448852229671367,
+                "accuracy": 0.5525727069351231
               },
               {
                 "lower": 0.6,
                 "upper": 0.7,
-                "count": 142,
-                "confidence": 0.6336349348503816,
-                "accuracy": 0.647887323943662
+                "count": 144,
+                "confidence": 0.6334037596738092,
+                "accuracy": 0.6458333333333334
               },
               {
                 "lower": 0.7,
@@ -4533,16 +4533,16 @@
             ]
           },
           "baselineMetrics": {
-            "count": 593,
-            "correct": 318,
-            "accuracy": 0.5362563237774031,
+            "count": 601,
+            "correct": 320,
+            "accuracy": 0.5324459234608985,
             "accuracyInterval": {
-              "lower": 0.49601456514717046,
-              "upper": 0.5760313682653043,
+              "lower": 0.4924761502172902,
+              "upper": 0.5720035567063081,
               "level": 0.95
             },
-            "brier": 0.2488164333161402,
-            "logLoss": 0.6907795836010593,
+            "brier": 0.2491070163070881,
+            "logLoss": 0.6913618745284331,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -4582,9 +4582,9 @@
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 593,
-                "confidence": 0.5421119304458356,
-                "accuracy": 0.5362563237774031
+                "count": 601,
+                "confidence": 0.5420614021753243,
+                "accuracy": 0.5324459234608985
               },
               {
                 "lower": 0.6,
@@ -4619,10 +4619,10 @@
           "calibration": {
             "method": "temperature",
             "temperature": 1,
-            "candidateTemperature": 2,
+            "candidateTemperature": 1.5,
             "selected": false,
-            "selectionRawBrier": 0.23980006990247973,
-            "selectionCalibratedBrier": 0.24311753052089846,
+            "selectionRawBrier": 0.2415934079202593,
+            "selectionCalibratedBrier": 0.2428055006910874,
             "reason": "Brak poprawy na wcześniejszym oknie; użyto modelu surowego."
           },
           "publication": {
@@ -4636,35 +4636,35 @@
               "ESPN"
             ],
             "firstEventAt": "2025-01-01T23:00:00.000Z",
-            "lastEventAt": "2026-12-12T03:00:00.000Z",
+            "lastEventAt": "2026-12-13T03:00:00.000Z",
             "availabilityBases": [
               "conservative-24h"
             ],
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "4c436541006b06f78328281b21c7378e6ee20774a0a4ac7cc4da09621570dd92"
+          "dataFingerprint": "d70d2269424c8101ea840663c59e3b164358e1b423d197e9b17e574aa8ef7931"
         }
       ],
       "dataQuality": {
         "excludedRecords": 0,
         "coverage": {
           "lastFetch": {
-            "from": "2026-12-05",
-            "to": "2026-12-12",
+            "from": "2026-12-06",
+            "to": "2026-12-13",
             "routes": [
               "hockey/nhl"
             ]
           }
         },
-        "historyUpdatedAt": "2026-12-13T08:35:46.665Z"
+        "historyUpdatedAt": "2026-12-14T03:47:26.671Z"
       }
     },
     "tennis": {
       "sport": "tennis",
       "modelVersion": "3.2.0",
       "modelName": "Tenis: ranking Bradley–Terry zawodników, oddzielnie ATP i WTA",
-      "generatedAt": "2026-12-13T08:35:49.802Z",
+      "generatedAt": "2026-12-14T03:47:31.787Z",
       "status": "research",
       "reason": "wta: Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
       "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
@@ -4673,23 +4673,23 @@
         "away"
       ],
       "samples": {
-        "total": 19275,
-        "train": 9717,
-        "calibration": 3755,
-        "selection": 1970,
+        "total": 19277,
+        "train": 9719,
+        "calibration": 3757,
+        "selection": 1971,
         "test": 3768
       },
       "metrics": {
         "count": 3768,
-        "correct": 2312,
-        "accuracy": 0.613588110403397,
+        "correct": 2311,
+        "accuracy": 0.6133227176220807,
         "accuracyInterval": {
-          "lower": 0.5979325651802047,
-          "upper": 0.6290122863851199,
+          "lower": 0.5976654714483289,
+          "upper": 0.6287491351367029,
           "level": 0.95
         },
-        "brier": 0.22933211911848372,
-        "logLoss": 0.6495428204774475,
+        "brier": 0.22945288913555564,
+        "logLoss": 0.6497941562272331,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -4729,16 +4729,16 @@
           {
             "lower": 0.5,
             "upper": 0.6,
-            "count": 2060,
-            "confidence": 0.5458034761924724,
-            "accuracy": 0.5480582524271844
+            "count": 2059,
+            "confidence": 0.5458169707699869,
+            "accuracy": 0.5483244293346284
           },
           {
             "lower": 0.6,
             "upper": 0.7,
-            "count": 1115,
-            "confidence": 0.6439026624234611,
-            "accuracy": 0.6529147982062781
+            "count": 1116,
+            "confidence": 0.6438577246596136,
+            "accuracy": 0.6514336917562724
           },
           {
             "lower": 0.7,
@@ -4765,15 +4765,15 @@
       },
       "rawMetrics": {
         "count": 3768,
-        "correct": 2312,
-        "accuracy": 0.613588110403397,
+        "correct": 2311,
+        "accuracy": 0.6133227176220807,
         "accuracyInterval": {
-          "lower": 0.5979325651802047,
-          "upper": 0.6290122863851199,
+          "lower": 0.5976654714483289,
+          "upper": 0.6287491351367029,
           "level": 0.95
         },
-        "brier": 0.2293321191184837,
-        "logLoss": 0.6495428204774475,
+        "brier": 0.22945288913555562,
+        "logLoss": 0.6497941562272331,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -4813,16 +4813,16 @@
           {
             "lower": 0.5,
             "upper": 0.6,
-            "count": 2060,
-            "confidence": 0.5458034761924724,
-            "accuracy": 0.5480582524271844
+            "count": 2059,
+            "confidence": 0.5458169707699869,
+            "accuracy": 0.5483244293346284
           },
           {
             "lower": 0.6,
             "upper": 0.7,
-            "count": 1115,
-            "confidence": 0.6439026624234608,
-            "accuracy": 0.6529147982062781
+            "count": 1116,
+            "confidence": 0.6438577246596136,
+            "accuracy": 0.6514336917562724
           },
           {
             "lower": 0.7,
@@ -4856,8 +4856,8 @@
           "upper": 0.5284124335804997,
           "level": 0.95
         },
-        "brier": 0.24990247045342454,
-        "logLoss": 0.692952126536003,
+        "brier": 0.2499025729315858,
+        "logLoss": 0.6929523315224612,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -4898,7 +4898,7 @@
             "lower": 0.5,
             "upper": 0.6,
             "count": 3768,
-            "confidence": 0.508570650962938,
+            "confidence": 0.5085721175534117,
             "accuracy": 0.5124734607218684
           },
           {
@@ -4951,14 +4951,14 @@
           "ESPN"
         ],
         "firstEventAt": "2025-01-01T00:30:00.000Z",
-        "lastEventAt": "2026-12-11T20:20:00.000Z",
+        "lastEventAt": "2026-12-12T20:10:00.000Z",
         "availabilityBases": [
           "conservative-24h"
         ],
         "pointInTimeVerified": false,
         "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
       },
-      "dataFingerprint": "751d5f39d66b937f0d4a1a7c23f709f60891d5f853308cba43fcabf65a963a16",
+      "dataFingerprint": "af538c957b0bc5d69e7cfa6b0f93eedcf16197f2671bb90c9ed88b6d13a33425",
       "leagues": [
         {
           "sport": "tennis",
@@ -4966,7 +4966,7 @@
           "route": "tennis/wta",
           "modelVersion": "3.2.0",
           "modelName": "Tenis: ranking Bradley–Terry zawodników, oddzielnie ATP i WTA",
-          "generatedAt": "2026-12-13T08:35:49.802Z",
+          "generatedAt": "2026-12-14T03:47:31.787Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -5267,20 +5267,20 @@
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "37ae33643b248f1974d4b31cfd283060690537cb5ded0bc11b62ffd2a5c24f84",
+          "dataFingerprint": "884b581e06825ea821a2d84f01c66a61c44d499adab3d791d4e6617971cbec8d",
           "dataQuality": {
             "excludedRecords": 1,
             "coverage": {
               "lastFetch": {
-                "from": "2026-12-05",
-                "to": "2026-12-12",
+                "from": "2026-12-06",
+                "to": "2026-12-13",
                 "routes": [
                   "tennis/atp",
                   "tennis/wta"
                 ]
               }
             },
-            "historyUpdatedAt": "2026-12-13T08:35:46.665Z"
+            "historyUpdatedAt": "2026-12-14T03:47:26.671Z"
           }
         },
         {
@@ -5289,7 +5289,7 @@
           "route": "tennis/atp",
           "modelVersion": "3.2.0",
           "modelName": "Tenis: ranking Bradley–Terry zawodników, oddzielnie ATP i WTA",
-          "generatedAt": "2026-12-13T08:35:49.802Z",
+          "generatedAt": "2026-12-14T03:47:31.787Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -5298,28 +5298,28 @@
           ],
           "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
           "samples": {
-            "total": 7436,
-            "train": 3753,
-            "calibration": 1443,
-            "selection": 790,
+            "total": 7438,
+            "train": 3755,
+            "calibration": 1445,
+            "selection": 791,
             "test": 1428
           },
           "boundaries": {
-            "calibrationAt": "2026-01-10T01:00:00.000Z",
-            "selectionAt": "2026-05-09T14:55:00.000Z",
-            "testAt": "2026-07-04T13:10:00.000Z"
+            "calibrationAt": "2026-01-10T01:30:00.000Z",
+            "selectionAt": "2026-05-09T16:15:00.000Z",
+            "testAt": "2026-07-04T14:10:00.000Z"
           },
           "metrics": {
             "count": 1428,
-            "correct": 875,
-            "accuracy": 0.6127450980392157,
+            "correct": 874,
+            "accuracy": 0.6120448179271709,
             "accuracyInterval": {
-              "lower": 0.587209539323944,
-              "upper": 0.6376756936160273,
+              "lower": 0.5865027932718075,
+              "upper": 0.6369856369790957,
               "level": 0.95
             },
-            "brier": 0.22825924336087644,
-            "logLoss": 0.64750863330468,
+            "brier": 0.22857791382609152,
+            "logLoss": 0.6481718217536941,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -5359,16 +5359,16 @@
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 734,
-                "confidence": 0.5462259697703779,
-                "accuracy": 0.5286103542234333
+                "count": 733,
+                "confidence": 0.5462644524834476,
+                "accuracy": 0.529331514324693
               },
               {
                 "lower": 0.6,
                 "upper": 0.7,
-                "count": 442,
-                "confidence": 0.6463530054510962,
-                "accuracy": 0.6628959276018099
+                "count": 443,
+                "confidence": 0.6462342675561048,
+                "accuracy": 0.6591422121896162
               },
               {
                 "lower": 0.7,
@@ -5395,15 +5395,15 @@
           },
           "rawMetrics": {
             "count": 1428,
-            "correct": 875,
-            "accuracy": 0.6127450980392157,
+            "correct": 874,
+            "accuracy": 0.6120448179271709,
             "accuracyInterval": {
-              "lower": 0.587209539323944,
-              "upper": 0.6376756936160273,
+              "lower": 0.5865027932718075,
+              "upper": 0.6369856369790957,
               "level": 0.95
             },
-            "brier": 0.22825924336087644,
-            "logLoss": 0.64750863330468,
+            "brier": 0.22857791382609152,
+            "logLoss": 0.6481718217536941,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -5443,16 +5443,16 @@
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 734,
-                "confidence": 0.5462259697703779,
-                "accuracy": 0.5286103542234333
+                "count": 733,
+                "confidence": 0.5462644524834476,
+                "accuracy": 0.529331514324693
               },
               {
                 "lower": 0.6,
                 "upper": 0.7,
-                "count": 442,
-                "confidence": 0.6463530054510962,
-                "accuracy": 0.6628959276018099
+                "count": 443,
+                "confidence": 0.6462342675561049,
+                "accuracy": 0.6591422121896162
               },
               {
                 "lower": 0.7,
@@ -5486,8 +5486,8 @@
               "upper": 0.5447366248608385,
               "level": 0.95
             },
-            "brier": 0.24981425942725807,
-            "logLoss": 0.6927756835999639,
+            "brier": 0.24981452983181807,
+            "logLoss": 0.6927762244886012,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -5528,7 +5528,7 @@
                 "lower": 0.5,
                 "upper": 0.6,
                 "count": 1428,
-                "confidence": 0.5064374807123865,
+                "confidence": 0.5064413505393512,
                 "accuracy": 0.5189075630252101
               },
               {
@@ -5566,8 +5566,8 @@
             "temperature": 1,
             "candidateTemperature": 0.8,
             "selected": false,
-            "selectionRawBrier": 0.23547247899629897,
-            "selectionCalibratedBrier": 0.23791036111056182,
+            "selectionRawBrier": 0.23577196382022073,
+            "selectionCalibratedBrier": 0.2383351602578465,
             "reason": "Brak poprawy na wcześniejszym oknie; użyto modelu surowego."
           },
           "publication": {
@@ -5583,27 +5583,27 @@
               "ESPN"
             ],
             "firstEventAt": "2025-01-01T01:10:00.000Z",
-            "lastEventAt": "2026-12-11T20:20:00.000Z",
+            "lastEventAt": "2026-12-12T20:10:00.000Z",
             "availabilityBases": [
               "conservative-24h"
             ],
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "5b89799cb0e8221c6246d15a309a9eb6a3de155bf601ab68d1f7d0517c3291d0",
+          "dataFingerprint": "e68aae602214040627bd9162c72e40c896e346cf78794b69c5ea8d032370ba8a",
           "dataQuality": {
             "excludedRecords": 2,
             "coverage": {
               "lastFetch": {
-                "from": "2026-12-05",
-                "to": "2026-12-12",
+                "from": "2026-12-06",
+                "to": "2026-12-13",
                 "routes": [
                   "tennis/atp",
                   "tennis/wta"
                 ]
               }
             },
-            "historyUpdatedAt": "2026-12-13T08:35:46.665Z"
+            "historyUpdatedAt": "2026-12-14T03:47:26.671Z"
           }
         }
       ],
@@ -5611,22 +5611,22 @@
         "excludedRecords": 3,
         "coverage": {
           "lastFetch": {
-            "from": "2026-12-05",
-            "to": "2026-12-12",
+            "from": "2026-12-06",
+            "to": "2026-12-13",
             "routes": [
               "tennis/atp",
               "tennis/wta"
             ]
           }
         },
-        "historyUpdatedAt": "2026-12-13T08:35:46.665Z"
+        "historyUpdatedAt": "2026-12-14T03:47:26.671Z"
       }
     },
     "cs2": {
       "sport": "cs2",
       "modelVersion": "3.2.0",
       "modelName": "Model niedostępny",
-      "generatedAt": "2026-12-13T08:35:49.802Z",
+      "generatedAt": "2026-12-14T03:47:31.787Z",
       "status": "unavailable",
       "reason": "CS2: brak zweryfikowanego darmowego źródła historii map, składów i wyników.",
       "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
