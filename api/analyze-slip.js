@@ -28,7 +28,21 @@ export default async function handler(req, res) {
       return failure(res, 413, 'Zdjęcie jest nieprawidłowe lub przekracza limit 3 MB.');
     }
 
-    const prompt = `Jesteś analitykiem sportowym oceniającym kupony na podstawie przesłanego zrzutu ekranu. Odczytaj WYŁĄCZNIE widoczne na obrazie informacje: dyscyplinę, wydarzenia, rynki, typy, kursy i łączny kurs, jeśli są czytelne. Nie zgaduj nieczytelnych danych. Oceń ryzyko każdego zdarzenia i całego kuponu w skali 1-10, gdzie 10 oznacza relatywnie niższe ryzyko / lepszą jakość argumentów, a 1 bardzo wysokie ryzyko. Ocena nie jest prawdopodobieństwem wygranej. Nie twierdź, że sprawdziłeś aktualną formę, składy, kontuzje ani statystyki, jeśli nie masz do nich danych. Zwróć poprawny JSON bez markdown, zgodny ze schematem: {"readable":boolean,"overallScore":number|null,"summary":string,"selections":[{"event":string,"market":string,"pick":string,"odds":string,"score":number|null,"risk":"niskie"|"umiarkowane"|"wysokie"|"nieocenione","reason":string}],"strongestPoint":string,"riskiestPoint":string,"missingInformation":[string],"limitations":string}. Jeśli obraz nie przedstawia kuponu albo jest nieczytelny, ustaw readable=false, overallScore=null i wyjaśnij w summary. Bądź krytyczny, nie zawyżaj ocen. Nie rekomenduj stawki ani zwiększania zakładu.`;
+    const prompt = `Jesteś analitykiem sportowym. Odczytaj z obrazu WYŁĄCZNIE widoczne dane kuponu: dyscyplinę, wydarzenia, rynki, typy, kursy i łączny kurs. Następnie użyj Google Search do sprawdzenia aktualnych informacji dla KAŻDEGO rozpoznanego wydarzenia. Priorytet źródeł: oficjalne strony lig/klubów, wiarygodne serwisy statystyczne i uznane media sportowe. Ustal datę i godzinę sprawdzenia.
+
+Dla każdego wydarzenia sprawdź:
+1) aktualną formę drużyn (ostatnie 5 spotkań, wyniki i istotne statystyki) oraz formę zawodników ważnych dla danego rynku;
+2) kontuzje, zawieszenia i absencje kluczowych graczy, podając status (potwierdzony brak / wątpliwy / dostępny), bez zgadywania;
+3) bezpośrednie mecze (maksymalnie 5 ostatnich, daty i wyniki), z zastrzeżeniem gdy H2H ma małą wartość prognostyczną;
+4) przewidywane lub potwierdzone składy, rotacje, ograniczenia minut i obciążenie terminarzem. Wyraźnie odróżniaj skład potwierdzony od przewidywanego.
+
+Nie uznawaj starego artykułu za aktualną informację. Weryfikuj daty publikacji. Jeżeli nie znajdziesz wiarygodnego potwierdzenia, wpisz "brak potwierdzonych danych" i dodaj temat do missingInformation. Nie wymyślaj statystyk, kontuzji, składów, wyników ani źródeł. Jeśli wydarzenie jest zbyt odległe, zakończone albo nie da się go jednoznacznie zidentyfikować, oznacz odpowiednie sekcje jako niezweryfikowane. Nie przedstawiaj przewidywanego składu jako oficjalnego.
+
+Oceń ryzyko każdego zdarzenia i całego kuponu w skali 1-10, gdzie 10 oznacza relatywnie niższe ryzyko / lepszą jakość argumentów, a 1 bardzo wysokie ryzyko. Ocena nie jest prawdopodobieństwem wygranej. Bądź krytyczny, nie zawyżaj ocen i nie rekomenduj stawek ani zwiększania zakładu.
+
+Zwróć poprawny JSON bez markdown, zgodny ze schematem:
+{"readable":boolean,"checkedAt":string|null,"overallScore":number|null,"summary":string,"selections":[{"event":string,"market":string,"pick":string,"odds":string,"score":number|null,"risk":"niskie"|"umiarkowane"|"wysokie"|"nieocenione","reason":string,"teamForm":{"home":string,"away":string,"playerForm":string,"sources":[{"title":string,"url":string}]},"injuriesAbsences":[{"team":string,"player":string,"status":"potwierdzony brak"|"wątpliwy"|"dostępny"|"brak potwierdzonych danych","detail":string,"sourceUrl":string}],"headToHead":{"matches":[{"date":string,"result":string}],"assessment":string,"sourceUrl":string|null},"lineupsRotations":{"status":"potwierdzony"|"przewidywany"|"niezweryfikowany","home":string,"away":string,"rotationNotes":string,"sourceUrls":[string]}}],"strongestPoint":string,"riskiestPoint":string,"missingInformation":[string],"limitations":string,"sources":[{"title":string,"url":string}],"searchSuggestions":string|null}.
+Jeśli obraz nie przedstawia kuponu albo jest nieczytelny, ustaw readable=false, overallScore=null i wyjaśnij w summary.`;
 
     const model = process.env.GEMINI_VISION_MODEL || DEFAULT_MODEL;
     const response = await fetch(
@@ -47,6 +61,7 @@ export default async function handler(req, res) {
               { inline_data: { mime_type: mimeType, data: encoded } }
             ]
           }],
+          tools: [{ google_search: {} }],
           generationConfig: {
             responseMimeType: 'application/json',
             temperature: 0.2,
@@ -93,6 +108,10 @@ export default async function handler(req, res) {
       analysis.overallScore = null;
     }
     res.setHeader('Cache-Control', 'no-store');
+    const grounding = payload.candidates?.[0]?.groundingMetadata || {};
+    const sourceChunks = (grounding.groundingChunks || []).filter(chunk => chunk.web?.uri).map(chunk => ({ title: chunk.web.title || chunk.web.uri, url: chunk.web.uri }));
+    analysis.sources = Array.isArray(analysis.sources) ? analysis.sources : sourceChunks;
+    analysis.searchSuggestions = grounding.searchEntryPoint?.renderedContent || null;
     return res.status(200).json({ analysis });
   } catch (error) {
     console.error('Slip analysis error:', error);
