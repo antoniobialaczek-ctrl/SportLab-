@@ -127,7 +127,7 @@ async function analyzePlayerItem(item,fixture){
  const form=await buildPlayerForm(recent.events,query);
  const found=form.players.find(row=>String(row.id)===player.id);
  const market=(String(item.market||'')+' '+String(item.pick||'')).toLowerCase();
- const metric=/\b(ast|assists|asysty)\b/.test(market)?'AST':/\b(reb|rebounds|zbiórki)\b/.test(market)?'REB':/\b(shots|strzały|strzaly|sog)\b/.test(market)?'S':/\b(goals|gole)\b/.test(market)?'G':/\b(points|pts|punkty)\b/.test(market)?'PTS':null;
+ const metric=/\b(ast|assists|asysty)\b/.test(market)?'AST':/\b(reb|rebounds|zbiórki)\b/.test(market)?'REB':/\b(shots|strzały|strzaly|sog)\b/.test(market)?(fixture.sport==='football'?'SH':'S'):/\b(goals|gole)\b/.test(market)?'G':/\b(points|pts|punkty)\b/.test(market)?'PTS':null;
  const line=item.line!==null&&item.line!==undefined&&item.line!==''&&Number.isFinite(Number(item.line))?Number(item.line):null;
  const direction=item.direction==='under'?'under':item.direction==='over'?'over':/\bunder\b|poniżej/.test(market)?'under':/\bover\b|powyżej/.test(market)?'over':null;
  if(!found||!player.teamId||!metric||line===null||!direction||!found.metrics?.[metric])return {score:null,risk:'nieocenione',positives:[],negatives:['Brak pełnego zestawu: potwierdzonego zawodnika, właściwej statystyki, linii lub historii boxscore.'],reason:'Nie można policzyć wyników względem dokładnej linii z kuponu. Nie podstawiamy innej statystyki ani progu.',evidence:[],dataStatus:'player_market_incomplete'};
@@ -181,8 +181,9 @@ async function analyzeItem(item){
   if(fixture.route==='soccer/pol.1'){const h=await loadEkstraklasaHistory();facts=buildMatchAnalysis(h.events,{sport:'football',route:fixture.route,homeId:fixture.homeId,awayId:fixture.awayId,cutoff:new Date().toISOString(),fixtureId:fixture.fixtureId});}
   else{const h=await readSiteHistory(fixture.sport,{route:fixture.route});facts=buildMatchAnalysis(h.events,{sport:fixture.sport,route:fixture.route,homeId:fixture.homeId,awayId:fixture.awayId,cutoff:new Date().toISOString(),fixtureId:fixture.fixtureId});}
  }catch{warning='Nie udało się odczytać historii tej ligi.';}
+ const scored=scoreSelection(item,fixture,facts);
  return {...item,event:fixture.home+' – '+fixture.away,fixtureDate:fixture.startTime,league:LABELS[fixture.route]||fixture.route,
-  source:'ESPN / dane historyczne SportLab',sourceUrl:sourceUrl(fixture.route),...scoreSelection(item,fixture,facts),evidence:[...(scoreSelection(item,fixture,facts).evidence||[]),...currentEvidence],...(warning?{dataWarning:warning}:{})};
+  source:'ESPN / dane historyczne SportLab',sourceUrl:sourceUrl(fixture.route),...scored,evidence:[...(scored.evidence||[]),...currentEvidence],...(warning?{dataWarning:warning}:{})};
 }
 export default async function handler(req,res){
  if(req.method!=='POST'){res.setHeader('Allow','POST');return failure(res,405,'Dozwolona jest tylko metoda POST.');}
