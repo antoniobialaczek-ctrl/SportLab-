@@ -12,7 +12,7 @@ export const config = { api: { bodyParser: { sizeLimit: '4mb' } } };
 const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
 const ALLOWED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const LABELS = {'basketball/nba':'NBA','hockey/nhl':'NHL','soccer/eng.1':'Premier League','soccer/esp.1':'La Liga','soccer/ger.1':'Bundesliga','soccer/ita.1':'Serie A','soccer/fra.1':'Ligue 1','soccer/uefa.champions':'Liga Mistrzów','soccer/usa.1':'MLS','soccer/pol.1':'Ekstraklasa','tennis/atp':'ATP','tennis/wta':'WTA'};
-const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\b(fc|cf|sc|afc|club)\b/g,'').replace(/\s+/g,' ').trim();
+const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\b(fc|cf|sc|afc|club|vs|versus|at)\b/g,'').replace(/\s+/g,' ').trim();
 const closeName = (a,b) => { const x=normalize(a),y=normalize(b); return Boolean(x&&y&&(x===y||x.includes(y)||y.includes(x))); };
 const isoDate = value => { const d=new Date(value); return Number.isFinite(+d)?d.toISOString().slice(0,10):null; };
 const dayKey = value => { const d=isoDate(value); return d?d.replaceAll('-',''):null; };
@@ -32,7 +32,7 @@ async function readSlip(image,mimeType){
  if(!key)throw Object.assign(new Error('Brak OPENAI_API_KEY. Dodaj klucz w Vercel → Settings → Environment Variables i wykonaj redeploy.'),{status:503});
  const response=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({
   model:process.env.OPENAI_VISION_MODEL||'gpt-4.1-mini',temperature:0,response_format:{type:'json_object'},
-  messages:[{role:'system',content:'Odczytaj kupon ze zdjęcia. Nie analizuj sportowo i nie wymyślaj danych. Zwróć JSON: {"readable":true,"selections":[{"sport":"nba|football|nhl|tennis|cs2","league":"nazwa ligi lub puste","event":"dokładne nazwy obu stron","eventDate":"YYYY-MM-DD lub null","market":"dokładny rynek","pick":"dokładny typ","player":"imię i nazwisko lub null","line":number|null,"direction":"over|under|home|away|draw|other","odds":string|null}]}. Każdy typ osobno. Zachowaj dokładną linię i kurs. Nie zgaduj nieczytelnych danych.'},
+  messages:[{role:'system',content:'Odczytaj kupon ze zdjęcia. Nie analizuj sportowo i nie wymyślaj danych. Zwróć JSON: {"readable":true,"selections":[{"sport":"nba|football|nhl|tennis|cs2","league":"nazwa ligi lub puste","event":"dokładne nazwy obu stron","homeTeam":"gospodarz lub pierwszy zawodnik","awayTeam":"gość lub drugi zawodnik","eventDate":"YYYY-MM-DD lub null","market":"dokładny rynek","pick":"dokładny typ","player":"imię i nazwisko lub null","line":number|null,"direction":"over|under|home|away|draw|other","odds":string|null}]}. Każdy typ osobno. Zachowaj dokładną linię i kurs. Nie zgaduj nieczytelnych danych.'},
   {role:'user',content:[{type:'text',text:'Odczytaj wszystkie pozycje z kuponu, nie pomijaj żadnej.'},{type:'image_url',image_url:{url:'data:'+mimeType+';base64,'+image,detail:'high'}}]}]})});
  const body=await response.json().catch(()=>({}));
  if(!response.ok)throw Object.assign(new Error(body?.error?.message||'Nie udało się odczytać zdjęcia.'),{status:response.status});
@@ -58,7 +58,7 @@ async function findFixture(item){
    }
    const data=await fetchJSON(sourceUrl(route)+'?dates='+dayKey(date)+'&limit=1000',{timeoutMs:6500,retries:1});
    for(const row of liveEvents(data,{sport,route,date})){
-    if(closeName(item.event,row.home+' '+row.away)||closeName(item.event,row.away+' '+row.home))found.push({sport,route,id:row.sourceEventId||String(row.id).split(':').at(-1),homeId:row.homeId,awayId:row.awayId,home:row.home,away:row.away,startTime:row.startTime||row.date,fixtureId:row.id});
+    if((item.homeTeam&&item.awayTeam&&((closeName(item.homeTeam,row.home)&&closeName(item.awayTeam,row.away))||(closeName(item.homeTeam,row.away)&&closeName(item.awayTeam,row.home))))||closeName(item.event,row.home+' '+row.away)||closeName(item.event,row.away+' '+row.home))found.push({sport,route,id:row.sourceEventId||String(row.id).split(':').at(-1),homeId:row.homeId,awayId:row.awayId,home:row.home,away:row.away,startTime:row.startTime||row.date,fixtureId:row.id});
    }
   }catch{/* Niedostępność źródła nie oznacza braku wydarzenia. */}
  }));
@@ -128,9 +128,9 @@ async function analyzePlayerItem(item,fixture){
  const found=form.players.find(row=>String(row.id)===player.id);
  const market=(String(item.market||'')+' '+String(item.pick||'')).toLowerCase();
  const metric=/\b(ast|assists|asysty)\b/.test(market)?'AST':/\b(reb|rebounds|zbiórki)\b/.test(market)?'REB':/\b(shots|strzały|strzaly|sog)\b/.test(market)?'S':/\b(goals|gole)\b/.test(market)?'G':/\b(points|pts|punkty)\b/.test(market)?'PTS':null;
- const line=Number.isFinite(Number(item.line))?Number(item.line):null;
+ const line=item.line!==null&&item.line!==undefined&&item.line!==''&&Number.isFinite(Number(item.line))?Number(item.line):null;
  const direction=item.direction==='under'?'under':item.direction==='over'?'over':/\bunder\b|poniżej/.test(market)?'under':/\bover\b|powyżej/.test(market)?'over':null;
- if(!found||!metric||line===null||!direction||!found.metrics?.[metric])return {score:null,risk:'nieocenione',positives:[],negatives:['Brak pełnego zestawu: potwierdzonego zawodnika, właściwej statystyki, linii lub historii boxscore.'],reason:'Nie można policzyć wyników względem dokładnej linii z kuponu. Nie podstawiamy innej statystyki ani progu.',evidence:[],dataStatus:'player_market_incomplete'};
+ if(!found||!player.teamId||!metric||line===null||!direction||!found.metrics?.[metric])return {score:null,risk:'nieocenione',positives:[],negatives:['Brak pełnego zestawu: potwierdzonego zawodnika, właściwej statystyki, linii lub historii boxscore.'],reason:'Nie można policzyć wyników względem dokładnej linii z kuponu. Nie podstawiamy innej statystyki ani progu.',evidence:[],dataStatus:'player_market_incomplete'};
  const stat=found.metrics[metric],obs=stat.observations||[],values=obs.map(row=>row.value),hits=values.filter(value=>direction==='over'?value>line:value<line).length;
  const avg=stat.average,median=stat.median,last5=stat.last5Average,minutes=found.minutes;
  const injuryRows=(summary.injuries||[]).flatMap(group=>(group.injuries||[]).map(row=>({id:String(row.athlete?.id||''),status:row.status||'status niepodany',detail:row.shortComment||row.longComment||''}))).filter(row=>row.id===player.id);
@@ -160,6 +160,7 @@ async function analyzeItem(item){
  const fixture=resolved.fixture;
  const isPlayer=Boolean(item.player)||Boolean(item.line!==null&&item.line!==undefined&&/points|rebounds|assists|punkty|zbiórki|asysty|shots|strzał|gole/.test((item.market+' '+item.pick).toLowerCase()));
  if(isPlayer){
+  if(fixture.route==='soccer/pol.1')return {...item,event:fixture.home+' – '+fixture.away,score:null,risk:'nieocenione',positives:[],negatives:['Źródło Ekstraklasy nie udostępnia statystyk zawodników.'],reason:'Nie ma wiarygodnych danych zawodnika dla tego rynku.',evidence:[],dataStatus:'player_data_unsupported'};
   try{return {...item,event:fixture.home+' – '+fixture.away,fixtureDate:fixture.startTime,league:LABELS[fixture.route]||fixture.route,
    source:'ESPN — boxscore zawodnika',sourceUrl:sourceUrl(fixture.route),...await analyzePlayerItem(item,fixture)};}
   catch(error){return {...item,event:fixture.home+' – '+fixture.away,score:null,risk:'nieocenione',positives:[],negatives:['Nie udało się pobrać i zweryfikować historii boxscore zawodnika: '+error.message],reason:'Brak wiarygodnych danych dla dokładnej linii.',evidence:[],dataStatus:'player_data_unavailable'};}
