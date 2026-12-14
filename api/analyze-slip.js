@@ -83,6 +83,22 @@ function scoreSelection(item,fixture,facts){
  if(!facts||!facts.home?.sample||!facts.away?.sample)return {score:null,risk:'nieocenione',positives:[],negatives:['Brak wystarczającej historii obu drużyn w zapisanych danych.'],reason:'Nie ma podstaw do oceny tego typu.',evidence:[],dataStatus:'insufficient_history'};
  const marketText=normalize(item.market+' '+item.pick);
  const totalLine=item.line!==null&&item.line!==undefined&&item.line!==''&&Number.isFinite(Number(item.line))?Number(item.line):null;
+ if(/handicap|spread|asian handicap|handicap azjatycki/.test(marketText)){
+  const signedText=(String(item.pick||'')+' '+String(item.market||'')).match(/([+-]\s*\d+(?:[.,]\d+)?)/);
+  const signedLine=signedText?Number(signedText[1].replace(/\s/g,'').replace(',','.')):(totalLine!==null&&totalLine<0?totalLine:null);
+  const side=item.direction==='away'||closeName(item.pick,fixture.away)?'away':item.direction==='home'||closeName(item.pick,fixture.home)?'home':null;
+  if(signedLine===null||!side)return {score:null,risk:'nieocenione',positives:[],negatives:['Nie udało się potwierdzić znaku handicapu lub wybranej strony z kuponu.'],reason:'Nie oceniamy handicapu bez dokładnej linii ze znakiem i wskazanej drużyny.',evidence:factsFor(facts,fixture),dataStatus:'handicap_line_unclear'};
+  const rows=(side==='home'?facts.home.recent:facts.away.recent)||[];
+  const observations=rows.filter(row=>Number.isFinite(row.scoreFor)&&Number.isFinite(row.scoreAgainst)).map(row=>({date:row.date,margin:row.scoreFor-row.scoreAgainst,adjusted:row.scoreFor-row.scoreAgainst+signedLine}));
+  if(observations.length<8)return {score:null,risk:'nieocenione',positives:['Dostępnych jest '+observations.length+' wcześniejszych wyników dla wybranej drużyny.'],negatives:['Do oceny handicapu potrzeba co najmniej 8 potwierdzonych spotkań.'],reason:'Próba jest zbyt mała.',evidence:observations.map(row=>row.date.slice(0,10)+': różnica '+row.margin),dataStatus:'short_handicap_sample'};
+  const covers=observations.filter(row=>row.adjusted>0).length,pushes=observations.filter(row=>row.adjusted===0).length,rate=covers/observations.length;
+  const rating=rate>=.8?7:rate>=.7?6:rate>=.6?5:rate>=.5?4:3;
+  return {score:rating,risk:rating>=6?'umiarkowane':'wysokie',
+   positives:['Handicap '+signedLine+': pokryty w '+covers+'/'+observations.length+' wcześniejszych meczach; '+pushes+' zwrotów/pushów przy tej linii.','Ostatnie różnice punktów/bramek: '+observations.slice(0,10).map(row=>row.margin).join(', ')+'.'],
+   negatives:['Porównanie dotyczy historii wybranej drużyny, a nie pełnego modelu siły przeciwnika.','Nie uwzględnia zmian składu, taktyki ani konkretnego matchupu.'],
+   reason:'Dokładny handicap został przeliczony na wcześniejsze różnice wyników. Częstość historyczna nie jest prawdopodobieństwem przyszłego pokrycia.',
+   evidence:observations.slice(0,10).map(row=>row.date.slice(0,10)+': różnica '+row.margin+', po handicapie '+row.adjusted),dataStatus:'historical_exact_handicap'};
+ }
  const totalDirection=item.direction==='over'||/\bover\b|powyzej/.test(marketText)?'over':item.direction==='under'||/\bunder\b|ponizej/.test(marketText)?'under':null;
  if(totalLine!==null&&totalDirection&&/total|over|under|suma|gole|goals|punkty|points/.test(marketText)&&!/team total|team points|team goals|suma druzyny|druzyny total/.test(marketText)){
   const rows=new Map([...(facts.home.recent||[]),...(facts.away.recent||[])].filter(row=>Number.isFinite(row.scoreFor)&&Number.isFinite(row.scoreAgainst))
