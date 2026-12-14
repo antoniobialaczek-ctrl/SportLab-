@@ -209,7 +209,7 @@ async function analyzeItem(item){
  const resolved=await findFixture(item);
  if(resolved.status!=='matched')return {...item,score:null,risk:'nieocenione',positives:[],negatives:[resolved.reason],reason:'Brak jednoznacznego dopasowania do źródła danych. Nie dopisujemy statystyk na podstawie domysłów.',evidence:[],dataStatus:resolved.status};
  const fixture=resolved.fixture;
- const isPlayer=Boolean(item.player)||Boolean(item.line!==null&&item.line!==undefined&&/points|rebounds|assists|punkty|zbiórki|asysty|shots|strzał|gole/.test((item.market+' '+item.pick).toLowerCase()));
+ const isPlayer=Boolean(item.player)||/\b(player prop|player points|player rebounds|player assists|player shots|zawodnik|zawodnika|gracz|gracza)\b/.test(normalize(item.market+' '+item.pick));
  if(isPlayer){
   if(fixture.route==='soccer/pol.1')return {...item,event:fixture.home+' – '+fixture.away,score:null,risk:'nieocenione',positives:[],negatives:['Źródło Ekstraklasy nie udostępnia statystyk zawodników.'],reason:'Nie ma wiarygodnych danych zawodnika dla tego rynku.',evidence:[],dataStatus:'player_data_unsupported'};
   try{return {...item,event:fixture.home+' – '+fixture.away,fixtureDate:fixture.startTime,league:LABELS[fixture.route]||fixture.route,
