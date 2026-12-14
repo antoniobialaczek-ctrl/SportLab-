@@ -82,6 +82,22 @@ function factsFor(analysis,fixture){
 function scoreSelection(item,fixture,facts){
  if(!facts||!facts.home?.sample||!facts.away?.sample)return {score:null,risk:'nieocenione',positives:[],negatives:['Brak wystarczającej historii obu drużyn w zapisanych danych.'],reason:'Nie ma podstaw do oceny tego typu.',evidence:[],dataStatus:'insufficient_history'};
  const marketText=normalize(item.market+' '+item.pick);
+ const totalLine=item.line!==null&&item.line!==undefined&&item.line!==''&&Number.isFinite(Number(item.line))?Number(item.line):null;
+ const totalDirection=item.direction==='over'||/\bover\b|powyzej/.test(marketText)?'over':item.direction==='under'||/\bunder\b|ponizej/.test(marketText)?'under':null;
+ if(totalLine!==null&&totalDirection&&/total|over|under|suma|gole|goals|punkty|points/.test(marketText)){
+  const rows=new Map([...(facts.home.recent||[]),...(facts.away.recent||[])].filter(row=>Number.isFinite(row.scoreFor)&&Number.isFinite(row.scoreAgainst))
+   .map(row=>[row.id,{date:row.date,total:row.scoreFor+row.scoreAgainst,scoreFor:row.scoreFor,scoreAgainst:row.scoreAgainst}]));
+  const sample=[...rows.values()].sort((a,b)=>b.date.localeCompare(a.date));
+  if(sample.length<8)return {score:null,risk:'nieocenione',positives:['Dostępnych jest '+sample.length+' różnych wcześniejszych wyników do porównania z linią '+totalLine+'.'],negatives:['Do oceny dokładnej linii wymagane jest co najmniej 8 potwierdzonych spotkań.'],reason:'Próba jest zbyt mała, aby wystawić ocenę rynku sumy.',evidence:sample.map(row=>row.date.slice(0,10)+': '+row.total+' (wynik '+row.scoreFor+':'+row.scoreAgainst+')'),dataStatus:'short_total_sample'};
+  const values=sample.map(row=>row.total),hits=values.filter(value=>totalDirection==='over'?value>totalLine:value<totalLine).length;
+  const avg=values.reduce((sum,value)=>sum+value,0)/values.length,last5=values.slice(0,5),last5Avg=last5.reduce((sum,value)=>sum+value,0)/last5.length;
+  const sorted=[...values].sort((a,b)=>a-b),median=sorted.length%2?sorted[(sorted.length-1)/2]:(sorted[sorted.length/2-1]+sorted[sorted.length/2])/2;
+  const rate=hits/values.length,rating=rate>=.8?7:rate>=.7?6:rate>=.6?5:rate>=.5?4:3;
+  const positives=['Linia '+totalDirection+' '+totalLine+': spełniona w '+hits+'/'+values.length+' wcześniejszych spotkaniach.','Średnia suma: '+score(avg)+', mediana: '+score(median)+', średnia ostatnich 5: '+score(last5Avg)+'.'];
+  const negatives=['Ostatnie sumy: '+values.slice(0,10).join(', ')+'.','Historia nie uwzględnia automatycznie zmian składu, tempa, taktyki ani konkretnego matchupu.'];
+  return {score:rating,risk:rating>=6?'umiarkowane':'wysokie',positives,negatives,reason:'Porównano dokładną linię z rzeczywistymi sumami z wcześniejszych meczów. Częstość historyczna nie jest prawdopodobieństwem przyszłego wyniku.',
+   evidence:sample.slice(0,10).map(row=>row.date.slice(0,10)+': '+row.total+' (wynik '+row.scoreFor+':'+row.scoreAgainst+')'),dataStatus:'historical_exact_total_line'};
+ }
  if(!/moneyline|match winner|winner|match result|1x2|zwyciestwo|zwyciezca|wynik meczu/.test(marketText))return {score:null,risk:'nieocenione',positives:[],negatives:['Dostępna historia drużyn nie wystarcza do oceny tego konkretnego rynku (np. handicapu lub sumy).'],reason:'Nie przenosimy bilansu zwycięstw na inny rynek. Do oceny potrzebne są dane odpowiadające dokładnie tej linii i zasadom rozliczenia.',evidence:factsFor(facts,fixture),dataStatus:'market_not_supported'};
  const h=facts.home,a=facts.away,pick=normalize(item.pick),homePick=closeName(item.pick,fixture.home)||item.direction==='home'||/\b(home|gospodarze)\b/.test(pick),awayPick=closeName(item.pick,fixture.away)||item.direction==='away'||/\b(away|goscie)\b/.test(pick);
  let positives=[],negatives=[],rating=null;
