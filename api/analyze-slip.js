@@ -72,6 +72,7 @@ Jeśli obraz nie przedstawia kuponu albo jest nieczytelny, ustaw readable=false,
     );
 
     let response = await makeGeminiRequest(model, prompt, true);
+    let usedFallback = false;
 
     // If Search grounding or the primary model has exhausted its free quota,
     // retry once with a separate free-tier vision model without web grounding.
@@ -81,10 +82,11 @@ Jeśli obraz nie przedstawia kuponu albo jest nieczytelny, ustaw readable=false,
       if (fallbackModel !== model) {
         const fallbackPrompt = prompt
           .replace('Następnie użyj Google Search do sprawdzenia aktualnych informacji dla KAŻDEGO rozpoznanego wydarzenia.', 'W tym trybie NIE masz dostępu do wyszukiwarki ani aktualnych danych. Nie twierdź, że sprawdziłeś bieżące informacje.')
-          + '\\n\\nTRYB AWARYJNY BEZ INTERNETU: Nie zgaduj aktualnej formy, kontuzji, zawieszeń, składów, H2H ani statystyk. W polach teamForm, injuriesAbsences, headToHead i lineupsRotations wpisz wyraźnie „niezweryfikowane — tryb awaryjny bez dostępu do aktualnych źródeł”. Nie podawaj wymyślonych źródeł. W missingInformation dodaj informację, że analiza nie ma dostępu do aktualnych danych. Nadal dokładnie odczytaj typy, rynki i kursy ze zdjęcia i oceń wyłącznie ogólną logikę rynku, wyraźnie zaznaczając ograniczenia.';
+          + '\\n\\nTRYB AWARYJNY — ANALIZA MA BYĆ NADAL KONKRETNA. Nie masz internetu, więc nie wymyślaj formy, statystyk, kontuzji, składów, H2H ani źródeł. Jednak NIE zwracaj pustych argumentów i NIE oznaczaj całej analizy jako bezużytecznej. Dokładnie odczytaj każde zdarzenie, rynek, linię, typ i kurs ze zdjęcia. Dla każdego typu napisz 2–4 KONKRETNE plusy wynikające z konstrukcji rynku i dokładnego warunku wygranej. Napisz 2–4 KONKRETNE minusy i scenariusze porażki, dopasowane do konkretnego rynku; nie używaj przykładów mechanicznie. Nie opieraj ich na wymyślonych statystykach. Jeśli szczegółu nie da się odczytać, wskaż dokładnie czego brakuje. Dla każdego typu ustaw score ostrożnie w przedziale 4–6/10, chyba że sam odczytany rynek ma oczywiście skrajnie wysokie ryzyko; wyjaśnij, że jest to ocena konstrukcji typu przy braku aktualnych danych, a nie ocena formy. Dla kuponu oceń kumulację ryzyka i liczbę zdarzeń. W polach teamForm, injuriesAbsences, headToHead i lineupsRotations wpisz jasno „niezweryfikowane — tryb awaryjny bez dostępu do aktualnych źródeł”; nie zostawiaj ich pustych. W missingInformation wymień konkretne dane, których brak uniemożliwia pełną ocenę. W limitations napisz wyraźnie, że to analiza warunków rynku i scenariuszy, bez bieżącej weryfikacji. Nie podawaj fikcyjnych linków ani źródeł.';
         const fallbackResponse = await makeGeminiRequest(fallbackModel, fallbackPrompt, false);
         if (fallbackResponse.ok) {
           response = fallbackResponse;
+          usedFallback = true;
           console.warn('Slip analysis used quota fallback model:', fallbackModel);
         } else {
           console.error('Slip analysis fallback model error:', fallbackResponse.status);
@@ -133,6 +135,17 @@ Jeśli obraz nie przedstawia kuponu albo jest nieczytelny, ustaw readable=false,
     const sourceChunks = (grounding.groundingChunks || []).filter(chunk => chunk.web?.uri).map(chunk => ({ title: chunk.web.title || chunk.web.uri, url: chunk.web.uri }));
     analysis.sources = Array.isArray(analysis.sources) ? analysis.sources : sourceChunks;
     analysis.searchSuggestions = grounding.searchEntryPoint?.renderedContent || null;
+    analysis.verificationMode = usedFallback ? 'limited_no_live_sources' : 'live_search';
+    if (usedFallback) {
+      analysis.checkedAt = null;
+      analysis.limitations = 'TRYB OGRANICZONY: AI odczytało kupon i oceniło logikę rynku oraz możliwe scenariusze, ale nie miało dostępu do bieżących źródeł. Forma, absencje, składy i H2H nie są zweryfikowane. Nie traktuj tej oceny jako pełnej analizy przedmeczowej.';
+      analysis.missingInformation = [...new Set([...(Array.isArray(analysis.missingInformation) ? analysis.missingInformation : []), 'Brak bieżącej weryfikacji formy i statystyk', 'Brak potwierdzenia kontuzji i zawieszeń', 'Brak potwierdzonych składów i rotacji', 'Brak aktualnego sprawdzenia H2H'])];
+      for (const item of Array.isArray(analysis.selections) ? analysis.selections : []) {
+        item.positives = Array.isArray(item.positives) && item.positives.length ? item.positives : ['Brak konkretnych argumentów na plus — model nie podał ich rzetelnie, więc nie dopisujemy ich na siłę.'];
+        item.negatives = Array.isArray(item.negatives) && item.negatives.length ? item.negatives : ['Brak bieżących danych o formie, składzie i absencjach; nie da się potwierdzić, czy warunki typu są spełnione.'];
+        item.risk = item.risk || 'nieocenione';
+      }
+    }
     return res.status(200).json({ analysis });
   } catch (error) {
     console.error('Slip analysis error:', error);
