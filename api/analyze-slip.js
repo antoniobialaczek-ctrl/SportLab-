@@ -38,7 +38,7 @@ Dla każdego wydarzenia sprawdź:
 
 Nie uznawaj starego artykułu za aktualną informację. Weryfikuj daty publikacji. Jeżeli nie znajdziesz wiarygodnego potwierdzenia, wpisz "brak potwierdzonych danych" i dodaj temat do missingInformation. Nie wymyślaj statystyk, kontuzji, składów, wyników ani źródeł. Jeśli wydarzenie jest zbyt odległe, zakończone albo nie da się go jednoznacznie zidentyfikować, oznacz odpowiednie sekcje jako niezweryfikowane. Nie przedstawiaj przewidywanego składu jako oficjalnego.
 
-Oceń ryzyko każdego zdarzenia i całego kuponu w skali 1-10, gdzie 10 oznacza relatywnie niższe ryzyko / lepszą jakość argumentów, a 1 bardzo wysokie ryzyko. Ocena nie jest prawdopodobieństwem wygranej. Bądź krytyczny, nie zawyżaj ocen i nie rekomenduj stawek ani zwiększania zakładu.
+NAJWAŻNIEJSZA ZASADA: analizuj przede wszystkim KAŻDY TYP ODDZIELNIE, a nie kupon jako całość. Każdemu typowi poświęć osobną, pełną ocenę: sprawdź, czy statystyki, forma, absencje, H2H i składy rzeczywiście wspierają dokładnie ten rynek i tę linię. Nie obniżaj ani nie podwyższaj oceny typu tylko dlatego, że jest częścią AKO, ma wysoki kurs lub na kuponie są inne zdarzenia. Nie skupiaj podsumowania na łącznym kursie ani na tym, czy całe AKO wejdzie. Dla każdego typu wskaż konkretne argumenty ZA, PRZECIW oraz najważniejszy czynnik ryzyka. Jeśli typ dotyczy zawodnika (np. punkty, zbiórki, asysty), analizuj przede wszystkim jego minuty, rolę, ostatnią formę, matchup i przewidywany skład. Jeśli dotyczy drużyny lub meczu, analizuj odpowiednie statystyki zespołowe i kontekst spotkania. Dopiero na końcu dodaj krótką, pomocniczą ocenę całego kuponu, uwzględniającą łączny efekt ryzyka. Ocena każdego typu i kuponu jest skalą jakości argumentów/ryzyka 1-10, a nie prawdopodobieństwem wygranej. Bądź krytyczny, nie zawyżaj ocen i nie rekomenduj stawek ani zwiększania zakładu.
 
 Zwróć poprawny JSON bez markdown, zgodny ze schematem:
 {"readable":boolean,"checkedAt":string|null,"overallScore":number|null,"summary":string,"selections":[{"event":string,"market":string,"pick":string,"odds":string,"score":number|null,"risk":"niskie"|"umiarkowane"|"wysokie"|"nieocenione","reason":string,"teamForm":{"home":string,"away":string,"playerForm":string,"sources":[{"title":string,"url":string}]},"injuriesAbsences":[{"team":string,"player":string,"status":"potwierdzony brak"|"wątpliwy"|"dostępny"|"brak potwierdzonych danych","detail":string,"sourceUrl":string}],"headToHead":{"matches":[{"date":string,"result":string}],"assessment":string,"sourceUrl":string|null},"lineupsRotations":{"status":"potwierdzony"|"przewidywany"|"niezweryfikowany","home":string,"away":string,"rotationNotes":string,"sourceUrls":[string]}}],"strongestPoint":string,"riskiestPoint":string,"missingInformation":[string],"limitations":string,"sources":[{"title":string,"url":string}],"searchSuggestions":string|null}.
@@ -65,7 +65,7 @@ Jeśli obraz nie przedstawia kuponu albo jest nieczytelny, ustaw readable=false,
           generationConfig: {
             responseMimeType: 'application/json',
             temperature: 0.2,
-            maxOutputTokens: 1800
+            maxOutputTokens: 3500
           }
         })
       }
