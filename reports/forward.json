@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T03:46:35.424Z",
+  "generatedAt": "2026-12-14T20:48:20.223Z",
   "kind": "prospective",
   "modelVersion": "3.2.0",
   "validation": {
@@ -58,8 +58,8 @@
             "target": 150,
             "minimumValid": 100,
             "recorded": 27,
-            "settled": 13,
-            "pending": 14,
+            "settled": 14,
+            "pending": 13,
             "void": 0,
             "frozenAt": null
           }
@@ -97,8 +97,8 @@
             "target": 150,
             "minimumValid": 100,
             "recorded": 51,
-            "settled": 33,
-            "pending": 17,
+            "settled": 34,
+            "pending": 16,
             "void": 1,
             "frozenAt": null
           }
@@ -235,8 +235,8 @@
             "target": 60,
             "minimumValid": 40,
             "recorded": 40,
-            "settled": 38,
-            "pending": 2,
+            "settled": 39,
+            "pending": 1,
             "void": 0,
             "frozenAt": null
           },
@@ -540,16 +540,16 @@
       {
         "route": "tennis/wta",
         "league": "wta",
-        "phase": "calibration",
-        "reason": null,
+        "phase": "blocked-data",
+        "reason": "Ustalona próba ma za dużo brakujących lub unieważnionych wyników. Nie rozszerzamy jej po obejrzeniu rezultatów.",
         "stages": {
           "calibration": {
             "target": 60,
             "minimumValid": 40,
             "recorded": 60,
             "settled": 0,
-            "pending": 1,
-            "void": 59,
+            "pending": 0,
+            "void": 60,
             "frozenAt": null
           },
           "selection": {
@@ -581,7 +581,7 @@
   "audit": {
     "verified": 905,
     "legacyResearch": 43,
-    "checkedAt": "2026-12-14T03:46:35.424Z"
+    "checkedAt": "2026-12-14T20:48:20.223Z"
   },
   "note": "Prawdopodobieństwa rejestrowano prywatnie przed rozpoczęciem meczu, wyniki rozliczano wyłącznie z późniejszych zachowanych migawek. Nie są opublikowanymi prognozami. Metryki całego rejestru to opis badawczy, nie osobny końcowy test kalibracji.",
   "sports": {
@@ -598,9 +598,9 @@
       },
       "samples": {
         "recorded": 173,
-        "settled": 159,
-        "hiddenTestResults": 13,
-        "pending": 14,
+        "settled": 160,
+        "hiddenTestResults": 14,
+        "pending": 13,
         "void": 0
       },
       "metrics": {
@@ -785,9 +785,9 @@
           },
           "samples": {
             "recorded": 173,
-            "settled": 159,
-            "hiddenTestResults": 13,
-            "pending": 14,
+            "settled": 160,
+            "hiddenTestResults": 14,
+            "pending": 13,
             "void": 0
           },
           "metrics": {
@@ -975,9 +975,9 @@
       },
       "samples": {
         "recorded": 203,
-        "settled": 185,
-        "hiddenTestResults": 33,
-        "pending": 17,
+        "settled": 186,
+        "hiddenTestResults": 34,
+        "pending": 16,
         "void": 1
       },
       "metrics": {
@@ -1162,9 +1162,9 @@
           },
           "samples": {
             "recorded": 203,
-            "settled": 185,
-            "hiddenTestResults": 33,
-            "pending": 17,
+            "settled": 186,
+            "hiddenTestResults": 34,
+            "pending": 16,
             "void": 1
           },
           "metrics": {
@@ -1352,22 +1352,22 @@
       },
       "samples": {
         "recorded": 411,
-        "settled": 403,
+        "settled": 404,
         "hiddenTestResults": 0,
-        "pending": 6,
+        "pending": 5,
         "void": 2
       },
       "metrics": {
-        "count": 403,
-        "correct": 183,
-        "accuracy": 0.45409429280397023,
+        "count": 404,
+        "correct": 184,
+        "accuracy": 0.45544554455445546,
         "accuracyInterval": {
-          "lower": 0.40614563665408326,
-          "upper": 0.5029098462673196,
+          "lower": 0.40753065494562074,
+          "upper": 0.5041997510212054,
           "level": 0.95
         },
-        "brier": 0.2109825975040677,
-        "logLoss": 1.0519490884012244,
+        "brier": 0.21076264262738015,
+        "logLoss": 1.0510320092154548,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -1407,9 +1407,9 @@
           {
             "lower": 0.5,
             "upper": 0.6,
-            "count": 105,
-            "confidence": 0.5485552442842211,
-            "accuracy": 0.5619047619047619
+            "count": 106,
+            "confidence": 0.5481526795898953,
+            "accuracy": 0.5660377358490566
           },
           {
             "lower": 0.6,
@@ -1442,16 +1442,16 @@
         ]
       },
       "baselineMetrics": {
-        "count": 403,
-        "correct": 168,
-        "accuracy": 0.41687344913151364,
+        "count": 404,
+        "correct": 169,
+        "accuracy": 0.4183168316831683,
         "accuracyInterval": {
-          "lower": 0.36974270300465123,
-          "upper": 0.4655739822854565,
+          "lower": 0.3712061770535138,
+          "upper": 0.4669662338856676,
           "level": 0.95
         },
-        "brier": 0.22087678239225927,
-        "logLoss": 1.094257115885857,
+        "brier": 0.22076326555111253,
+        "logLoss": 1.0937545739124217,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -1484,9 +1484,9 @@
           {
             "lower": 0.4,
             "upper": 0.5,
-            "count": 347,
-            "confidence": 0.43229442866993206,
-            "accuracy": 0.41786743515850144
+            "count": 348,
+            "confidence": 0.4322307978163759,
+            "accuracy": 0.41954022988505746
           },
           {
             "lower": 0.5,
@@ -2287,22 +2287,22 @@
           },
           "samples": {
             "recorded": 40,
-            "settled": 38,
+            "settled": 39,
             "hiddenTestResults": 0,
-            "pending": 2,
+            "pending": 1,
             "void": 0
           },
           "metrics": {
-            "count": 38,
-            "correct": 20,
-            "accuracy": 0.5263157894736842,
+            "count": 39,
+            "correct": 21,
+            "accuracy": 0.5384615384615384,
             "accuracyInterval": {
-              "lower": 0.3725897138449667,
-              "upper": 0.6752097667747392,
+              "lower": 0.3856944827051576,
+              "upper": 0.6843311439327215,
               "level": 0.95
             },
-            "brier": 0.20629906122148609,
-            "logLoss": 1.0406932335817136,
+            "brier": 0.20414064496766074,
+            "logLoss": 1.0314818454732178,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -2342,9 +2342,9 @@
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 17,
-                "confidence": 0.55369607259491,
-                "accuracy": 0.5882352941176471
+                "count": 18,
+                "confidence": 0.5510398122666201,
+                "accuracy": 0.6111111111111112
               },
               {
                 "lower": 0.6,
@@ -2377,16 +2377,16 @@
             ]
           },
           "baselineMetrics": {
-            "count": 38,
-            "correct": 20,
-            "accuracy": 0.5263157894736842,
+            "count": 39,
+            "correct": 21,
+            "accuracy": 0.5384615384615384,
             "accuracyInterval": {
-              "lower": 0.3725897138449667,
-              "upper": 0.6752097667747392,
+              "lower": 0.3856944827051576,
+              "upper": 0.6843311439327215,
               "level": 0.95
             },
-            "brier": 0.21334195781096263,
-            "logLoss": 1.0611628164840579,
+            "brier": 0.212359240394501,
+            "logLoss": 1.056805568846466,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -2419,9 +2419,9 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 38,
-                "confidence": 0.40760681899205947,
-                "accuracy": 0.5263157894736842
+                "count": 39,
+                "confidence": 0.4076720516238624,
+                "accuracy": 0.5384615384615384
               },
               {
                 "lower": 0.5,
@@ -3414,8 +3414,8 @@
         "recorded": 161,
         "settled": 0,
         "hiddenTestResults": 0,
-        "pending": 17,
-        "void": 144
+        "pending": 10,
+        "void": 151
       },
       "metrics": null,
       "baselineMetrics": null,
@@ -3456,8 +3456,8 @@
             "recorded": 137,
             "settled": 0,
             "hiddenTestResults": 0,
-            "pending": 17,
-            "void": 120
+            "pending": 10,
+            "void": 127
           },
           "metrics": null,
           "baselineMetrics": null,
