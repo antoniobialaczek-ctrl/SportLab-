@@ -1,154 +1,146 @@
 import { failure } from '../src/server/http.js';
+import { ROUTES } from '../src/server/catalog.js';
+import { fetchJSON } from '../src/data/fetch.js';
+import { liveEvents } from '../src/server/scores.js';
+import { readSiteHistory } from '../src/server/site-history.js';
+import { buildMatchAnalysis } from '../src/server/match-analysis.js';
+import { loadEkstraklasaHistory } from '../src/server/ekstraklasa-history.js';
 
 export const config = { api: { bodyParser: { sizeLimit: '4mb' } } };
-
 const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
 const ALLOWED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
-const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
-
-export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
-    return failure(res, 405, 'Dozwolona jest tylko metoda POST.');
-  }
-
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    return failure(res, 503, 'Analizator AI wymaga konfiguracji. Dodaj GEMINI_API_KEY w ustawieniach środowiska Vercel.');
-  }
-
-  try {
-    const { image, mimeType } = req.body || {};
-    if (!ALLOWED_TYPES.has(mimeType) || typeof image !== 'string') {
-      return failure(res, 400, 'Prześlij zdjęcie w formacie JPG, PNG lub WEBP.');
-    }
-
-    const encoded = image.replace(/^data:[^;]+;base64,/, '');
-    if (!/^[A-Za-z0-9+/]+={0,2}$/.test(encoded) || Math.floor(encoded.length * 3 / 4) > MAX_IMAGE_BYTES) {
-      return failure(res, 413, 'Zdjęcie jest nieprawidłowe lub przekracza limit 3 MB.');
-    }
-
-    const prompt = `Jesteś analitykiem sportowym. Odczytaj z obrazu WYŁĄCZNIE widoczne dane kuponu: dyscyplinę, wydarzenia, rynki, typy, kursy i łączny kurs. Następnie użyj Google Search do sprawdzenia aktualnych informacji dla KAŻDEGO rozpoznanego wydarzenia. Priorytet źródeł: oficjalne strony lig/klubów, wiarygodne serwisy statystyczne i uznane media sportowe. Ustal datę i godzinę sprawdzenia.
-
-Dla każdego wydarzenia sprawdź:
-1) aktualną formę drużyn (ostatnie 5 spotkań, wyniki i istotne statystyki) oraz formę zawodników ważnych dla danego rynku;
-2) kontuzje, zawieszenia i absencje kluczowych graczy, podając status (potwierdzony brak / wątpliwy / dostępny), bez zgadywania;
-3) bezpośrednie mecze (maksymalnie 5 ostatnich, daty i wyniki), z zastrzeżeniem gdy H2H ma małą wartość prognostyczną;
-4) przewidywane lub potwierdzone składy, rotacje, ograniczenia minut i obciążenie terminarzem. Wyraźnie odróżniaj skład potwierdzony od przewidywanego.
-
-Nie uznawaj starego artykułu za aktualną informację. Weryfikuj daty publikacji. Jeżeli nie znajdziesz wiarygodnego potwierdzenia, wpisz "brak potwierdzonych danych" i dodaj temat do missingInformation. Nie wymyślaj statystyk, kontuzji, składów, wyników ani źródeł. Jeśli wydarzenie jest zbyt odległe, zakończone albo nie da się go jednoznacznie zidentyfikować, oznacz odpowiednie sekcje jako niezweryfikowane. Nie przedstawiaj przewidywanego składu jako oficjalnego.
-
-NAJWAŻNIEJSZA ZASADA: analizuj przede wszystkim KAŻDY TYP ODDZIELNIE, a nie kupon jako całość. Każdemu typowi poświęć osobną, pełną ocenę: sprawdź, czy statystyki, forma, absencje, H2H i składy rzeczywiście wspierają dokładnie ten rynek i tę linię. Nie obniżaj ani nie podwyższaj oceny typu tylko dlatego, że jest częścią AKO, ma wysoki kurs lub na kuponie są inne zdarzenia. Nie skupiaj podsumowania na łącznym kursie ani na tym, czy całe AKO wejdzie. Dla KAŻDEGO typu obowiązkowo podaj osobno: score od 1 do 10, positives (2-4 konkretne argumenty na plus), negatives (2-4 konkretne argumenty na minus; jeśli brak danych, napisz to wprost) oraz reason z krótkim wnioskiem. Ocena 1/10 oznacza bardzo słabe podstawy / wysokie ryzyko, a 10/10 bardzo mocne podstawy / relatywnie niższe ryzyko — nigdy pewność wygranej. Nie pomijaj argumentów przeciw tylko po to, by ocena wyglądała lepiej. Na końcu oceń cały kupon osobno: overallScore 1-10, couponPositives (co przemawia na plus dla zestawu), couponNegatives (co przemawia na minus, w tym kumulacja ryzyka i zależności między zdarzeniami) oraz summary. Ocena kuponu nie może być prostą średnią ocen typów; uwzględnij łączny efekt ryzyka. Jeśli typ dotyczy zawodnika (np. punkty, zbiórki, asysty), analizuj przede wszystkim jego minuty, rolę, ostatnią formę, matchup i przewidywany skład. Jeśli dotyczy drużyny lub meczu, analizuj odpowiednie statystyki zespołowe i kontekst spotkania. Dopiero na końcu dodaj krótką, pomocniczą ocenę całego kuponu, uwzględniającą łączny efekt ryzyka. Ocena każdego typu i kuponu jest skalą jakości argumentów/ryzyka 1-10, a nie prawdopodobieństwem wygranej. Bądź krytyczny, nie zawyżaj ocen i nie rekomenduj stawek ani zwiększania zakładu.
-
-Zwróć poprawny JSON bez markdown, zgodny ze schematem:
-{"readable":boolean,"checkedAt":string|null,"overallScore":number|null,"summary":string,"couponPositives":[string],"couponNegatives":[string],"selections":[{"event":string,"market":string,"pick":string,"odds":string,"score":number|null,"risk":"niskie"|"umiarkowane"|"wysokie"|"nieocenione","positives":[string],"negatives":[string],"reason":string,"teamForm":{"home":string,"away":string,"playerForm":string,"sources":[{"title":string,"url":string}]},"injuriesAbsences":[{"team":string,"player":string,"status":"potwierdzony brak"|"wątpliwy"|"dostępny"|"brak potwierdzonych danych","detail":string,"sourceUrl":string}],"headToHead":{"matches":[{"date":string,"result":string}],"assessment":string,"sourceUrl":string|null},"lineupsRotations":{"status":"potwierdzony"|"przewidywany"|"niezweryfikowany","home":string,"away":string,"rotationNotes":string,"sourceUrls":[string]}}],"strongestPoint":string,"riskiestPoint":string,"missingInformation":[string],"limitations":string,"sources":[{"title":string,"url":string}],"searchSuggestions":string|null}.
-Jeśli obraz nie przedstawia kuponu albo jest nieczytelny, ustaw readable=false, overallScore=null i wyjaśnij w summary.`;
-
-    const model = process.env.GEMINI_VISION_MODEL || DEFAULT_MODEL;
-    const makeGeminiRequest = (modelName, promptText, useSearch) => fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent`,
-      {
-        method: 'POST',
-        headers: {
-          'x-goog-api-key': apiKey,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          contents: [{
-            role: 'user',
-            parts: [
-              { text: promptText },
-              { inline_data: { mime_type: mimeType, data: encoded } }
-            ]
-          }],
-          ...(useSearch ? { tools: [{ google_search: {} }] } : {}),
-          generationConfig: {
-            responseMimeType: 'application/json',
-            temperature: 0.2,
-            maxOutputTokens: 3500
-          }
-        })
-      }
-    );
-
-    let response = await makeGeminiRequest(model, prompt, true);
-    let usedFallback = false;
-
-    // If Search grounding or the primary model has exhausted its free quota,
-    // retry once with a separate free-tier vision model without web grounding.
-    // The fallback prompt explicitly prevents claims of live verification.
-    if (response.status === 429 || response.status === 403) {
-      const fallbackModel = process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.1-flash-lite';
-      if (fallbackModel !== model) {
-        const fallbackPrompt = prompt
-          .replace('Następnie użyj Google Search do sprawdzenia aktualnych informacji dla KAŻDEGO rozpoznanego wydarzenia.', 'W tym trybie NIE masz dostępu do wyszukiwarki ani aktualnych danych. Nie twierdź, że sprawdziłeś bieżące informacje.')
-          + '\n\nTRYB AWARYJNY — ANALIZA MA BYĆ NADAL KONKRETNA. Nie masz internetu, więc nie wymyślaj formy, statystyk, kontuzji, składów, H2H ani źródeł. Jednak NIE zwracaj pustych argumentów i NIE oznaczaj całej analizy jako bezużytecznej. Dokładnie odczytaj każde zdarzenie, rynek, linię, typ i kurs ze zdjęcia. Dla każdego typu napisz 2–4 KONKRETNE plusy wynikające z konstrukcji rynku i dokładnego warunku wygranej. Napisz 2–4 KONKRETNE minusy i scenariusze porażki, dopasowane do konkretnego rynku; nie używaj przykładów mechanicznie. Nie opieraj ich na wymyślonych statystykach. Jeśli szczegółu nie da się odczytać, wskaż dokładnie czego brakuje. Dla każdego typu ustaw score ostrożnie w przedziale 4–6/10, chyba że sam odczytany rynek ma oczywiście skrajnie wysokie ryzyko; wyjaśnij, że jest to ocena konstrukcji typu przy braku aktualnych danych, a nie ocena formy. Dla kuponu oceń kumulację ryzyka i liczbę zdarzeń. W polach teamForm, injuriesAbsences, headToHead i lineupsRotations wpisz jasno „niezweryfikowane — tryb awaryjny bez dostępu do aktualnych źródeł”; nie zostawiaj ich pustych. W missingInformation wymień konkretne dane, których brak uniemożliwia pełną ocenę. W limitations napisz wyraźnie, że to analiza warunków rynku i scenariuszy, bez bieżącej weryfikacji. Nie podawaj fikcyjnych linków ani źródeł.';
-        const fallbackResponse = await makeGeminiRequest(fallbackModel, fallbackPrompt, false);
-        if (fallbackResponse.ok) {
-          response = fallbackResponse;
-          usedFallback = true;
-          console.warn('Slip analysis used quota fallback model:', fallbackModel);
-        } else {
-          console.error('Slip analysis fallback model error:', fallbackResponse.status);
-        }
-      }
-    }
-
-    if (!response.ok) {
-      const error = await response.json().catch(() => ({}));
-      const message = error?.error?.message || 'unknown';
-      console.error('Slip analysis Gemini error:', response.status, message);
-      if (response.status === 429) {
-        return failure(res, 429, 'Darmowy limit analiz AI został chwilowo wykorzystany. Spróbuj ponownie później.');
-      }
-      if (response.status === 400 || response.status === 403) {
-        return failure(res, 502, 'Usługa Gemini nie przyjęła żądania. Sprawdź konfigurację klucza Gemini API i dostępność darmowego limitu.');
-      }
-      return failure(res, 502, 'Nie udało się przeanalizować zdjęcia. Spróbuj ponownie za chwilę.');
-    }
-
-    const payload = await response.json();
-    const raw = (payload.candidates || [])
-      .flatMap(candidate => candidate.content?.parts || [])
-      .filter(part => typeof part.text === 'string')
-      .map(part => part.text)
-      .join('\n');
-
-    if (!raw) {
-      console.error('Slip analysis Gemini returned no text:', payload?.promptFeedback?.blockReason || 'empty response');
-      return failure(res, 502, 'AI nie zwróciło czytelnej analizy. Spróbuj ponownie.');
-    }
-
-    let analysis;
-    try {
-      analysis = JSON.parse(raw.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''));
-    } catch {
-      console.error('Slip analysis Gemini returned invalid JSON.');
-      return failure(res, 502, 'Nie udało się odczytać wyniku analizy. Spróbuj ponownie.');
-    }
-
-    if (analysis.overallScore !== null && (!Number.isFinite(analysis.overallScore) || analysis.overallScore < 1 || analysis.overallScore > 10)) {
-      analysis.overallScore = null;
-    }
-    res.setHeader('Cache-Control', 'no-store');
-    const grounding = payload.candidates?.[0]?.groundingMetadata || {};
-    const sourceChunks = (grounding.groundingChunks || []).filter(chunk => chunk.web?.uri).map(chunk => ({ title: chunk.web.title || chunk.web.uri, url: chunk.web.uri }));
-    analysis.sources = Array.isArray(analysis.sources) ? analysis.sources : sourceChunks;
-    analysis.searchSuggestions = grounding.searchEntryPoint?.renderedContent || null;
-    analysis.verificationMode = usedFallback ? 'limited_no_live_sources' : 'live_search';
-    if (usedFallback) {
-      analysis.checkedAt = null;
-      analysis.limitations = 'TRYB OGRANICZONY: AI odczytało kupon i oceniło logikę rynku oraz możliwe scenariusze, ale nie miało dostępu do bieżących źródeł. Forma, absencje, składy i H2H nie są zweryfikowane. Nie traktuj tej oceny jako pełnej analizy przedmeczowej.';
-      analysis.missingInformation = [...new Set([...(Array.isArray(analysis.missingInformation) ? analysis.missingInformation : []), 'Brak bieżącej weryfikacji formy i statystyk', 'Brak potwierdzenia kontuzji i zawieszeń', 'Brak potwierdzonych składów i rotacji', 'Brak aktualnego sprawdzenia H2H'])];
-      for (const item of Array.isArray(analysis.selections) ? analysis.selections : []) {
-        item.positives = Array.isArray(item.positives) && item.positives.length ? item.positives : ['Brak konkretnych argumentów na plus — model nie podał ich rzetelnie, więc nie dopisujemy ich na siłę.'];
-        item.negatives = Array.isArray(item.negatives) && item.negatives.length ? item.negatives : ['Brak bieżących danych o formie, składzie i absencjach; nie da się potwierdzić, czy warunki typu są spełnione.'];
-        item.risk = item.risk || 'nieocenione';
-      }
-    }
-    return res.status(200).json({ analysis });
-  } catch (error) {
-    console.error('Slip analysis error:', error);
-    return failure(res, 500, 'Wystąpił błąd podczas analizy zdjęcia.');
-  }
+const LABELS = {'basketball/nba':'NBA','hockey/nhl':'NHL','soccer/eng.1':'Premier League','soccer/esp.1':'La Liga','soccer/ger.1':'Bundesliga','soccer/ita.1':'Serie A','soccer/fra.1':'Ligue 1','soccer/uefa.champions':'Liga Mistrzów','soccer/usa.1':'MLS','soccer/pol.1':'Ekstraklasa','tennis/atp':'ATP','tennis/wta':'WTA'};
+const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\b(fc|cf|sc|afc|club)\b/g,'').replace(/\s+/g,' ').trim();
+const closeName = (a,b) => { const x=normalize(a),y=normalize(b); return Boolean(x&&y&&(x===y||x.includes(y)||y.includes(x))); };
+const isoDate = value => { const d=new Date(value); return Number.isFinite(+d)?d.toISOString().slice(0,10):null; };
+const dayKey = value => { const d=isoDate(value); return d?d.replaceAll('-',''):null; };
+const sourceUrl = route => 'https://site.api.espn.com/apis/site/v2/sports/'+route+'/scoreboard';
+const score = value => Number.isFinite(value)?Number(value.toFixed(2)):null;
+function sportKey(raw){
+ const s=normalize(raw);
+ if(/nba|basketball|koszyk/.test(s))return 'nba';
+ if(/nhl|hockey|hokej/.test(s))return 'nhl';
+ if(/tennis|tenis|atp|wta/.test(s))return 'tennis';
+ if(/football|soccer|pilk|ekstraklasa|premier|la liga|bundesliga|serie a|ligue/.test(s))return 'football';
+ if(/cs2|counter strike/.test(s))return 'cs2';
+ return null;
+}
+async function readSlip(image,mimeType){
+ const key=process.env.OPENAI_API_KEY;
+ if(!key)throw Object.assign(new Error('Brak OPENAI_API_KEY. Dodaj klucz w Vercel → Settings → Environment Variables i wykonaj redeploy.'),{status:503});
+ const response=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({
+  model:process.env.OPENAI_VISION_MODEL||'gpt-4.1-mini',temperature:0,response_format:{type:'json_object'},
+  messages:[{role:'system',content:'Odczytaj kupon ze zdjęcia. Nie analizuj sportowo i nie wymyślaj danych. Zwróć JSON: {"readable":true,"selections":[{"sport":"nba|football|nhl|tennis|cs2","league":"nazwa ligi lub puste","event":"dokładne nazwy obu stron","eventDate":"YYYY-MM-DD lub null","market":"dokładny rynek","pick":"dokładny typ","player":"imię i nazwisko lub null","line":number|null,"direction":"over|under|home|away|draw|other","odds":string|null}]}. Każdy typ osobno. Zachowaj dokładną linię i kurs. Nie zgaduj nieczytelnych danych.'},
+  {role:'user',content:[{type:'text',text:'Odczytaj wszystkie pozycje z kuponu, nie pomijaj żadnej.'},{type:'image_url',image_url:{url:'data:'+mimeType+';base64,'+image,detail:'high'}}]}]})});
+ const body=await response.json().catch(()=>({}));
+ if(!response.ok)throw Object.assign(new Error(body?.error?.message||'Nie udało się odczytać zdjęcia.'),{status:response.status});
+ try{return JSON.parse(body.choices?.[0]?.message?.content||'');}catch{throw Object.assign(new Error('Model nie zwrócił poprawnego odczytu kuponu.'),{status:502});}
+}
+function routesFor(sport,league){
+ const routes=ROUTES[sport]||[], wanted=normalize(league);
+ if(!wanted)return routes;
+ const found=routes.filter(route=>closeName(LABELS[route]||route,wanted)||closeName(route.split('/').at(-1),wanted));
+ return found.length?found:routes;
+}
+async function findFixture(item){
+ const sport=sportKey(item.sport), date=isoDate(item.eventDate);
+ if(!sport||sport==='cs2')return {status:'unsupported',reason:sport==='cs2'?'Brak zweryfikowanego, darmowego źródła danych CS2.':'Nie rozpoznano dyscypliny.'};
+ if(!date)return {status:'unmatched',reason:'Nie odczytano daty wydarzenia. Nie dopasowujemy meczu na podstawie samej nazwy.'};
+ const routes=routesFor(sport,item.league), found=[];
+ await Promise.all(routes.map(async route=>{
+  try{
+   if(route==='soccer/pol.1'){
+    const history=await loadEkstraklasaHistory();
+    for(const row of history.events||[])if(isoDate(row.startTime)===date&&(closeName(item.event,row.home+' '+row.away)||closeName(item.event,row.away+' '+row.home)))found.push({sport,route,id:row.sourceEventId,homeId:row.homeId,awayId:row.awayId,home:row.home,away:row.away,startTime:row.startTime,fixtureId:row.id});
+    return;
+   }
+   const data=await fetchJSON(sourceUrl(route)+'?dates='+dayKey(date)+'&limit=1000',{timeoutMs:6500,retries:1});
+   for(const row of liveEvents(data,{sport,route,date})){
+    if(closeName(item.event,row.home+' '+row.away)||closeName(item.event,row.away+' '+row.home))found.push({sport,route,id:row.sourceEventId||String(row.id).split(':').at(-1),homeId:row.homeId,awayId:row.awayId,home:row.home,away:row.away,startTime:row.startTime||row.date,fixtureId:row.id});
+   }
+  }catch{/* Niedostępność źródła nie oznacza braku wydarzenia. */}
+ }));
+ const unique=[...new Map(found.map(row=>[row.route+':'+row.id,row])).values()];
+ if(unique.length!==1)return {status:unique.length?'ambiguous':'unmatched',reason:unique.length?'Znaleziono kilka pasujących wydarzeń. Doprecyzuj ligę lub datę.':'Nie znaleziono dokładnego wydarzenia w obsługiwanych źródłach dla wskazanej daty.'};
+ return {status:'matched',fixture:unique[0]};
+}
+function factsFor(analysis,fixture){
+ const result=[], sides=[['Gospodarze',analysis.home],['Goście',analysis.away]];
+ for(const [label,form] of sides){
+  if(!form?.sample){result.push(label+': brak wystarczającej historii.');continue;}
+  result.push(label+': '+form.wins+' zwycięstw, '+form.draws+' remisów, '+form.losses+' porażek w '+form.sample+' ostatnich dostępnych meczach.');
+  result.push('Średnio '+score(form.averageFor)+' zdobytych i '+score(form.averageAgainst)+' straconych; średnia różnica: '+score(form.averageMargin)+'.');
+  result.push('Podział dom/wyjazd: '+(form.splits?.home?.sample||0)+' / '+(form.splits?.away?.sample||0)+' meczów. Odpoczynek od ostatniego zapisanego meczu: '+(form.restDays??'brak')+' dni.');
+  if(form.recent?.length)result.push('Ostatnie wyniki: '+form.recent.slice(0,5).map(row=>(row.date||'').slice(0,10)+' vs '+(row.opponent||'rywal')+' '+row.scoreFor+':'+row.scoreAgainst+' ('+row.outcome+')').join('; ')+'.');
+ }
+ if(analysis.headToHead?.sample)result.push('H2H: '+analysis.headToHead.homeWins+' zwycięstw gospodarzy, '+analysis.headToHead.draws+' remisów, '+analysis.headToHead.awayWins+' zwycięstw gości w '+analysis.headToHead.sample+' spotkaniach.');
+ else result.push('H2H: brak wystarczających bezpośrednich spotkań.');
+ return result;
+}
+function scoreSelection(item,fixture,facts){
+ const isPlayer=Boolean(item.player)||Boolean(item.line!==null&&item.line!==undefined&&/points|rebounds|assists|punkty|zbiórki|asysty|shots|strzał/.test((item.market+' '+item.pick).toLowerCase()));
+ if(isPlayer)return {score:null,risk:'nieocenione',positives:[],negatives:['Brak potwierdzonej historii mecz po meczu dla tego zawodnika i dokładnej statystyki.','Nie potwierdzono minut, roli i statusu zawodnika dla tego spotkania.'],reason:'Nie oceniamy typu zawodnika na podstawie ogólnej formy drużyny. Potrzebne są rzeczywiste wyniki gracza dla tej linii.',evidence:[],dataStatus:'missing_player_data'};
+ if(!facts||!facts.home?.sample||!facts.away?.sample)return {score:null,risk:'nieocenione',positives:[],negatives:['Brak wystarczającej historii obu drużyn w zapisanych danych.'],reason:'Nie ma podstaw do oceny tego typu.',evidence:[],dataStatus:'insufficient_history'};
+ const h=facts.home,a=facts.away,pick=normalize(item.pick),homePick=closeName(item.pick,fixture.home)||item.direction==='home'||/\b(home|gospodarze)\b/.test(pick),awayPick=closeName(item.pick,fixture.away)||item.direction==='away'||/\b(away|goscie)\b/.test(pick);
+ let positives=[],negatives=[],rating=null;
+ if(homePick){
+  const diff=(h.wins-h.losses)-(a.wins-a.losses);
+  positives.push(fixture.home+': '+h.wins+' zwycięstw i '+h.losses+' porażek w '+h.sample+' meczach.');
+  negatives.push(fixture.away+': '+a.wins+' zwycięstw i '+a.losses+' porażek w '+a.sample+' meczach.');
+  if(h.averageMargin!==null&&a.averageMargin!==null)(h.averageMargin>a.averageMargin?positives:negatives).push('Średnia różnica zdobyczy i strat: '+fixture.home+' '+score(h.averageMargin),fixture.away+' '+score(a.averageMargin)+'.');
+  rating=diff>=4?7:diff>=2?6:diff>=0?5:3;
+ }else if(awayPick){
+  const diff=(a.wins-a.losses)-(h.wins-h.losses);
+  positives.push(fixture.away+': '+a.wins+' zwycięstw i '+a.losses+' porażek w '+a.sample+' meczach.');
+  negatives.push(fixture.home+': '+h.wins+' zwycięstw i '+h.losses+' porażek w '+h.sample+' meczach.');
+  if(h.averageMargin!==null&&a.averageMargin!==null)(a.averageMargin>h.averageMargin?positives:negatives).push('Średnia różnica zdobyczy i strat: '+fixture.away+' '+score(a.averageMargin)+', '+fixture.home+' '+score(h.averageMargin)+'.');
+  rating=diff>=4?7:diff>=2?6:diff>=0?5:3;
+ }else{
+  positives.push('Dostępna jest historia obu drużyn: '+h.sample+' meczów gospodarzy i '+a.sample+' gości.');
+  negatives.push('Dane historyczne nie potwierdzają dokładnej linii ani rynku wskazanego na kuponie.');
+ }
+ positives.push('Punkt odcięcia: '+facts.cutoff+'; uwzględniono wyniki dostępne przed tą chwilą.');
+ negatives.push('Brak automatycznej weryfikacji taktyki, składów i zmian kursu dla tego rynku.');
+ return {score:rating,risk:rating===null?'nieocenione':rating>=6?'umiarkowane':'wysokie',positives,negatives,
+  reason:rating===null?'Nie da się uczciwie ocenić dokładnego rynku na podstawie dostępnej historii.':'Ocena opisuje wyłącznie przewagę historyczną, a nie prawdopodobieństwo wygranej.',
+  evidence:factsFor(facts,fixture),dataStatus:'historical_team_data_only'};
+}
+async function analyzeItem(item){
+ const resolved=await findFixture(item);
+ if(resolved.status!=='matched')return {...item,score:null,risk:'nieocenione',positives:[],negatives:[resolved.reason],reason:'Brak jednoznacznego dopasowania do źródła danych. Nie dopisujemy statystyk na podstawie domysłów.',evidence:[],dataStatus:resolved.status};
+ const fixture=resolved.fixture;let facts=null,warning=null;
+ try{
+  if(fixture.route==='soccer/pol.1'){const h=await loadEkstraklasaHistory();facts=buildMatchAnalysis(h.events,{sport:'football',route:fixture.route,homeId:fixture.homeId,awayId:fixture.awayId,cutoff:new Date().toISOString(),fixtureId:fixture.fixtureId});}
+  else{const h=await readSiteHistory(fixture.sport,{route:fixture.route});facts=buildMatchAnalysis(h.events,{sport:fixture.sport,route:fixture.route,homeId:fixture.homeId,awayId:fixture.awayId,cutoff:new Date().toISOString(),fixtureId:fixture.fixtureId});}
+ }catch{warning='Nie udało się odczytać historii tej ligi.';}
+ return {...item,event:fixture.home+' – '+fixture.away,fixtureDate:fixture.startTime,league:LABELS[fixture.route]||fixture.route,
+  source:'ESPN / dane historyczne SportLab',sourceUrl:sourceUrl(fixture.route),...scoreSelection(item,fixture,facts),...(warning?{dataWarning:warning}:{})};
+}
+export default async function handler(req,res){
+ if(req.method!=='POST'){res.setHeader('Allow','POST');return failure(res,405,'Dozwolona jest tylko metoda POST.');}
+ try{
+  const {image,mimeType}=req.body||{};
+  if(!ALLOWED_TYPES.has(mimeType)||typeof image!=='string')return failure(res,400,'Prześlij zdjęcie JPG, PNG lub WEBP.');
+  const encoded=image.replace(/^data:[^;]+;base64,/,'');
+  if(!/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)||Math.floor(encoded.length*3/4)>MAX_IMAGE_BYTES)return failure(res,413,'Zdjęcie jest nieprawidłowe lub przekracza limit 3 MB.');
+  const parsed=await readSlip(encoded,mimeType);
+  if(!parsed.readable||!Array.isArray(parsed.selections)||!parsed.selections.length)return res.status(200).json({analysis:{readable:false,summary:'Nie udało się jednoznacznie odczytać typów. Prześlij wyraźniejsze zdjęcie.',selections:[],verificationMode:'no_data'}});
+  const selections=await Promise.all(parsed.selections.slice(0,20).map(analyzeItem));
+  const rated=selections.filter(row=>Number.isFinite(row.score));
+  const overallScore=rated.length?score(rated.reduce((sum,row)=>sum+row.score,0)/rated.length):null;
+  const couponPositives=rated.length?[rated.length+' z '+selections.length+' typów otrzymało ocenę na podstawie zapisanej historii.']:['Brak typów z wystarczającymi danymi do wskazania mocnych stron.'];
+  const couponNegatives=selections.filter(row=>!Number.isFinite(row.score)).map(row=>(row.pick||row.event||'Typ')+': '+row.reason);
+  if(selections.length>1)couponNegatives.push('Każdy dodatkowy typ w kuponie łączonym zwiększa łączne ryzyko.');
+  couponNegatives.push('Ocena nie jest prawdopodobieństwem wygranej ani wyceną opłacalności kursu.');
+  return res.status(200).json({analysis:{readable:true,checkedAt:new Date().toISOString(),verificationMode:'structured_sports_data',overallScore,
+   summary:rated.length?'Oceniono '+rated.length+' z '+selections.length+' typów na podstawie dostępnej historii. Nie jest to prognoza prawdopodobieństwa.':'Nie wystawiono oceny kuponu, ponieważ brakuje zweryfikowanych danych dla rozpoznanych typów.',
+   couponPositives,couponNegatives,selections,strongestPoint:[...rated].sort((a,b)=>b.score-a.score)[0]?.pick||'Brak danych.',
+   riskiestPoint:selections.find(row=>!Number.isFinite(row.score))?.pick||[...selections].sort((a,b)=>(a.score??0)-(b.score??0))[0]?.pick||'Brak danych.',
+   missingInformation:[...new Set(selections.filter(row=>!Number.isFinite(row.score)).map(row=>row.reason))],
+   limitations:'Odczyt kuponu jest wykonywany przez model wizji, a argumenty sportowe pochodzą z danych historycznych SportLab/ESPN. Brak potwierdzonych danych nie jest zastępowany domysłami. Nie deklarujemy aktualnych kontuzji, składów, minut ani kursów, jeśli źródło ich nie potwierdza.',
+   sources:[...new Map(selections.filter(row=>row.sourceUrl).map(row=>[row.sourceUrl,{title:row.source,url:row.sourceUrl}])).values()]}});
+ }catch(error){
+  console.error('Slip analyzer error:',error.status||500,error.message);
+  return failure(res,error.status===429?429:error.status===401||error.status===403?503:error.status||502,error.message||'Nie udało się przeanalizować kuponu.');
+ }
 }
