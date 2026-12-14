@@ -4,6 +4,8 @@ import { fetchJSON } from '../src/data/fetch.js';
 import { liveEvents } from '../src/server/scores.js';
 import { readSiteHistory } from '../src/server/site-history.js';
 import { buildMatchAnalysis } from '../src/server/match-analysis.js';
+import { loadRecentPlayerMatches } from '../src/server/recent-player-matches.js';
+import { buildPlayerForm } from '../src/server/player-form.js';
 import { loadEkstraklasaHistory } from '../src/server/ekstraklasa-history.js';
 
 export const config = { api: { bodyParser: { sizeLimit: '4mb' } } };
@@ -78,8 +80,6 @@ function factsFor(analysis,fixture){
  return result;
 }
 function scoreSelection(item,fixture,facts){
- const isPlayer=Boolean(item.player)||Boolean(item.line!==null&&item.line!==undefined&&/points|rebounds|assists|punkty|zbiórki|asysty|shots|strzał/.test((item.market+' '+item.pick).toLowerCase()));
- if(isPlayer)return {score:null,risk:'nieocenione',positives:[],negatives:['Brak potwierdzonej historii mecz po meczu dla tego zawodnika i dokładnej statystyki.','Nie potwierdzono minut, roli i statusu zawodnika dla tego spotkania.'],reason:'Nie oceniamy typu zawodnika na podstawie ogólnej formy drużyny. Potrzebne są rzeczywiste wyniki gracza dla tej linii.',evidence:[],dataStatus:'missing_player_data'};
  if(!facts||!facts.home?.sample||!facts.away?.sample)return {score:null,risk:'nieocenione',positives:[],negatives:['Brak wystarczającej historii obu drużyn w zapisanych danych.'],reason:'Nie ma podstaw do oceny tego typu.',evidence:[],dataStatus:'insufficient_history'};
  const h=facts.home,a=facts.away,pick=normalize(item.pick),homePick=closeName(item.pick,fixture.home)||item.direction==='home'||/\b(home|gospodarze)\b/.test(pick),awayPick=closeName(item.pick,fixture.away)||item.direction==='away'||/\b(away|goscie)\b/.test(pick);
  let positives=[],negatives=[],rating=null;
@@ -105,10 +105,64 @@ function scoreSelection(item,fixture,facts){
   reason:rating===null?'Nie da się uczciwie ocenić dokładnego rynku na podstawie dostępnej historii.':'Ocena opisuje wyłącznie przewagę historyczną, a nie prawdopodobieństwo wygranej.',
   evidence:factsFor(facts,fixture),dataStatus:'historical_team_data_only'};
 }
+async function analyzePlayerItem(item,fixture){
+ const summary=await fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+fixture.route+'/summary?event='+encodeURIComponent(fixture.id),{timeoutMs:6500,retries:1});
+ const groups=[...(summary.rosters||[]),...(summary.boxscore?.players||[])];
+ const matches=[];
+ for(const group of groups){
+  const teamId=String(group.team?.id||'');
+  const rows=[...(group.roster||[]),...(group.statistics||[]).flatMap(category=>category.athletes||[])];
+  for(const row of rows){
+   const athlete=row.athlete||row;
+   if(athlete.id&&closeName(athlete.displayName,item.player))matches.push({id:String(athlete.id),teamId,name:athlete.displayName});
+  }
+ }
+ const unique=[...new Map(matches.map(row=>[row.id,row])).values()];
+ if(unique.length!==1)return {score:null,risk:'nieocenione',positives:[],negatives:['Nie udało się jednoznacznie powiązać zawodnika ze składem ESPN tego spotkania.'],reason:'Nie oceniamy rynku zawodnika bez potwierdzonego ID zawodnika i drużyny.',evidence:[],dataStatus:'player_not_matched'};
+ const player=unique[0],history=await readSiteHistory(fixture.sport,{route:fixture.route});
+ const query={sport:fixture.sport,route:fixture.route,teamId:player.teamId,cutoff:new Date().toISOString(),count:10,currentDescriptive:true};
+ const recent=await loadRecentPlayerMatches(history.events,query);
+ const form=await buildPlayerForm(recent.events,query);
+ const found=form.players.find(row=>String(row.id)===player.id);
+ const market=(String(item.market||'')+' '+String(item.pick||'')).toLowerCase();
+ const metric=/\b(ast|assists|asysty)\b/.test(market)?'AST':/\b(reb|rebounds|zbiórki)\b/.test(market)?'REB':/\b(shots|strzały|strzaly|sog)\b/.test(market)?'S':/\b(goals|gole)\b/.test(market)?'G':/\b(points|pts|punkty)\b/.test(market)?'PTS':null;
+ const line=Number.isFinite(Number(item.line))?Number(item.line):null;
+ const direction=item.direction==='under'?'under':item.direction==='over'?'over':/\bunder\b|poniżej/.test(market)?'under':/\bover\b|powyżej/.test(market)?'over':null;
+ if(!found||!metric||line===null||!direction||!found.metrics?.[metric])return {score:null,risk:'nieocenione',positives:[],negatives:['Brak pełnego zestawu: potwierdzonego zawodnika, właściwej statystyki, linii lub historii boxscore.'],reason:'Nie można policzyć wyników względem dokładnej linii z kuponu. Nie podstawiamy innej statystyki ani progu.',evidence:[],dataStatus:'player_market_incomplete'};
+ const stat=found.metrics[metric],obs=stat.observations||[],values=obs.map(row=>row.value),hits=values.filter(value=>direction==='over'?value>line:value<line).length;
+ const avg=stat.average,median=stat.median,last5=stat.last5Average,minutes=found.minutes;
+ const injuryRows=(summary.injuries||[]).flatMap(group=>(group.injuries||[]).map(row=>({id:String(row.athlete?.id||''),status:row.status||'status niepodany',detail:row.shortComment||row.longComment||''}))).filter(row=>row.id===player.id);
+ const positives=['Linia '+direction+' '+line+': przekroczona w '+hits+'/'+obs.length+' ostatnich dostępnych występów ('+obs.map(row=>row.value).join(', ')+').',
+  'Średnia: '+score(avg)+', mediana: '+score(median)+', średnia z ostatnich pięciu: '+score(last5)+'.'];
+ const negatives=[];
+ if(obs.length<8)negatives.push('Próba obejmuje tylko '+obs.length+' potwierdzonych występów; wymagana do oceny pełniejsza próba to co najmniej 8.');
+ if(minutes)positives.push('Średni czas gry z '+minutes.sample+' występów: '+score(minutes.average)+' min; ostatnie pięć: '+score(minutes.last5Average)+' min.');
+ else negatives.push('Źródło nie dostarczyło porównywalnych minut gry.');
+ if(injuryRows.length)negatives.push('Raport ESPN dla tego zawodnika: '+injuryRows.map(row=>row.status+(row.detail?' — '+row.detail:'')).join('; ')+'.');
+ else negatives.push('Brak wpisu w raporcie kontuzji nie potwierdza pełnej dyspozycyjności zawodnika.');
+ if(last5<line&&direction==='over')negatives.push('Średnia ostatnich pięciu występów jest poniżej wymaganej linii.');
+ if(last5>line&&direction==='under')negatives.push('Średnia ostatnich pięciu występów jest powyżej wymaganej linii.');
+ const ratio=obs.length?hits/obs.length:0;
+ const rating=obs.length>=8?(ratio>=.8?7:ratio>=.7?6:ratio>=.6?5:ratio>=.5?4:3):null;
+ return {score:rating,risk:rating===null?'nieocenione':rating>=6?'umiarkowane':'wysokie',positives,negatives,
+  reason:'Historyczny licznik dla dokładnej linii i rynku. To częstość z próby, nie prawdopodobieństwo przyszłego wyniku.',
+  evidence:['Zawodnik: '+player.name+'. Źródło: ESPN.', 'Rynek: '+metric+'; kierunek: '+direction+'; linia: '+line+'.',
+   'Występy: '+obs.map(row=>row.date.slice(0,10)+' — '+row.value).join('; '),
+   'Próba: '+obs.length+'; trafienia historyczne: '+hits+'/'+obs.length+'.',
+   'Minuty: '+(minutes?minutes.observations.map(row=>row.date.slice(0,10)+' — '+score(row.value)+' min').join('; '):'brak danych')].concat(recent.coverage?.reason?[recent.coverage.reason]:[]),
+  dataStatus:'verified_player_boxscores',playerId:player.id};
+}
 async function analyzeItem(item){
  const resolved=await findFixture(item);
  if(resolved.status!=='matched')return {...item,score:null,risk:'nieocenione',positives:[],negatives:[resolved.reason],reason:'Brak jednoznacznego dopasowania do źródła danych. Nie dopisujemy statystyk na podstawie domysłów.',evidence:[],dataStatus:resolved.status};
- const fixture=resolved.fixture;let facts=null,warning=null;
+ const fixture=resolved.fixture;
+ const isPlayer=Boolean(item.player)||Boolean(item.line!==null&&item.line!==undefined&&/points|rebounds|assists|punkty|zbiórki|asysty|shots|strzał|gole/.test((item.market+' '+item.pick).toLowerCase()));
+ if(isPlayer){
+  try{return {...item,event:fixture.home+' – '+fixture.away,fixtureDate:fixture.startTime,league:LABELS[fixture.route]||fixture.route,
+   source:'ESPN — boxscore zawodnika',sourceUrl:sourceUrl(fixture.route),...await analyzePlayerItem(item,fixture)};}
+  catch(error){return {...item,event:fixture.home+' – '+fixture.away,score:null,risk:'nieocenione',positives:[],negatives:['Nie udało się pobrać i zweryfikować historii boxscore zawodnika: '+error.message],reason:'Brak wiarygodnych danych dla dokładnej linii.',evidence:[],dataStatus:'player_data_unavailable'};}
+ }
+ let facts=null,warning=null;
  try{
   if(fixture.route==='soccer/pol.1'){const h=await loadEkstraklasaHistory();facts=buildMatchAnalysis(h.events,{sport:'football',route:fixture.route,homeId:fixture.homeId,awayId:fixture.awayId,cutoff:new Date().toISOString(),fixtureId:fixture.fixtureId});}
   else{const h=await readSiteHistory(fixture.sport,{route:fixture.route});facts=buildMatchAnalysis(h.events,{sport:fixture.sport,route:fixture.route,homeId:fixture.homeId,awayId:fixture.awayId,cutoff:new Date().toISOString(),fixtureId:fixture.fixtureId});}
