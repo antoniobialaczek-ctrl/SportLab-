@@ -812,7 +812,7 @@ function renderReadiness() {
   if (readinessReport) $('readiness').innerHTML = readinessHTML(readinessReport, sport, league);
 }
 async function loadReadiness() {
-  try { readinessReport = await json('/api/readiness'); renderReadiness(); }
+  try { readinessReport = await json('/api/model?view=readiness'); renderReadiness(); }
   catch { $('readiness').textContent = 'Stan walidacji chwilowo niedostępny. Nie oznacza to dopuszczenia prognoz.'; }
 }
 
