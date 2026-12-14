@@ -14,7 +14,7 @@ const ALLOWED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const LABELS = {'basketball/nba':'NBA','hockey/nhl':'NHL','soccer/eng.1':'Premier League','soccer/esp.1':'La Liga','soccer/ger.1':'Bundesliga','soccer/ita.1':'Serie A','soccer/fra.1':'Ligue 1','soccer/uefa.champions':'Liga Mistrzów','soccer/usa.1':'MLS','soccer/pol.1':'Ekstraklasa','tennis/atp':'ATP','tennis/wta':'WTA'};
 const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\b(fc|cf|sc|afc|club|vs|versus|at)\b/g,'').replace(/\s+/g,' ').trim();
 const closeName = (a,b) => { const x=normalize(a),y=normalize(b); return Boolean(x&&y&&(x===y||x.includes(y)||y.includes(x))); };
-const isoDate = value => { const d=new Date(value); return Number.isFinite(+d)?d.toISOString().slice(0,10):null; };
+const isoDate = value => { if(!value)return null; const d=new Date(value); return Number.isFinite(+d)?d.toISOString().slice(0,10):null; };
 const dayKey = value => { const d=isoDate(value); return d?d.replaceAll('-',''):null; };
 const sourceUrl = route => 'https://site.api.espn.com/apis/site/v2/sports/'+route+'/scoreboard';
 const score = value => Number.isFinite(value)?Number(value.toFixed(2)):null;
