@@ -6,7 +6,7 @@
   "functions": {
     "api/*.js": {
       "includeFiles": "{data/history/*.json,data/reports/*.json,data/supplemental/ekstraklasa.json,data/supplemental/mls.json,src/**}",
-      "maxDuration": 30
+      "maxDuration": 60
     }
   },
   "headers": [
