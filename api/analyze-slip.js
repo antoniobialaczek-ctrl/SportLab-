@@ -30,21 +30,26 @@ function sportKey(raw){
 async function readSlip(image,mimeType){
  const key=process.env.GEMINI_API_KEY;
  if(!key)throw Object.assign(new Error('Brak GEMINI_API_KEY. Dodaj klucz Gemini w Vercel → Settings → Environment Variables i wykonaj redeploy.'),{status:503});
- const model=process.env.GEMINI_VISION_MODEL||'gemini-3.5-flash-lite';
- const prompt='Odczytaj kupon ze zdjęcia. Nie analizuj sportowo i nie wymyślaj danych. Zwróć wyłącznie JSON zgodny ze schematem: {"readable":true,"selections":[{"sport":"nba|football|nhl|tennis|cs2","league":"nazwa ligi lub puste","event":"dokładne nazwy obu stron","homeTeam":"gospodarz lub pierwszy zawodnik","awayTeam":"gość lub drugi zawodnik","eventDate":"YYYY-MM-DD lub null","market":"dokładny rynek","pick":"dokładny typ","player":"imię i nazwisko lub null","line":number|null,"direction":"over|under|home|away|draw|other","odds":string|null}]}. Każdy typ osobno. Zachowaj dokładną linię i kurs. Nie zgaduj nieczytelnych danych. Odczytaj wszystkie pozycje, nie pomijaj żadnej.';
+ const model=process.env.GEMINI_VISION_MODEL||'gemini-3.8-flash';
+ const prompt='Jesteś dokładnym czytnikiem kuponów bukmacherskich. Odczytaj WSZYSTKIE widoczne pozycje, każdą jako osobny obiekt. Nie analizuj sportowo i nie wymyślaj danych. Zwróć wyłącznie JSON: {"readable":true,"selections":[{"sport":"nba|football|nhl|tennis|cs2","league":"nazwa ligi lub null","event":"dokładne nazwy obu stron","homeTeam":"gospodarz lub pierwszy zawodnik","awayTeam":"gość lub drugi zawodnik","eventDate":"YYYY-MM-DD lub null","market":"dokładna nazwa rynku","pick":"dokładny typ","player":"imię i nazwisko lub null","line":number|null,"direction":"over|under|home|away|draw|other","odds":"kurs jako tekst lub null"}]}. Zachowaj dokładną linię, znak handicapu i kurs. Datę odczytaj z kuponu; jeśli nie ma jej na obrazie, ustaw null. Nie zamieniaj rynku zawodnika na rynek meczu ani odwrotnie. Nie pomijaj pozycji. Jeśli zdjęcie jest nieczytelne, ustaw readable:false i selections:[].';
  const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({
-  contents:[{role:'user',parts:[{text:prompt},{inline_data:{mime_type:mimeType,data:image}}]}],
+  contents:[{role:'user',parts:[{text:prompt},{inlineData:{mimeType:mimeType,data:image}}]}],
   generationConfig:{temperature:0,responseMimeType:'application/json',maxOutputTokens:4096}
  })});
  const body=await response.json().catch(()=>({}));
  if(!response.ok){
-  const message=body?.error?.message||'Nie udało się odczytać zdjęcia przez Gemini.';
-  const status=response.status===429?429:response.status===403?403:response.status===404?503:response.status>=500?503:502;
-  throw Object.assign(new Error('Gemini API: '+message),{status});
+  const detail=body?.error?.message||'Nie udało się odczytać zdjęcia przez Gemini.';
+  if(response.status===429)throw Object.assign(new Error('Gemini nie ma obecnie dostępnego limitu dla tego projektu (HTTP 429). Analiza nie zostanie wykonana, dopóki limit API nie zostanie odnowiony lub billing projektu Google nie zostanie uzupełniony. Szczegóły: '+detail),{status:429});
+  if(response.status===403)throw Object.assign(new Error('Gemini odrzucił żądanie (HTTP 403). Sprawdź uprawnienia klucza i włączone Gemini API. '+detail),{status:503});
+  if(response.status===404)throw Object.assign(new Error('Wybrany model Gemini nie jest dostępny dla tego klucza: '+model+'. Ustaw poprawny GEMINI_VISION_MODEL. '+detail),{status:503});
+  throw Object.assign(new Error('Gemini API zwróciło błąd HTTP '+response.status+': '+detail),{status:response.status>=500?503:502});
  }
  const raw=body.candidates?.[0]?.content?.parts?.map(part=>part.text||'').join('').trim()||'';
- const cleaned=raw.replace(/^\`\`\`(?:json)?\s*/i,'').replace(/\s*\`\`\`$/,'');
- try{return JSON.parse(cleaned);}catch{throw Object.assign(new Error('Gemini nie zwrócił poprawnego JSON-u z odczytem kuponu.'),{status:502});}
+ const cleaned=raw.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
+ let parsed;
+ try{parsed=JSON.parse(cleaned);}catch{throw Object.assign(new Error('Gemini nie zwrócił poprawnego JSON-u z odczytem kuponu. Spróbuj wyraźniejszego zdjęcia.'),{status:502});}
+ if(!parsed||!Array.isArray(parsed.selections))throw Object.assign(new Error('Gemini zwrócił niekompletny odczyt kuponu. Spróbuj wyraźniejszego zdjęcia.'),{status:502});
+ return parsed;
 }
 function routesFor(sport,league){
  const routes=ROUTES[sport]||[], wanted=normalize(league);
