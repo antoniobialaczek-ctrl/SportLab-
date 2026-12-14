@@ -100,7 +100,7 @@ function scoreSelection(item,fixture,facts){
    evidence:observations.slice(0,10).map(row=>row.date.slice(0,10)+': różnica '+row.margin+', po handicapie '+row.adjusted),dataStatus:'historical_exact_handicap'};
  }
  const totalDirection=item.direction==='over'||/\bover\b|powyzej/.test(marketText)?'over':item.direction==='under'||/\bunder\b|ponizej/.test(marketText)?'under':null;
- if(totalLine!==null&&totalDirection&&/total|over|under|suma|gole|goals|punkty|points/.test(marketText)&&!/team total|team points|team goals|suma druzyny|druzyny total/.test(marketText)){
+ if(totalLine!==null&&totalDirection&&/total|over under|suma meczu|liczba goli|total goals|total points/.test(normalize(item.market))&&!/team total|team points|team goals|suma druzyny|druzyny total/.test(normalize(item.market))){
   const rows=new Map([...(facts.home.recent||[]),...(facts.away.recent||[])].filter(row=>Number.isFinite(row.scoreFor)&&Number.isFinite(row.scoreAgainst))
    .map(row=>[row.id,{date:row.date,total:row.scoreFor+row.scoreAgainst,scoreFor:row.scoreFor,scoreAgainst:row.scoreAgainst}]));
   const sample=[...rows.values()].sort((a,b)=>b.date.localeCompare(a.date));
