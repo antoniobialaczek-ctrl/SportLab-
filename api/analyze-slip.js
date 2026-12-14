@@ -1,6 +1,8 @@
 import { failure } from '../src/server/http.js';
 
-const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+export const config = { api: { bodyParser: { sizeLimit: '4mb' } } };
+
+const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
 const ALLOWED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
 export default async function handler(req, res) {
@@ -15,7 +17,7 @@ export default async function handler(req, res) {
     const { image, mimeType } = req.body || {};
     if (!ALLOWED_TYPES.has(mimeType) || typeof image !== 'string') return failure(res, 400, 'Prześlij zdjęcie w formacie JPG, PNG lub WEBP.');
     const encoded = image.replace(/^data:[^;]+;base64,/, '');
-    if (!/^[A-Za-z0-9+/]+={0,2}$/.test(encoded) || Math.floor(encoded.length * 3 / 4) > MAX_IMAGE_BYTES) return failure(res, 413, 'Zdjęcie jest nieprawidłowe lub przekracza limit 8 MB.');
+    if (!/^[A-Za-z0-9+/]+={0,2}$/.test(encoded) || Math.floor(encoded.length * 3 / 4) > MAX_IMAGE_BYTES) return failure(res, 413, 'Zdjęcie jest nieprawidłowe lub przekracza limit 3 MB.');
 
     const prompt = `Jesteś analitykiem sportowym oceniającym kupony na podstawie przesłanego zrzutu ekranu. Odczytaj WYŁĄCZNIE widoczne na obrazie informacje: dyscyplinę, wydarzenia, rynki, typy, kursy i łączny kurs, jeśli są czytelne. Nie zgaduj nieczytelnych danych. Oceń ryzyko każdego zdarzenia i całego kuponu w skali 1-10, gdzie 10 oznacza relatywnie niższe ryzyko / lepszą jakość argumentów, a 1 bardzo wysokie ryzyko. Ocena nie jest prawdopodobieństwem wygranej. Nie twierdź, że sprawdziłeś aktualną formę, składy, kontuzje ani statystyki, jeśli nie masz do nich danych. Zwróć poprawny JSON bez markdown, zgodny ze schematem: {"readable":boolean,"overallScore":number|null,"summary":string,"selections":[{"event":string,"market":string,"pick":string,"odds":string,"score":number|null,"risk":"niskie"|"umiarkowane"|"wysokie"|"nieocenione","reason":string}],"strongestPoint":string,"riskiestPoint":string,"missingInformation":[string],"limitations":string}. Jeśli obraz nie przedstawia kuponu albo jest nieczytelny, ustaw readable=false, overallScore=null i wyjaśnij w summary. Bądź krytyczny, nie zawyżaj ocen. Nie rekomenduj stawki ani zwiększania zakładu.`;
     const response = await fetch('https://api.openai.com/v1/responses', {
