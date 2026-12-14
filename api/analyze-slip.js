@@ -4,7 +4,7 @@ export const config = { api: { bodyParser: { sizeLimit: '4mb' } } };
 
 const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
 const ALLOWED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
-const DEFAULT_MODEL = 'gemini-2.5-flash';
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
