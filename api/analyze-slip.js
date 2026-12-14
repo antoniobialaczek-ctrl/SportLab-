@@ -28,15 +28,23 @@ function sportKey(raw){
  return null;
 }
 async function readSlip(image,mimeType){
- const key=process.env.OPENAI_API_KEY;
- if(!key)throw Object.assign(new Error('Brak OPENAI_API_KEY. Dodaj klucz w Vercel → Settings → Environment Variables i wykonaj redeploy.'),{status:503});
- const response=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({
-  model:process.env.OPENAI_VISION_MODEL||'gpt-4.1-mini',temperature:0,response_format:{type:'json_object'},
-  messages:[{role:'system',content:'Odczytaj kupon ze zdjęcia. Nie analizuj sportowo i nie wymyślaj danych. Zwróć JSON: {"readable":true,"selections":[{"sport":"nba|football|nhl|tennis|cs2","league":"nazwa ligi lub puste","event":"dokładne nazwy obu stron","homeTeam":"gospodarz lub pierwszy zawodnik","awayTeam":"gość lub drugi zawodnik","eventDate":"YYYY-MM-DD lub null","market":"dokładny rynek","pick":"dokładny typ","player":"imię i nazwisko lub null","line":number|null,"direction":"over|under|home|away|draw|other","odds":string|null}]}. Każdy typ osobno. Zachowaj dokładną linię i kurs. Nie zgaduj nieczytelnych danych.'},
-  {role:'user',content:[{type:'text',text:'Odczytaj wszystkie pozycje z kuponu, nie pomijaj żadnej.'},{type:'image_url',image_url:{url:'data:'+mimeType+';base64,'+image,detail:'high'}}]}]})});
+ const key=process.env.GEMINI_API_KEY;
+ if(!key)throw Object.assign(new Error('Brak GEMINI_API_KEY. Dodaj klucz Gemini w Vercel → Settings → Environment Variables i wykonaj redeploy.'),{status:503});
+ const model=process.env.GEMINI_VISION_MODEL||'gemini-3.5-flash-lite';
+ const prompt='Odczytaj kupon ze zdjęcia. Nie analizuj sportowo i nie wymyślaj danych. Zwróć wyłącznie JSON zgodny ze schematem: {"readable":true,"selections":[{"sport":"nba|football|nhl|tennis|cs2","league":"nazwa ligi lub puste","event":"dokładne nazwy obu stron","homeTeam":"gospodarz lub pierwszy zawodnik","awayTeam":"gość lub drugi zawodnik","eventDate":"YYYY-MM-DD lub null","market":"dokładny rynek","pick":"dokładny typ","player":"imię i nazwisko lub null","line":number|null,"direction":"over|under|home|away|draw|other","odds":string|null}]}. Każdy typ osobno. Zachowaj dokładną linię i kurs. Nie zgaduj nieczytelnych danych. Odczytaj wszystkie pozycje, nie pomijaj żadnej.';
+ const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({
+  contents:[{role:'user',parts:[{text:prompt},{inline_data:{mime_type:mimeType,data:image}}]}],
+  generationConfig:{temperature:0,responseMimeType:'application/json',maxOutputTokens:4096}
+ })});
  const body=await response.json().catch(()=>({}));
- if(!response.ok)throw Object.assign(new Error(body?.error?.message||'Nie udało się odczytać zdjęcia.'),{status:response.status});
- try{return JSON.parse(body.choices?.[0]?.message?.content||'');}catch{throw Object.assign(new Error('Model nie zwrócił poprawnego odczytu kuponu.'),{status:502});}
+ if(!response.ok){
+  const message=body?.error?.message||'Nie udało się odczytać zdjęcia przez Gemini.';
+  const status=response.status===429?429:response.status===403?403:response.status===404?503:response.status>=500?503:502;
+  throw Object.assign(new Error('Gemini API: '+message),{status});
+ }
+ const raw=body.candidates?.[0]?.content?.parts?.map(part=>part.text||'').join('').trim()||'';
+ const cleaned=raw.replace(/^\`\`\`(?:json)?\s*/i,'').replace(/\s*\`\`\`$/,'');
+ try{return JSON.parse(cleaned);}catch{throw Object.assign(new Error('Gemini nie zwrócił poprawnego JSON-u z odczytem kuponu.'),{status:502});}
 }
 function routesFor(sport,league){
  const routes=ROUTES[sport]||[], wanted=normalize(league);
