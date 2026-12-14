@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildReadiness } from '../src/server/readiness.js';
 import { readinessHTML } from '../public/readiness-view.js';
-import handler from '../api/readiness.js';
+import handler from '../src/server/readiness-handler.js';
 
 const now = Date.parse('2026-11-18T16:00:00.000Z');
 const stamp = '2026-11-18T15:00:00.000Z';
