@@ -101,7 +101,13 @@ function scoreSelection(item,fixture,facts){
  if(!/moneyline|match winner|winner|match result|1x2|zwyciestwo|zwyciezca|wynik meczu/.test(marketText))return {score:null,risk:'nieocenione',positives:[],negatives:['Dostępna historia drużyn nie wystarcza do oceny tego konkretnego rynku (np. handicapu lub sumy).'],reason:'Nie przenosimy bilansu zwycięstw na inny rynek. Do oceny potrzebne są dane odpowiadające dokładnie tej linii i zasadom rozliczenia.',evidence:factsFor(facts,fixture),dataStatus:'market_not_supported'};
  const h=facts.home,a=facts.away,pick=normalize(item.pick),homePick=closeName(item.pick,fixture.home)||item.direction==='home'||/\b(home|gospodarze)\b/.test(pick),awayPick=closeName(item.pick,fixture.away)||item.direction==='away'||/\b(away|goscie)\b/.test(pick);
  let positives=[],negatives=[],rating=null;
- if(homePick){
+ if(h.sample<5||a.sample<5)return {score:null,risk:'nieocenione',positives:['Dostępna próba: '+fixture.home+' '+h.sample+' meczów; '+fixture.away+' '+a.sample+' meczów.'],negatives:['Co najmniej 5 potwierdzonych spotkań na każdą stronę jest wymagane do oceny zwycięzcy.'],reason:'Próba historyczna jest zbyt mała do wystawienia oceny.',evidence:factsFor(facts,fixture),dataStatus:'short_team_sample'};
+ if(direction==='draw'||/\b(draw|remis|x)\b/.test(pick)){
+  const combined=(h.draws+a.draws)/(h.sample+a.sample);
+  positives.push(fixture.home+': '+h.draws+' remisów w '+h.sample+' meczach; '+fixture.away+': '+a.draws+' remisów w '+a.sample+' meczach.');
+  negatives.push('Drużyny mają również zwycięstwa i porażki: '+fixture.home+' '+h.wins+'/'+h.losses+', '+fixture.away+' '+a.wins+'/'+a.losses+'.');
+  rating=combined>=.35?6:combined>=.25?5:3;
+ }else if(homePick){
   const diff=(h.wins-h.losses)-(a.wins-a.losses);
   positives.push(fixture.home+': '+h.wins+' zwycięstw i '+h.losses+' porażek w '+h.sample+' meczach.');
   negatives.push(fixture.away+': '+a.wins+' zwycięstw i '+a.losses+' porażek w '+a.sample+' meczach.');
