@@ -83,7 +83,7 @@ export default async function handler(req, res) {
 
     let analysis;
     try {
-      analysis = JSON.parse(raw.replace(/^\`\`\`json\\s*|\\s*\`\`\`$/g, ''));
+      analysis = JSON.parse(raw.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''));
     } catch {
       console.error('Slip analysis Gemini returned invalid JSON.');
       return failure(res, 502, 'Nie udało się odczytać wyniku analizy. Spróbuj ponownie.');
