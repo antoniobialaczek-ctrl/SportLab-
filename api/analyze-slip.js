@@ -45,8 +45,8 @@ Zwróć poprawny JSON bez markdown, zgodny ze schematem:
 Jeśli obraz nie przedstawia kuponu albo jest nieczytelny, ustaw readable=false, overallScore=null i wyjaśnij w summary.`;
 
     const model = process.env.GEMINI_VISION_MODEL || DEFAULT_MODEL;
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+    const makeGeminiRequest = (modelName, promptText, useSearch) => fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent`,
       {
         method: 'POST',
         headers: {
@@ -57,11 +57,11 @@ Jeśli obraz nie przedstawia kuponu albo jest nieczytelny, ustaw readable=false,
           contents: [{
             role: 'user',
             parts: [
-              { text: prompt },
+              { text: promptText },
               { inline_data: { mime_type: mimeType, data: encoded } }
             ]
           }],
-          tools: [{ google_search: {} }],
+          ...(useSearch ? { tools: [{ google_search: {} }] } : {}),
           generationConfig: {
             responseMimeType: 'application/json',
             temperature: 0.2,
@@ -70,6 +70,27 @@ Jeśli obraz nie przedstawia kuponu albo jest nieczytelny, ustaw readable=false,
         })
       }
     );
+
+    let response = await makeGeminiRequest(model, prompt, true);
+
+    // If Search grounding or the primary model has exhausted its free quota,
+    // retry once with a separate free-tier vision model without web grounding.
+    // The fallback prompt explicitly prevents claims of live verification.
+    if (response.status === 429 || response.status === 403) {
+      const fallbackModel = process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.1-flash-lite';
+      if (fallbackModel !== model) {
+        const fallbackPrompt = prompt
+          .replace('Następnie użyj Google Search do sprawdzenia aktualnych informacji dla KAŻDEGO rozpoznanego wydarzenia.', 'W tym trybie NIE masz dostępu do wyszukiwarki ani aktualnych danych. Nie twierdź, że sprawdziłeś bieżące informacje.')
+          + '\\n\\nTRYB AWARYJNY BEZ INTERNETU: Nie zgaduj aktualnej formy, kontuzji, zawieszeń, składów, H2H ani statystyk. W polach teamForm, injuriesAbsences, headToHead i lineupsRotations wpisz wyraźnie „niezweryfikowane — tryb awaryjny bez dostępu do aktualnych źródeł”. Nie podawaj wymyślonych źródeł. W missingInformation dodaj informację, że analiza nie ma dostępu do aktualnych danych. Nadal dokładnie odczytaj typy, rynki i kursy ze zdjęcia i oceń wyłącznie ogólną logikę rynku, wyraźnie zaznaczając ograniczenia.';
+        const fallbackResponse = await makeGeminiRequest(fallbackModel, fallbackPrompt, false);
+        if (fallbackResponse.ok) {
+          response = fallbackResponse;
+          console.warn('Slip analysis used quota fallback model:', fallbackModel);
+        } else {
+          console.error('Slip analysis fallback model error:', fallbackResponse.status);
+        }
+      }
+    }
 
     if (!response.ok) {
       const error = await response.json().catch(() => ({}));
