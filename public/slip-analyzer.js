@@ -17,9 +17,9 @@ input?.addEventListener('change', () => {
   previewUrl = null;
   preview.hidden = !selectedFile;
   if (!selectedFile) return;
-  if (!['image/jpeg','image/png','image/webp'].includes(selectedFile.type) || selectedFile.size > 8 * 1024 * 1024) {
+  if (!['image/jpeg','image/png','image/webp'].includes(selectedFile.type) || selectedFile.size > 3 * 1024 * 1024) {
     selectedFile = null; input.value = ''; preview.hidden = true;
-    status.textContent = 'Wybierz JPG, PNG lub WEBP o rozmiarze do 8 MB.'; return;
+    status.textContent = 'Wybierz JPG, PNG lub WEBP o rozmiarze do 3 MB.'; return;
   }
   previewUrl = URL.createObjectURL(selectedFile);
   preview.innerHTML = '<img alt="Podgląd przesłanego kuponu"><span></span>';
