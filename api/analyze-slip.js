@@ -53,7 +53,7 @@ async function findFixture(item){
   try{
    if(route==='soccer/pol.1'){
     const history=await loadEkstraklasaHistory();
-    for(const row of history.events||[])if(isoDate(row.startTime)===date&&(closeName(item.event,row.home+' '+row.away)||closeName(item.event,row.away+' '+row.home)))found.push({sport,route,id:row.sourceEventId,homeId:row.homeId,awayId:row.awayId,home:row.home,away:row.away,startTime:row.startTime,fixtureId:row.id});
+    for(const row of history.events||[])if(isoDate(row.startTime)===date&&((item.homeTeam&&item.awayTeam&&((closeName(item.homeTeam,row.home)&&closeName(item.awayTeam,row.away))||(closeName(item.homeTeam,row.away)&&closeName(item.awayTeam,row.home))))||closeName(item.event,row.home+' '+row.away)||closeName(item.event,row.away+' '+row.home)))found.push({sport,route,id:row.sourceEventId,homeId:row.homeId,awayId:row.awayId,home:row.home,away:row.away,startTime:row.startTime,fixtureId:row.id});
     return;
    }
    const data=await fetchJSON(sourceUrl(route)+'?dates='+dayKey(date)+'&limit=1000',{timeoutMs:6500,retries:1});
