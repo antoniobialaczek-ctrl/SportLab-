@@ -17,12 +17,12 @@
     "seasonLimit": 15
   },
   "createdAt": "2026-11-19T10:01:10.307Z",
-  "fetchedAt": "2026-12-15T02:52:32.647Z",
+  "fetchedAt": "2026-12-16T02:41:17.082Z",
   "modelExperimentEligible": false,
   "coverage": {
     "complete": false,
     "from": "2026-08-11",
-    "to": "2026-12-14",
+    "to": "2026-12-15",
     "dayLimit": 3,
     "refreshDays": 7,
     "note": "Darmowy dzienny odczyt TheSportsDB: do 3 spotkań, bez gwarancji pełnego sezonu. Wynik jest dostępny od rzeczywistej obserwacji, z co najmniej 24h od rozpoczęcia meczu."
@@ -4569,7 +4569,7 @@
       "source": {
         "provider": "TheSportsDB",
         "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-11&l=4422",
-        "fetchedAt": "2026-12-15T02:52:14.655Z"
+        "fetchedAt": "2026-12-16T02:40:53.335Z"
       },
       "startTime": "2026-12-11T17:00:00.000Z",
       "status": "completed",
@@ -4606,7 +4606,7 @@
       "source": {
         "provider": "TheSportsDB",
         "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-11&l=4422",
-        "fetchedAt": "2026-12-15T02:52:14.655Z"
+        "fetchedAt": "2026-12-16T02:40:53.335Z"
       },
       "startTime": "2026-12-11T19:30:00.000Z",
       "status": "completed",
@@ -4643,7 +4643,7 @@
       "source": {
         "provider": "TheSportsDB",
         "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-12&l=4422",
-        "fetchedAt": "2026-12-15T02:52:20.637Z"
+        "fetchedAt": "2026-12-16T02:40:59.100Z"
       },
       "startTime": "2026-12-12T13:45:00.000Z",
       "status": "completed",
@@ -4680,7 +4680,7 @@
       "source": {
         "provider": "TheSportsDB",
         "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-12&l=4422",
-        "fetchedAt": "2026-12-15T02:52:20.637Z"
+        "fetchedAt": "2026-12-16T02:40:59.100Z"
       },
       "startTime": "2026-12-12T16:30:00.000Z",
       "status": "completed",
@@ -4717,7 +4717,7 @@
       "source": {
         "provider": "TheSportsDB",
         "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-12&l=4422",
-        "fetchedAt": "2026-12-15T02:52:20.637Z"
+        "fetchedAt": "2026-12-16T02:40:59.100Z"
       },
       "startTime": "2026-12-12T19:15:00.000Z",
       "status": "completed",
@@ -4754,7 +4754,7 @@
       "source": {
         "provider": "TheSportsDB",
         "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-13&l=4422",
-        "fetchedAt": "2026-12-15T02:52:26.642Z"
+        "fetchedAt": "2026-12-16T02:41:05.072Z"
       },
       "startTime": "2026-12-13T11:15:00.000Z",
       "status": "completed",
@@ -4791,7 +4791,7 @@
       "source": {
         "provider": "TheSportsDB",
         "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-13&l=4422",
-        "fetchedAt": "2026-12-15T02:52:26.642Z"
+        "fetchedAt": "2026-12-16T02:41:05.072Z"
       },
       "startTime": "2026-12-13T13:45:00.000Z",
       "status": "completed",
@@ -4828,7 +4828,7 @@
       "source": {
         "provider": "TheSportsDB",
         "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-13&l=4422",
-        "fetchedAt": "2026-12-15T02:52:26.642Z"
+        "fetchedAt": "2026-12-16T02:41:05.072Z"
       },
       "startTime": "2026-12-13T16:30:00.000Z",
       "status": "completed",
@@ -4865,7 +4865,7 @@
       "source": {
         "provider": "TheSportsDB",
         "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-14&l=4422",
-        "fetchedAt": "2026-12-15T02:52:32.647Z"
+        "fetchedAt": "2026-12-16T02:41:11.072Z"
       },
       "startTime": "2026-12-14T18:00:00.000Z",
       "status": "completed",
@@ -5960,7 +5960,7 @@
     {
       "day": "2026-12-09",
       "sourceURL": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-09&l=4422",
-      "observedAt": "2026-12-15T02:52:02.650Z",
+      "observedAt": "2026-12-16T02:40:41.348Z",
       "rawCount": 0,
       "completedCount": 0,
       "possiblyTruncated": false,
@@ -5969,7 +5969,7 @@
     {
       "day": "2026-12-10",
       "sourceURL": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-10&l=4422",
-      "observedAt": "2026-12-15T02:52:08.663Z",
+      "observedAt": "2026-12-16T02:40:47.066Z",
       "rawCount": 0,
       "completedCount": 0,
       "possiblyTruncated": false,
@@ -5978,7 +5978,7 @@
     {
       "day": "2026-12-11",
       "sourceURL": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-11&l=4422",
-      "observedAt": "2026-12-15T02:52:14.655Z",
+      "observedAt": "2026-12-16T02:40:53.335Z",
       "rawCount": 2,
       "completedCount": 2,
       "possiblyTruncated": false,
@@ -5987,7 +5987,7 @@
     {
       "day": "2026-12-12",
       "sourceURL": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-12&l=4422",
-      "observedAt": "2026-12-15T02:52:20.637Z",
+      "observedAt": "2026-12-16T02:40:59.100Z",
       "rawCount": 3,
       "completedCount": 3,
       "possiblyTruncated": true,
@@ -5996,7 +5996,7 @@
     {
       "day": "2026-12-13",
       "sourceURL": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-13&l=4422",
-      "observedAt": "2026-12-15T02:52:26.642Z",
+      "observedAt": "2026-12-16T02:41:05.072Z",
       "rawCount": 3,
       "completedCount": 3,
       "possiblyTruncated": true,
@@ -6005,9 +6005,18 @@
     {
       "day": "2026-12-14",
       "sourceURL": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-14&l=4422",
-      "observedAt": "2026-12-15T02:52:32.647Z",
+      "observedAt": "2026-12-16T02:41:11.072Z",
       "rawCount": 1,
       "completedCount": 1,
+      "possiblyTruncated": false,
+      "exclusions": []
+    },
+    {
+      "day": "2026-12-15",
+      "sourceURL": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-15&l=4422",
+      "observedAt": "2026-12-16T02:41:17.082Z",
+      "rawCount": 0,
+      "completedCount": 0,
       "possiblyTruncated": false,
       "exclusions": []
     }
