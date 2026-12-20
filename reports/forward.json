@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T23:00:27.957Z",
+  "generatedAt": "2026-12-20T04:55:38.658Z",
   "kind": "prospective",
   "modelVersion": "3.2.0",
   "validation": {
@@ -57,9 +57,9 @@
           "test": {
             "target": 150,
             "minimumValid": 100,
-            "recorded": 69,
-            "settled": 54,
-            "pending": 14,
+            "recorded": 79,
+            "settled": 58,
+            "pending": 20,
             "void": 1,
             "frozenAt": null
           }
@@ -96,9 +96,9 @@
           "test": {
             "target": 150,
             "minimumValid": 100,
-            "recorded": 89,
-            "settled": 72,
-            "pending": 16,
+            "recorded": 94,
+            "settled": 78,
+            "pending": 15,
             "void": 1,
             "frozenAt": null
           }
@@ -117,9 +117,9 @@
           "calibration": {
             "target": 60,
             "minimumValid": 40,
-            "recorded": 59,
+            "recorded": 60,
             "settled": 54,
-            "pending": 4,
+            "pending": 5,
             "void": 1,
             "frozenAt": null
           },
@@ -156,9 +156,9 @@
           "calibration": {
             "target": 60,
             "minimumValid": 40,
-            "recorded": 52,
+            "recorded": 53,
             "settled": 47,
-            "pending": 5,
+            "pending": 6,
             "void": 0,
             "frozenAt": null
           },
@@ -468,9 +468,9 @@
           "calibration": {
             "target": 60,
             "minimumValid": 40,
-            "recorded": 32,
+            "recorded": 34,
             "settled": 29,
-            "pending": 3,
+            "pending": 5,
             "void": 0,
             "frozenAt": null
           },
@@ -579,9 +579,9 @@
     ]
   },
   "audit": {
-    "verified": 1063,
+    "verified": 1082,
     "legacyResearch": 43,
-    "checkedAt": "2026-12-19T23:00:27.957Z"
+    "checkedAt": "2026-12-20T04:55:38.658Z"
   },
   "note": "Prawdopodobieństwa rejestrowano prywatnie przed rozpoczęciem meczu, wyniki rozliczano wyłącznie z późniejszych zachowanych migawek. Nie są opublikowanymi prognozami. Metryki całego rejestru to opis badawczy, nie osobny końcowy test kalibracji.",
   "sports": {
@@ -597,10 +597,10 @@
         ]
       },
       "samples": {
-        "recorded": 215,
-        "settled": 200,
-        "hiddenTestResults": 54,
-        "pending": 14,
+        "recorded": 225,
+        "settled": 204,
+        "hiddenTestResults": 58,
+        "pending": 20,
         "void": 1
       },
       "metrics": {
@@ -784,10 +784,10 @@
             ]
           },
           "samples": {
-            "recorded": 215,
-            "settled": 200,
-            "hiddenTestResults": 54,
-            "pending": 14,
+            "recorded": 225,
+            "settled": 204,
+            "hiddenTestResults": 58,
+            "pending": 20,
             "void": 1
           },
           "metrics": {
@@ -974,10 +974,10 @@
         ]
       },
       "samples": {
-        "recorded": 241,
-        "settled": 224,
-        "hiddenTestResults": 72,
-        "pending": 16,
+        "recorded": 246,
+        "settled": 230,
+        "hiddenTestResults": 78,
+        "pending": 15,
         "void": 1
       },
       "metrics": {
@@ -1161,10 +1161,10 @@
             ]
           },
           "samples": {
-            "recorded": 241,
-            "settled": 224,
-            "hiddenTestResults": 72,
-            "pending": 16,
+            "recorded": 246,
+            "settled": 230,
+            "hiddenTestResults": 78,
+            "pending": 15,
             "void": 1
           },
           "metrics": {
@@ -1351,10 +1351,10 @@
         ]
       },
       "samples": {
-        "recorded": 474,
+        "recorded": 478,
         "settled": 446,
         "hiddenTestResults": 0,
-        "pending": 26,
+        "pending": 30,
         "void": 2
       },
       "metrics": {
@@ -1538,10 +1538,10 @@
             ]
           },
           "samples": {
-            "recorded": 52,
+            "recorded": 53,
             "settled": 47,
             "hiddenTestResults": 0,
-            "pending": 5,
+            "pending": 6,
             "void": 0
           },
           "metrics": {
@@ -2099,10 +2099,10 @@
             ]
           },
           "samples": {
-            "recorded": 59,
+            "recorded": 60,
             "settled": 54,
             "hiddenTestResults": 0,
-            "pending": 4,
+            "pending": 5,
             "void": 1
           },
           "metrics": {
@@ -3221,10 +3221,10 @@
             ]
           },
           "samples": {
-            "recorded": 32,
+            "recorded": 34,
             "settled": 29,
             "hiddenTestResults": 0,
-            "pending": 3,
+            "pending": 5,
             "void": 0
           },
           "metrics": {
