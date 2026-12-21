@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T23:31:14.587Z",
+  "generatedAt": "2026-12-21T05:32:58.179Z",
   "kind": "prospective",
   "modelVersion": "3.2.0",
   "validation": {
@@ -57,9 +57,9 @@
           "test": {
             "target": 150,
             "minimumValid": 100,
-            "recorded": 79,
-            "settled": 61,
-            "pending": 17,
+            "recorded": 82,
+            "settled": 67,
+            "pending": 14,
             "void": 1,
             "frozenAt": null
           }
@@ -96,9 +96,9 @@
           "test": {
             "target": 150,
             "minimumValid": 100,
-            "recorded": 94,
-            "settled": 80,
-            "pending": 12,
+            "recorded": 105,
+            "settled": 87,
+            "pending": 16,
             "void": 2,
             "frozenAt": null
           }
@@ -468,9 +468,9 @@
           "calibration": {
             "target": 60,
             "minimumValid": 40,
-            "recorded": 34,
+            "recorded": 36,
             "settled": 32,
-            "pending": 2,
+            "pending": 4,
             "void": 0,
             "frozenAt": null
           },
@@ -579,9 +579,9 @@
     ]
   },
   "audit": {
-    "verified": 1082,
+    "verified": 1098,
     "legacyResearch": 43,
-    "checkedAt": "2026-12-20T23:31:14.587Z"
+    "checkedAt": "2026-12-21T05:32:58.179Z"
   },
   "note": "Prawdopodobieństwa rejestrowano prywatnie przed rozpoczęciem meczu, wyniki rozliczano wyłącznie z późniejszych zachowanych migawek. Nie są opublikowanymi prognozami. Metryki całego rejestru to opis badawczy, nie osobny końcowy test kalibracji.",
   "sports": {
@@ -597,10 +597,10 @@
         ]
       },
       "samples": {
-        "recorded": 225,
-        "settled": 207,
-        "hiddenTestResults": 61,
-        "pending": 17,
+        "recorded": 228,
+        "settled": 213,
+        "hiddenTestResults": 67,
+        "pending": 14,
         "void": 1
       },
       "metrics": {
@@ -784,10 +784,10 @@
             ]
           },
           "samples": {
-            "recorded": 225,
-            "settled": 207,
-            "hiddenTestResults": 61,
-            "pending": 17,
+            "recorded": 228,
+            "settled": 213,
+            "hiddenTestResults": 67,
+            "pending": 14,
             "void": 1
           },
           "metrics": {
@@ -974,10 +974,10 @@
         ]
       },
       "samples": {
-        "recorded": 246,
-        "settled": 232,
-        "hiddenTestResults": 80,
-        "pending": 12,
+        "recorded": 257,
+        "settled": 239,
+        "hiddenTestResults": 87,
+        "pending": 16,
         "void": 2
       },
       "metrics": {
@@ -1161,10 +1161,10 @@
             ]
           },
           "samples": {
-            "recorded": 246,
-            "settled": 232,
-            "hiddenTestResults": 80,
-            "pending": 12,
+            "recorded": 257,
+            "settled": 239,
+            "hiddenTestResults": 87,
+            "pending": 16,
             "void": 2
           },
           "metrics": {
@@ -1351,10 +1351,10 @@
         ]
       },
       "samples": {
-        "recorded": 478,
+        "recorded": 480,
         "settled": 471,
         "hiddenTestResults": 0,
-        "pending": 4,
+        "pending": 6,
         "void": 3
       },
       "metrics": {
@@ -3221,10 +3221,10 @@
             ]
           },
           "samples": {
-            "recorded": 34,
+            "recorded": 36,
             "settled": 32,
             "hiddenTestResults": 0,
-            "pending": 2,
+            "pending": 4,
             "void": 0
           },
           "metrics": {
