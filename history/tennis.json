@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T15:47:28.458Z",
+  "updatedAt": "2026-12-25T21:20:44.912Z",
   "events": [
     {
       "id": "tennis/wta:152389",
@@ -482649,7 +482649,7 @@
       "source": {
         "provider": "ESPN",
         "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261218&limit=1000",
-        "fetchedAt": "2026-12-25T15:47:28.458Z"
+        "fetchedAt": "2026-12-25T21:20:44.912Z"
       }
     },
     {
@@ -482674,7 +482674,7 @@
       "source": {
         "provider": "ESPN",
         "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261218&limit=1000",
-        "fetchedAt": "2026-12-25T15:47:28.458Z"
+        "fetchedAt": "2026-12-25T21:20:44.912Z"
       }
     },
     {
@@ -482699,7 +482699,7 @@
       "source": {
         "provider": "ESPN",
         "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261218&limit=1000",
-        "fetchedAt": "2026-12-25T15:47:28.458Z"
+        "fetchedAt": "2026-12-25T21:20:44.912Z"
       }
     },
     {
@@ -482724,7 +482724,7 @@
       "source": {
         "provider": "ESPN",
         "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261218&limit=1000",
-        "fetchedAt": "2026-12-25T15:47:28.458Z"
+        "fetchedAt": "2026-12-25T21:20:44.912Z"
       }
     },
     {
@@ -482749,7 +482749,7 @@
       "source": {
         "provider": "ESPN",
         "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261219&limit=1000",
-        "fetchedAt": "2026-12-25T15:47:28.458Z"
+        "fetchedAt": "2026-12-25T21:20:44.912Z"
       }
     },
     {
@@ -482774,7 +482774,7 @@
       "source": {
         "provider": "ESPN",
         "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261219&limit=1000",
-        "fetchedAt": "2026-12-25T15:47:28.458Z"
+        "fetchedAt": "2026-12-25T21:20:44.912Z"
       }
     },
     {
@@ -482799,7 +482799,7 @@
       "source": {
         "provider": "ESPN",
         "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261220&limit=1000",
-        "fetchedAt": "2026-12-25T15:47:28.458Z"
+        "fetchedAt": "2026-12-25T21:20:44.912Z"
       }
     }
   ],

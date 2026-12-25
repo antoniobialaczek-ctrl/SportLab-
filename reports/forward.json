@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T15:46:41.459Z",
+  "generatedAt": "2026-12-25T21:19:38.811Z",
   "kind": "prospective",
   "modelVersion": "3.2.0",
   "validation": {
@@ -58,8 +58,8 @@
             "target": 150,
             "minimumValid": 100,
             "recorded": 110,
-            "settled": 96,
-            "pending": 13,
+            "settled": 97,
+            "pending": 12,
             "void": 1,
             "frozenAt": null
           }
@@ -581,7 +581,7 @@
   "audit": {
     "verified": 1156,
     "legacyResearch": 43,
-    "checkedAt": "2026-12-25T15:46:41.459Z"
+    "checkedAt": "2026-12-25T21:19:38.811Z"
   },
   "note": "Prawdopodobieństwa rejestrowano prywatnie przed rozpoczęciem meczu, wyniki rozliczano wyłącznie z późniejszych zachowanych migawek. Nie są opublikowanymi prognozami. Metryki całego rejestru to opis badawczy, nie osobny końcowy test kalibracji.",
   "sports": {
@@ -598,9 +598,9 @@
       },
       "samples": {
         "recorded": 256,
-        "settled": 242,
-        "hiddenTestResults": 96,
-        "pending": 13,
+        "settled": 243,
+        "hiddenTestResults": 97,
+        "pending": 12,
         "void": 1
       },
       "metrics": {
@@ -785,9 +785,9 @@
           },
           "samples": {
             "recorded": 256,
-            "settled": 242,
-            "hiddenTestResults": 96,
-            "pending": 13,
+            "settled": 243,
+            "hiddenTestResults": 97,
+            "pending": 12,
             "void": 1
           },
           "metrics": {
