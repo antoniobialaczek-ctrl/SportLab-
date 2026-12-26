@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T05:50:41.086Z",
+  "updatedAt": "2026-12-26T14:54:59.743Z",
   "events": [
     {
       "id": "tennis/wta:152389",
@@ -482749,7 +482749,7 @@
       "source": {
         "provider": "ESPN",
         "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261219&limit=1000",
-        "fetchedAt": "2026-12-26T05:50:41.086Z"
+        "fetchedAt": "2026-12-26T14:54:59.743Z"
       }
     },
     {
@@ -482774,7 +482774,7 @@
       "source": {
         "provider": "ESPN",
         "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261219&limit=1000",
-        "fetchedAt": "2026-12-26T05:50:41.086Z"
+        "fetchedAt": "2026-12-26T14:54:59.743Z"
       }
     },
     {
@@ -482799,7 +482799,7 @@
       "source": {
         "provider": "ESPN",
         "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261220&limit=1000",
-        "fetchedAt": "2026-12-26T05:50:41.086Z"
+        "fetchedAt": "2026-12-26T14:54:59.743Z"
       }
     }
   ],
@@ -482836,7 +482836,7 @@
   "unavailableSources": [],
   "coverage": {
     "lastFetch": {
-      "from": "2026-12-18",
+      "from": "2026-12-19",
       "to": "2026-12-25",
       "routes": [
         "tennis/atp",
