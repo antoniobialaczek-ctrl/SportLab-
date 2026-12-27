@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T15:19:57.358Z",
+  "generatedAt": "2026-12-27T20:40:52.218Z",
   "sports": {
     "nba": {
       "sport": "nba",
       "modelVersion": "3.2.0",
       "modelName": "NBA: Elo z przewagą parkietu i malejącą wagą różnicy punktów",
-      "generatedAt": "2026-12-27T15:19:57.358Z",
+      "generatedAt": "2026-12-27T20:40:52.218Z",
       "status": "research",
       "reason": "nba: Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
       "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
@@ -15,23 +15,23 @@
         "away"
       ],
       "samples": {
-        "total": 2761,
-        "train": 1393,
-        "calibration": 531,
-        "selection": 270,
+        "total": 2763,
+        "train": 1394,
+        "calibration": 530,
+        "selection": 269,
         "test": 563
       },
       "metrics": {
         "count": 563,
-        "correct": 344,
-        "accuracy": 0.61101243339254,
+        "correct": 342,
+        "accuracy": 0.6074600355239786,
         "accuracyInterval": {
-          "lower": 0.5701192666796562,
-          "upper": 0.6504009476675103,
+          "lower": 0.5665259255439885,
+          "upper": 0.6469376419440684,
           "level": 0.95
         },
-        "brier": 0.24243991661177586,
-        "logLoss": 0.692808064556075,
+        "brier": 0.24405190382602135,
+        "logLoss": 0.6963031529382435,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -78,16 +78,16 @@
           {
             "lower": 0.6,
             "upper": 0.7,
-            "count": 122,
-            "confidence": 0.6484702330005249,
-            "accuracy": 0.6557377049180327
+            "count": 121,
+            "confidence": 0.6483004756549342,
+            "accuracy": 0.6528925619834711
           },
           {
             "lower": 0.7,
             "upper": 0.8,
-            "count": 152,
-            "confidence": 0.7476350078041367,
-            "accuracy": 0.6052631578947368
+            "count": 153,
+            "confidence": 0.7478087710805921,
+            "accuracy": 0.5947712418300654
           },
           {
             "lower": 0.8,
@@ -107,15 +107,15 @@
       },
       "rawMetrics": {
         "count": 563,
-        "correct": 344,
-        "accuracy": 0.61101243339254,
+        "correct": 342,
+        "accuracy": 0.6074600355239786,
         "accuracyInterval": {
-          "lower": 0.5701192666796562,
-          "upper": 0.6504009476675103,
+          "lower": 0.5665259255439885,
+          "upper": 0.6469376419440684,
           "level": 0.95
         },
-        "brier": 0.24243991661177586,
-        "logLoss": 0.692808064556075,
+        "brier": 0.24405190382602135,
+        "logLoss": 0.6963031529382435,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -162,16 +162,16 @@
           {
             "lower": 0.6,
             "upper": 0.7,
-            "count": 122,
-            "confidence": 0.6484702330005249,
-            "accuracy": 0.6557377049180327
+            "count": 121,
+            "confidence": 0.6483004756549342,
+            "accuracy": 0.6528925619834711
           },
           {
             "lower": 0.7,
             "upper": 0.8,
-            "count": 152,
-            "confidence": 0.7476350078041367,
-            "accuracy": 0.6052631578947368
+            "count": 153,
+            "confidence": 0.7478087710805923,
+            "accuracy": 0.5947712418300654
           },
           {
             "lower": 0.8,
@@ -191,15 +191,15 @@
       },
       "baselineMetrics": {
         "count": 563,
-        "correct": 285,
-        "accuracy": 0.5062166962699822,
+        "correct": 284,
+        "accuracy": 0.5044404973357016,
         "accuracyInterval": {
-          "lower": 0.46501659582620647,
-          "upper": 0.5473325361772348,
+          "lower": 0.46325088627981276,
+          "upper": 0.5455699222940741,
           "level": 0.95
         },
-        "brier": 0.2517062248499348,
-        "logLoss": 0.696577551877186,
+        "brier": 0.25188803688086514,
+        "logLoss": 0.6969424614351167,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -240,8 +240,8 @@
             "lower": 0.5,
             "upper": 0.6,
             "count": 563,
-            "confidence": 0.5482877526956396,
-            "accuracy": 0.5062166962699822
+            "confidence": 0.5482560993136991,
+            "accuracy": 0.5044404973357016
           },
           {
             "lower": 0.6,
@@ -289,14 +289,14 @@
           "ESPN"
         ],
         "firstEventAt": "2025-01-02T00:00:00.000Z",
-        "lastEventAt": "2026-12-26T03:30:00.000Z",
+        "lastEventAt": "2026-12-26T20:30:00.000Z",
         "availabilityBases": [
           "conservative-24h"
         ],
         "pointInTimeVerified": false,
         "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
       },
-      "dataFingerprint": "9899299152877ce885aee5df69b9268cfdd77daa449c8a4fa60be8a3fdb7f84c",
+      "dataFingerprint": "b4fc13b65b26516c7bd57425d2dce09399c871dbad069fa26fbac7dc834cef9c",
       "leagues": [
         {
           "sport": "nba",
@@ -304,7 +304,7 @@
           "route": "basketball/nba",
           "modelVersion": "3.2.0",
           "modelName": "NBA: Elo z przewagą parkietu i malejącą wagą różnicy punktów",
-          "generatedAt": "2026-12-27T15:19:57.358Z",
+          "generatedAt": "2026-12-27T20:40:52.218Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -313,28 +313,28 @@
           ],
           "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
           "samples": {
-            "total": 2761,
-            "train": 1393,
-            "calibration": 531,
-            "selection": 270,
+            "total": 2763,
+            "train": 1394,
+            "calibration": 530,
+            "selection": 269,
             "test": 563
           },
           "boundaries": {
-            "calibrationAt": "2025-12-30T03:30:00.000Z",
-            "selectionAt": "2026-03-16T23:00:00.000Z",
-            "testAt": "2026-05-03T23:30:00.000Z"
+            "calibrationAt": "2025-12-31T01:00:00.000Z",
+            "selectionAt": "2026-03-17T00:00:00.000Z",
+            "testAt": "2026-05-05T01:30:00.000Z"
           },
           "metrics": {
             "count": 563,
-            "correct": 344,
-            "accuracy": 0.61101243339254,
+            "correct": 342,
+            "accuracy": 0.6074600355239786,
             "accuracyInterval": {
-              "lower": 0.5701192666796562,
-              "upper": 0.6504009476675103,
+              "lower": 0.5665259255439885,
+              "upper": 0.6469376419440684,
               "level": 0.95
             },
-            "brier": 0.24243991661177586,
-            "logLoss": 0.692808064556075,
+            "brier": 0.24405190382602135,
+            "logLoss": 0.6963031529382435,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -381,16 +381,16 @@
               {
                 "lower": 0.6,
                 "upper": 0.7,
-                "count": 122,
-                "confidence": 0.6484702330005249,
-                "accuracy": 0.6557377049180327
+                "count": 121,
+                "confidence": 0.6483004756549342,
+                "accuracy": 0.6528925619834711
               },
               {
                 "lower": 0.7,
                 "upper": 0.8,
-                "count": 152,
-                "confidence": 0.7476350078041367,
-                "accuracy": 0.6052631578947368
+                "count": 153,
+                "confidence": 0.7478087710805921,
+                "accuracy": 0.5947712418300654
               },
               {
                 "lower": 0.8,
@@ -410,15 +410,15 @@
           },
           "rawMetrics": {
             "count": 563,
-            "correct": 344,
-            "accuracy": 0.61101243339254,
+            "correct": 342,
+            "accuracy": 0.6074600355239786,
             "accuracyInterval": {
-              "lower": 0.5701192666796562,
-              "upper": 0.6504009476675103,
+              "lower": 0.5665259255439885,
+              "upper": 0.6469376419440684,
               "level": 0.95
             },
-            "brier": 0.24243991661177586,
-            "logLoss": 0.692808064556075,
+            "brier": 0.24405190382602135,
+            "logLoss": 0.6963031529382435,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -465,16 +465,16 @@
               {
                 "lower": 0.6,
                 "upper": 0.7,
-                "count": 122,
-                "confidence": 0.6484702330005249,
-                "accuracy": 0.6557377049180327
+                "count": 121,
+                "confidence": 0.6483004756549342,
+                "accuracy": 0.6528925619834711
               },
               {
                 "lower": 0.7,
                 "upper": 0.8,
-                "count": 152,
-                "confidence": 0.7476350078041367,
-                "accuracy": 0.6052631578947368
+                "count": 153,
+                "confidence": 0.7478087710805923,
+                "accuracy": 0.5947712418300654
               },
               {
                 "lower": 0.8,
@@ -494,15 +494,15 @@
           },
           "baselineMetrics": {
             "count": 563,
-            "correct": 285,
-            "accuracy": 0.5062166962699822,
+            "correct": 284,
+            "accuracy": 0.5044404973357016,
             "accuracyInterval": {
-              "lower": 0.46501659582620647,
-              "upper": 0.5473325361772348,
+              "lower": 0.46325088627981276,
+              "upper": 0.5455699222940741,
               "level": 0.95
             },
-            "brier": 0.2517062248499348,
-            "logLoss": 0.696577551877186,
+            "brier": 0.25188803688086514,
+            "logLoss": 0.6969424614351167,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -543,8 +543,8 @@
                 "lower": 0.5,
                 "upper": 0.6,
                 "count": 563,
-                "confidence": 0.5482877526956396,
-                "accuracy": 0.5062166962699822
+                "confidence": 0.5482560993136991,
+                "accuracy": 0.5044404973357016
               },
               {
                 "lower": 0.6,
@@ -581,8 +581,8 @@
             "temperature": 1,
             "candidateTemperature": 1.2,
             "selected": false,
-            "selectionRawBrier": 0.1682294160979402,
-            "selectionCalibratedBrier": 0.17219295977988752,
+            "selectionRawBrier": 0.16988381930017515,
+            "selectionCalibratedBrier": 0.17357423064257232,
             "reason": "Brak poprawy na wcześniejszym oknie; użyto modelu surowego."
           },
           "publication": {
@@ -596,14 +596,14 @@
               "ESPN"
             ],
             "firstEventAt": "2025-01-02T00:00:00.000Z",
-            "lastEventAt": "2026-12-26T03:30:00.000Z",
+            "lastEventAt": "2026-12-26T20:30:00.000Z",
             "availabilityBases": [
               "conservative-24h"
             ],
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "9899299152877ce885aee5df69b9268cfdd77daa449c8a4fa60be8a3fdb7f84c"
+          "dataFingerprint": "b4fc13b65b26516c7bd57425d2dce09399c871dbad069fa26fbac7dc834cef9c"
         }
       ],
       "dataQuality": {
@@ -617,14 +617,14 @@
             ]
           }
         },
-        "historyUpdatedAt": "2026-12-27T15:19:54.659Z"
+        "historyUpdatedAt": "2026-12-27T20:40:48.601Z"
       }
     },
     "football": {
       "sport": "football",
       "modelVersion": "3.2.0",
       "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-      "generatedAt": "2026-12-27T15:19:57.358Z",
+      "generatedAt": "2026-12-27T20:40:52.218Z",
       "status": "research",
       "reason": "eng.2: Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
       "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
@@ -634,23 +634,23 @@
         "away"
       ],
       "samples": {
-        "total": 6494,
-        "train": 3263,
-        "calibration": 1185,
-        "selection": 621,
-        "test": 1368
+        "total": 6496,
+        "train": 3264,
+        "calibration": 1186,
+        "selection": 620,
+        "test": 1367
       },
       "metrics": {
-        "count": 1368,
-        "correct": 674,
-        "accuracy": 0.4926900584795322,
+        "count": 1367,
+        "correct": 675,
+        "accuracy": 0.49378200438917336,
         "accuracyInterval": {
-          "lower": 0.46625479210171056,
-          "upper": 0.519166263756163,
+          "lower": 0.4673332654802767,
+          "upper": 0.5202655922208722,
           "level": 0.95
         },
-        "brier": 0.20233002915573212,
-        "logLoss": 1.0147073067605292,
+        "brier": 0.20224128971144084,
+        "logLoss": 1.014362155357965,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -676,23 +676,23 @@
           {
             "lower": 0.3,
             "upper": 0.4,
-            "count": 271,
-            "confidence": 0.38352745579383934,
-            "accuracy": 0.39114391143911437
+            "count": 269,
+            "confidence": 0.3835792952969313,
+            "accuracy": 0.3940520446096654
           },
           {
             "lower": 0.4,
             "upper": 0.5,
             "count": 622,
-            "confidence": 0.4424013167207324,
+            "confidence": 0.44232514227234426,
             "accuracy": 0.43086816720257237
           },
           {
             "lower": 0.5,
             "upper": 0.6,
-            "count": 316,
-            "confidence": 0.5445509220166455,
-            "accuracy": 0.5727848101265823
+            "count": 317,
+            "confidence": 0.5445782259552001,
+            "accuracy": 0.5741324921135647
           },
           {
             "lower": 0.6,
@@ -725,16 +725,16 @@
         ]
       },
       "rawMetrics": {
-        "count": 1368,
-        "correct": 674,
-        "accuracy": 0.4926900584795322,
+        "count": 1367,
+        "correct": 675,
+        "accuracy": 0.49378200438917336,
         "accuracyInterval": {
-          "lower": 0.46625479210171056,
-          "upper": 0.519166263756163,
+          "lower": 0.4673332654802767,
+          "upper": 0.5202655922208722,
           "level": 0.95
         },
-        "brier": 0.2023300291557322,
-        "logLoss": 1.0147073067605292,
+        "brier": 0.20224128971144092,
+        "logLoss": 1.014362155357965,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -760,23 +760,23 @@
           {
             "lower": 0.3,
             "upper": 0.4,
-            "count": 271,
-            "confidence": 0.38352745579383934,
-            "accuracy": 0.39114391143911437
+            "count": 269,
+            "confidence": 0.3835792952969313,
+            "accuracy": 0.3940520446096654
           },
           {
             "lower": 0.4,
             "upper": 0.5,
             "count": 622,
-            "confidence": 0.4424013167207324,
+            "confidence": 0.44232514227234426,
             "accuracy": 0.43086816720257237
           },
           {
             "lower": 0.5,
             "upper": 0.6,
-            "count": 316,
-            "confidence": 0.5445509220166455,
-            "accuracy": 0.5727848101265823
+            "count": 317,
+            "confidence": 0.5445782259552001,
+            "accuracy": 0.5741324921135647
           },
           {
             "lower": 0.6,
@@ -809,16 +809,16 @@
         ]
       },
       "baselineMetrics": {
-        "count": 1368,
-        "correct": 590,
-        "accuracy": 0.43128654970760233,
+        "count": 1367,
+        "correct": 588,
+        "accuracy": 0.4301389904901244,
         "accuracyInterval": {
-          "lower": 0.4052707416215853,
-          "upper": 0.4576871834424271,
+          "lower": 0.4041254566199314,
+          "upper": 0.4565440622576833,
           "level": 0.95
         },
-        "brier": 0.21685563391681725,
-        "logLoss": 1.073506218759553,
+        "brier": 0.21694013771680604,
+        "logLoss": 1.0738538287997637,
         "reliabilityBins": [
           {
             "lower": 0,
@@ -851,9 +851,9 @@
           {
             "lower": 0.4,
             "upper": 0.5,
-            "count": 1126,
-            "confidence": 0.42965141553029984,
-            "accuracy": 0.42362344582593253
+            "count": 1125,
+            "confidence": 0.42965438221197744,
+            "accuracy": 0.4222222222222222
           },
           {
             "lower": 0.5,
@@ -922,14 +922,14 @@
           "ESPN"
         ],
         "firstEventAt": "2025-01-01T12:30:00.000Z",
-        "lastEventAt": "2026-12-26T15:00:00.000Z",
+        "lastEventAt": "2026-12-26T20:00:00.000Z",
         "availabilityBases": [
           "conservative-24h"
         ],
         "pointInTimeVerified": false,
         "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
       },
-      "dataFingerprint": "42b9a7dc6177e46b19cb437026e7e21adcdba6cc18b7594160d3b96807ceac34",
+      "dataFingerprint": "e972e72c332e59e2ed5de159623ceceae90e270293b22dc9ba38da2b672ede84",
       "leagues": [
         {
           "sport": "football",
@@ -937,7 +937,7 @@
           "route": "soccer/eng.2",
           "modelVersion": "3.2.0",
           "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-          "generatedAt": "2026-12-27T15:19:57.358Z",
+          "generatedAt": "2026-12-27T20:40:52.218Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -1238,7 +1238,7 @@
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "d169e4eba5cbfe9eee4f0fc2d321190d192f8138759f8c541b57477497c0c1df"
+          "dataFingerprint": "ec1273c2bc721d6881c8c2cdebab4b1e86b852cc3a9f795b710fdd749ed6a481"
         },
         {
           "sport": "football",
@@ -1246,7 +1246,7 @@
           "route": "soccer/eng.1",
           "modelVersion": "3.2.0",
           "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-          "generatedAt": "2026-12-27T15:19:57.358Z",
+          "generatedAt": "2026-12-27T20:40:52.218Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -1256,28 +1256,28 @@
           ],
           "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
           "samples": {
-            "total": 737,
-            "train": 371,
-            "calibration": 141,
-            "selection": 68,
-            "test": 150
+            "total": 739,
+            "train": 372,
+            "calibration": 142,
+            "selection": 67,
+            "test": 149
           },
           "boundaries": {
-            "calibrationAt": "2025-12-28T16:30:00.000Z",
-            "selectionAt": "2026-04-19T13:00:00.000Z",
-            "testAt": "2026-08-30T13:00:00.000Z"
+            "calibrationAt": "2025-12-30T19:30:00.000Z",
+            "selectionAt": "2026-04-19T15:30:00.000Z",
+            "testAt": "2026-08-30T15:30:00.000Z"
           },
           "metrics": {
-            "count": 150,
-            "correct": 69,
-            "accuracy": 0.46,
+            "count": 149,
+            "correct": 70,
+            "accuracy": 0.4697986577181208,
             "accuracyInterval": {
-              "lower": 0.3822358341961156,
-              "upper": 0.5397617853533305,
+              "lower": 0.3914308933978212,
+              "upper": 0.5496845600305686,
               "level": 0.95
             },
-            "brier": 0.2096253500413112,
-            "logLoss": 1.0449950835437662,
+            "brier": 0.20886017219258207,
+            "logLoss": 1.0420317668288521,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -1303,23 +1303,23 @@
               {
                 "lower": 0.3,
                 "upper": 0.4,
-                "count": 33,
-                "confidence": 0.3844705215959045,
-                "accuracy": 0.3333333333333333
+                "count": 31,
+                "confidence": 0.38498119765835187,
+                "accuracy": 0.3548387096774194
               },
               {
                 "lower": 0.4,
                 "upper": 0.5,
                 "count": 66,
-                "confidence": 0.4393291027522693,
+                "confidence": 0.4386112162841265,
                 "accuracy": 0.4393939393939394
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 39,
-                "confidence": 0.5441394339335553,
-                "accuracy": 0.5384615384615384
+                "count": 40,
+                "confidence": 0.544366104848679,
+                "accuracy": 0.55
               },
               {
                 "lower": 0.6,
@@ -1352,16 +1352,16 @@
             ]
           },
           "rawMetrics": {
-            "count": 150,
-            "correct": 69,
-            "accuracy": 0.46,
+            "count": 149,
+            "correct": 70,
+            "accuracy": 0.4697986577181208,
             "accuracyInterval": {
-              "lower": 0.3822358341961156,
-              "upper": 0.5397617853533305,
+              "lower": 0.3914308933978212,
+              "upper": 0.5496845600305686,
               "level": 0.95
             },
-            "brier": 0.2096253500413112,
-            "logLoss": 1.0449950835437662,
+            "brier": 0.20886017219258207,
+            "logLoss": 1.0420317668288523,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -1387,23 +1387,23 @@
               {
                 "lower": 0.3,
                 "upper": 0.4,
-                "count": 33,
-                "confidence": 0.38447052159590456,
-                "accuracy": 0.3333333333333333
+                "count": 31,
+                "confidence": 0.3849811976583519,
+                "accuracy": 0.3548387096774194
               },
               {
                 "lower": 0.4,
                 "upper": 0.5,
                 "count": 66,
-                "confidence": 0.4393291027522693,
+                "confidence": 0.4386112162841265,
                 "accuracy": 0.4393939393939394
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 39,
-                "confidence": 0.5441394339335553,
-                "accuracy": 0.5384615384615384
+                "count": 40,
+                "confidence": 0.544366104848679,
+                "accuracy": 0.55
               },
               {
                 "lower": 0.6,
@@ -1436,16 +1436,16 @@
             ]
           },
           "baselineMetrics": {
-            "count": 150,
-            "correct": 64,
-            "accuracy": 0.4266666666666667,
+            "count": 149,
+            "correct": 62,
+            "accuracy": 0.4161073825503356,
             "accuracyInterval": {
-              "lower": 0.3503209045656491,
-              "upper": 0.5066747312750022,
+              "lower": 0.3400432738058862,
+              "upper": 0.49638854127297444,
               "level": 0.95
             },
-            "brier": 0.21949544444244368,
-            "logLoss": 1.08792034115347,
+            "brier": 0.2202884411210361,
+            "logLoss": 1.091206227377374,
             "reliabilityBins": [
               {
                 "lower": 0,
@@ -1478,9 +1478,9 @@
               {
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 150,
-                "confidence": 0.41991741658184767,
-                "accuracy": 0.4266666666666667
+                "count": 149,
+                "confidence": 0.41987448717204173,
+                "accuracy": 0.4161073825503356
               },
               {
                 "lower": 0.5,
@@ -1524,8 +1524,8 @@
             "temperature": 1,
             "candidateTemperature": 2,
             "selected": false,
-            "selectionRawBrier": 0.20656539157558812,
-            "selectionCalibratedBrier": 0.2108771477600261,
+            "selectionRawBrier": 0.20895982114070438,
+            "selectionCalibratedBrier": 0.21205228612804197,
             "reason": "Brak poprawy na wcześniejszym oknie; użyto modelu surowego."
           },
           "publication": {
@@ -1539,14 +1539,14 @@
               "ESPN"
             ],
             "firstEventAt": "2025-01-01T17:30:00.000Z",
-            "lastEventAt": "2026-12-26T15:00:00.000Z",
+            "lastEventAt": "2026-12-26T20:00:00.000Z",
             "availabilityBases": [
               "conservative-24h"
             ],
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "3af6abe82765950c161b2770b3b84c051e18d8582b0c7957bfbd2123cf218a22"
+          "dataFingerprint": "a611d92400574d4814c66064af9cb7813d7555be650fc701af3a4f6164726219"
         },
         {
           "sport": "football",
@@ -1554,7 +1554,7 @@
           "route": "soccer/esp.1",
           "modelVersion": "3.2.0",
           "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-          "generatedAt": "2026-12-27T15:19:57.358Z",
+          "generatedAt": "2026-12-27T20:40:52.218Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -1854,7 +1854,7 @@
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "63d4f6442c74b7b65b0c78ff92485a6bfe2e174156938bdbaf835f40afd71fcd"
+          "dataFingerprint": "c353be6d14d67cdc89192603ef29573ecdc1ca8d948ff82083a1aebbf58dd4a8"
         },
         {
           "sport": "football",
@@ -1862,7 +1862,7 @@
           "route": "soccer/fra.1",
           "modelVersion": "3.2.0",
           "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-          "generatedAt": "2026-12-27T15:19:57.358Z",
+          "generatedAt": "2026-12-27T20:40:52.218Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -2170,7 +2170,7 @@
           "route": "soccer/por.1",
           "modelVersion": "3.2.0",
           "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-          "generatedAt": "2026-12-27T15:19:57.358Z",
+          "generatedAt": "2026-12-27T20:40:52.218Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -2470,7 +2470,7 @@
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "63a5b0aa4ccd91f1068905bbf7731148c7cfbfd2e478515a1a48ecb97a31a528"
+          "dataFingerprint": "5ea3b5a9f5d83c90a0872f89a7aadf2c70875e3aaa7c2732cb41d7c08fa0fc7f"
         },
         {
           "sport": "football",
@@ -2478,7 +2478,7 @@
           "route": "soccer/ita.1",
           "modelVersion": "3.2.0",
           "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-          "generatedAt": "2026-12-27T15:19:57.358Z",
+          "generatedAt": "2026-12-27T20:40:52.218Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -2778,7 +2778,7 @@
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "1b191de5da0273b116378b3523a9d8ae57470117e43b92d9c0593cf3670159c7"
+          "dataFingerprint": "18534d0395039fdafc9afd3fe9e50f193c31540806d46279b143709850252fdc"
         },
         {
           "sport": "football",
@@ -2786,7 +2786,7 @@
           "route": "soccer/ned.1",
           "modelVersion": "3.2.0",
           "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-          "generatedAt": "2026-12-27T15:19:57.358Z",
+          "generatedAt": "2026-12-27T20:40:52.218Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -3086,7 +3086,7 @@
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "28288098c4c79b91be224c65feac00d78142c2dd05f462144535a404b5896f59"
+          "dataFingerprint": "68c219899fc0181291491c6645b78453c4a5183a7953fcfd5b135e6113217eee"
         },
         {
           "sport": "football",
@@ -3094,7 +3094,7 @@
           "route": "soccer/ger.1",
           "modelVersion": "3.2.0",
           "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-          "generatedAt": "2026-12-27T15:19:57.358Z",
+          "generatedAt": "2026-12-27T20:40:52.218Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -3394,7 +3394,7 @@
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "44b573d592e48c9392b53dec090643b31fbbd161d52a7b83e081008775cb5374"
+          "dataFingerprint": "c3087cbc6e0b74d41ab56972bad81ba7679cb7b08e9e57961ff3d727d8cf1f70"
         },
         {
           "sport": "football",
@@ -3402,7 +3402,7 @@
           "route": "soccer/uefa.europa",
           "modelVersion": "3.2.0",
           "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-          "generatedAt": "2026-12-27T15:19:57.358Z",
+          "generatedAt": "2026-12-27T20:40:52.218Z",
           "status": "research",
           "reason": "Za mała próba total: 368/400.",
           "outcomes": [
@@ -3712,7 +3712,7 @@
           "route": "soccer/uefa.champions",
           "modelVersion": "3.2.0",
           "modelName": "Piłka nożna: osobne siły ataku i obrony, Poisson 1/X/2",
-          "generatedAt": "2026-12-27T15:19:57.358Z",
+          "generatedAt": "2026-12-27T20:40:52.218Z",
           "status": "research",
           "reason": "Za mała próba total: 371/400.",
           "outcomes": [
@@ -4037,14 +4037,14 @@
             ]
           }
         },
-        "historyUpdatedAt": "2026-12-27T15:19:54.659Z"
+        "historyUpdatedAt": "2026-12-27T20:40:48.601Z"
       }
     },
     "nhl": {
       "sport": "nhl",
       "modelVersion": "3.2.0",
       "modelName": "NHL: Poisson bramek końcowych, masa remisu rozdzielona 50/50",
-      "generatedAt": "2026-12-27T15:19:57.358Z",
+      "generatedAt": "2026-12-27T20:40:52.218Z",
       "status": "research",
       "reason": "nhl: Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
       "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
@@ -4334,7 +4334,7 @@
         "pointInTimeVerified": false,
         "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
       },
-      "dataFingerprint": "61ad0e4577def5fb4c93b601ff52778bdbffaefd142bf66a37b14a32274e7902",
+      "dataFingerprint": "49bfd1912e79141b25caf15e11154d9d4a0dd1fe62fb5e3a0e676715a3842cea",
       "leagues": [
         {
           "sport": "nhl",
@@ -4342,7 +4342,7 @@
           "route": "hockey/nhl",
           "modelVersion": "3.2.0",
           "modelName": "NHL: Poisson bramek końcowych, masa remisu rozdzielona 50/50",
-          "generatedAt": "2026-12-27T15:19:57.358Z",
+          "generatedAt": "2026-12-27T20:40:52.218Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -4641,7 +4641,7 @@
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "61ad0e4577def5fb4c93b601ff52778bdbffaefd142bf66a37b14a32274e7902"
+          "dataFingerprint": "49bfd1912e79141b25caf15e11154d9d4a0dd1fe62fb5e3a0e676715a3842cea"
         }
       ],
       "dataQuality": {
@@ -4655,14 +4655,14 @@
             ]
           }
         },
-        "historyUpdatedAt": "2026-12-27T15:19:54.659Z"
+        "historyUpdatedAt": "2026-12-27T20:40:48.601Z"
       }
     },
     "tennis": {
       "sport": "tennis",
       "modelVersion": "3.2.0",
       "modelName": "Tenis: ranking Bradley–Terry zawodników, oddzielnie ATP i WTA",
-      "generatedAt": "2026-12-27T15:19:57.358Z",
+      "generatedAt": "2026-12-27T20:40:52.218Z",
       "status": "research",
       "reason": "wta: Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
       "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
@@ -4956,7 +4956,7 @@
         "pointInTimeVerified": false,
         "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
       },
-      "dataFingerprint": "b03a03cb5a5b0f183842193d61a172ad656c076b1a7f6140d89e208ac8cd2b99",
+      "dataFingerprint": "a748f16ef5b695ff52567fbf6383c6185c64ceb1538803582a55c636a53c3a7a",
       "leagues": [
         {
           "sport": "tennis",
@@ -4964,7 +4964,7 @@
           "route": "tennis/wta",
           "modelVersion": "3.2.0",
           "modelName": "Tenis: ranking Bradley–Terry zawodników, oddzielnie ATP i WTA",
-          "generatedAt": "2026-12-27T15:19:57.358Z",
+          "generatedAt": "2026-12-27T20:40:52.218Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -5265,7 +5265,7 @@
             "pointInTimeVerified": false,
             "limitation": "ESPN jest źródłem nieoficjalnym. Retrospektywne wyniki mogą zawierać późniejsze korekty. Bufor 24h nie jest dowodem dostępności informacji w przeszłości."
           },
-          "dataFingerprint": "c6bd1b1f297e85bb251e97bba886e94a022a61d0504b29d7ea726ab970bc5fb0",
+          "dataFingerprint": "c184ed7c37748d109154e88787ed56ed1772c82874f02c6b7f69c0401c350865",
           "dataQuality": {
             "excludedRecords": 1,
             "coverage": {
@@ -5278,7 +5278,7 @@
                 ]
               }
             },
-            "historyUpdatedAt": "2026-12-27T15:19:54.659Z"
+            "historyUpdatedAt": "2026-12-27T20:40:48.601Z"
           }
         },
         {
@@ -5287,7 +5287,7 @@
           "route": "tennis/atp",
           "modelVersion": "3.2.0",
           "modelName": "Tenis: ranking Bradley–Terry zawodników, oddzielnie ATP i WTA",
-          "generatedAt": "2026-12-27T15:19:57.358Z",
+          "generatedAt": "2026-12-27T20:40:52.218Z",
           "status": "research",
           "reason": "Brak archiwalnych migawek potwierdzających dostępność danych w czasie prognozy.",
           "outcomes": [
@@ -5601,7 +5601,7 @@
                 ]
               }
             },
-            "historyUpdatedAt": "2026-12-27T15:19:54.659Z"
+            "historyUpdatedAt": "2026-12-27T20:40:48.601Z"
           }
         }
       ],
@@ -5617,14 +5617,14 @@
             ]
           }
         },
-        "historyUpdatedAt": "2026-12-27T15:19:54.659Z"
+        "historyUpdatedAt": "2026-12-27T20:40:48.601Z"
       }
     },
     "cs2": {
       "sport": "cs2",
       "modelVersion": "3.2.0",
       "modelName": "Model niedostępny",
-      "generatedAt": "2026-12-27T15:19:57.358Z",
+      "generatedAt": "2026-12-27T20:40:52.218Z",
       "status": "unavailable",
       "reason": "CS2: brak zweryfikowanego darmowego źródła historii map, składów i wyników.",
       "method": "Podział chronologiczny 50/20/10/20% według terminów. Wyniki uczą model dopiero po resultAvailableAt < termin prognozy. Temperatura dopasowana na kalibracji, wybrana na osobnym oknie, oceniona na końcowym teście. Parametry i kalibracja są zamrożone w teście; stan drużyn uczy się kolejnych znanych wyników (walk-forward).",
