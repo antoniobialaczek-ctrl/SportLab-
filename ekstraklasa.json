@@ -17,12 +17,12 @@
     "seasonLimit": 15
   },
   "createdAt": "2026-11-19T10:01:10.307Z",
-  "fetchedAt": "2026-12-27T14:02:14.598Z",
+  "fetchedAt": "2026-12-28T17:18:52.081Z",
   "modelExperimentEligible": false,
   "coverage": {
     "complete": false,
     "from": "2026-08-11",
-    "to": "2026-12-26",
+    "to": "2026-12-27",
     "dayLimit": 3,
     "refreshDays": 7,
     "note": "Darmowy dzienny odczyt TheSportsDB: do 3 spotkań, bez gwarancji pełnego sezonu. Wynik jest dostępny od rzeczywistej obserwacji, z co najmniej 24h od rozpoczęcia meczu."
@@ -6142,7 +6142,7 @@
     {
       "day": "2026-12-21",
       "sourceURL": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-21&l=4422",
-      "observedAt": "2026-12-27T14:01:44.599Z",
+      "observedAt": "2026-12-28T17:18:16.137Z",
       "rawCount": 0,
       "completedCount": 0,
       "possiblyTruncated": false,
@@ -6151,7 +6151,7 @@
     {
       "day": "2026-12-22",
       "sourceURL": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-22&l=4422",
-      "observedAt": "2026-12-27T14:01:50.592Z",
+      "observedAt": "2026-12-28T17:18:22.127Z",
       "rawCount": 0,
       "completedCount": 0,
       "possiblyTruncated": false,
@@ -6160,7 +6160,7 @@
     {
       "day": "2026-12-23",
       "sourceURL": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-23&l=4422",
-      "observedAt": "2026-12-27T14:01:56.596Z",
+      "observedAt": "2026-12-28T17:18:28.090Z",
       "rawCount": 0,
       "completedCount": 0,
       "possiblyTruncated": false,
@@ -6169,7 +6169,7 @@
     {
       "day": "2026-12-24",
       "sourceURL": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-24&l=4422",
-      "observedAt": "2026-12-27T14:02:02.608Z",
+      "observedAt": "2026-12-28T17:18:34.098Z",
       "rawCount": 0,
       "completedCount": 0,
       "possiblyTruncated": false,
@@ -6178,7 +6178,7 @@
     {
       "day": "2026-12-25",
       "sourceURL": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-25&l=4422",
-      "observedAt": "2026-12-27T14:02:08.592Z",
+      "observedAt": "2026-12-28T17:18:40.124Z",
       "rawCount": 0,
       "completedCount": 0,
       "possiblyTruncated": false,
@@ -6187,7 +6187,16 @@
     {
       "day": "2026-12-26",
       "sourceURL": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-26&l=4422",
-      "observedAt": "2026-12-27T14:02:14.598Z",
+      "observedAt": "2026-12-28T17:18:46.102Z",
+      "rawCount": 0,
+      "completedCount": 0,
+      "possiblyTruncated": false,
+      "exclusions": []
+    },
+    {
+      "day": "2026-12-27",
+      "sourceURL": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-27&l=4422",
+      "observedAt": "2026-12-28T17:18:52.081Z",
       "rawCount": 0,
       "completedCount": 0,
       "possiblyTruncated": false,
