@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T20:40:48.601Z",
+  "updatedAt": "2026-12-28T06:20:53.715Z",
   "events": [
     {
       "id": "tennis/wta:152389",
@@ -482799,7 +482799,7 @@
       "source": {
         "provider": "ESPN",
         "url": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261220&limit=1000",
-        "fetchedAt": "2026-12-27T20:40:48.601Z"
+        "fetchedAt": "2026-12-28T06:20:53.715Z"
       }
     }
   ],
@@ -482837,7 +482837,7 @@
   "coverage": {
     "lastFetch": {
       "from": "2026-12-20",
-      "to": "2026-12-26",
+      "to": "2026-12-27",
       "routes": [
         "tennis/atp",
         "tennis/wta"
