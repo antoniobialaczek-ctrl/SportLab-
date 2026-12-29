@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T02:57:34.134Z",
+  "generatedAt": "2026-12-29T12:28:55.956Z",
   "kind": "prospective",
   "modelVersion": "3.2.0",
   "validation": {
@@ -58,8 +58,8 @@
             "target": 150,
             "minimumValid": 100,
             "recorded": 141,
-            "settled": 121,
-            "pending": 19,
+            "settled": 125,
+            "pending": 15,
             "void": 1,
             "frozenAt": null
           }
@@ -97,8 +97,8 @@
             "target": 150,
             "minimumValid": 100,
             "recorded": 146,
-            "settled": 127,
-            "pending": 17,
+            "settled": 128,
+            "pending": 16,
             "void": 2,
             "frozenAt": null
           }
@@ -581,7 +581,7 @@
   "audit": {
     "verified": 1249,
     "legacyResearch": 43,
-    "checkedAt": "2026-12-29T02:57:34.134Z"
+    "checkedAt": "2026-12-29T12:28:55.956Z"
   },
   "note": "Prawdopodobieństwa rejestrowano prywatnie przed rozpoczęciem meczu, wyniki rozliczano wyłącznie z późniejszych zachowanych migawek. Nie są opublikowanymi prognozami. Metryki całego rejestru to opis badawczy, nie osobny końcowy test kalibracji.",
   "sports": {
@@ -598,9 +598,9 @@
       },
       "samples": {
         "recorded": 287,
-        "settled": 267,
-        "hiddenTestResults": 121,
-        "pending": 19,
+        "settled": 271,
+        "hiddenTestResults": 125,
+        "pending": 15,
         "void": 1
       },
       "metrics": {
@@ -785,9 +785,9 @@
           },
           "samples": {
             "recorded": 287,
-            "settled": 267,
-            "hiddenTestResults": 121,
-            "pending": 19,
+            "settled": 271,
+            "hiddenTestResults": 125,
+            "pending": 15,
             "void": 1
           },
           "metrics": {
@@ -975,9 +975,9 @@
       },
       "samples": {
         "recorded": 298,
-        "settled": 279,
-        "hiddenTestResults": 127,
-        "pending": 17,
+        "settled": 280,
+        "hiddenTestResults": 128,
+        "pending": 16,
         "void": 2
       },
       "metrics": {
@@ -1162,9 +1162,9 @@
           },
           "samples": {
             "recorded": 298,
-            "settled": 279,
-            "hiddenTestResults": 127,
-            "pending": 17,
+            "settled": 280,
+            "hiddenTestResults": 128,
+            "pending": 16,
             "void": 2
           },
           "metrics": {
