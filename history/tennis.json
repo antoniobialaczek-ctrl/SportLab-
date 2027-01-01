@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T16:25:31.911Z",
+  "updatedAt": "2027-01-01T01:25:51.626Z",
   "events": [
     {
       "id": "tennis/wta:152389",
@@ -482837,7 +482837,7 @@
   "coverage": {
     "lastFetch": {
       "from": "2026-12-24",
-      "to": "2026-12-30",
+      "to": "2026-12-31",
       "routes": [
         "tennis/atp",
         "tennis/wta"
